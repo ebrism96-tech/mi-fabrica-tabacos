@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mi Fábrica">
@@ -11,878 +11,977 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Mi Fábrica de Tabacos</title>
 <style>
-:root{
-  --verde:#1f3d2b;
-  --verde2:#2c5540;
-  --crema:#f5f0e6;
-  --crema2:#efe7d7;
-  --dorado:#b8893a;
-  --dorado2:#d4a95a;
-  --madera:#6b4a2f;
-  --texto:#22261f;
-  --texto2:#5a5f55;
-  --blanco:#ffffff;
-  --rojo:#a33a2c;
-  --sombra:0 4px 16px rgba(31,61,43,.10);
-  --radio:18px;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;background:var(--crema);color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;}
-body{padding-bottom:90px;min-height:100vh;}
-h1,h2,h3{margin:0;font-family:Georgia,"Times New Roman",serif;letter-spacing:.2px;}
-button{font-family:inherit;cursor:pointer;border:none;}
-input,select,textarea{font-family:inherit;font-size:16px;}
-
-/* HEADER */
-.header{
-  background:linear-gradient(135deg,var(--verde) 0%,var(--verde2) 100%);
-  color:var(--crema);
-  padding:22px 20px 24px;
-  border-bottom-left-radius:26px;
-  border-bottom-right-radius:26px;
-  box-shadow:0 6px 20px rgba(31,61,43,.25);
-  position:relative;
-  overflow:hidden;
-}
-.header::after{
-  content:"";
-  position:absolute;right:-40px;top:-40px;
-  width:160px;height:160px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(212,169,90,.25),transparent 70%);
-}
-.header .kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--dorado2);font-weight:600;}
-.header h1{font-size:26px;margin-top:6px;color:var(--crema);}
-.header p{margin:6px 0 0;font-size:13px;color:rgba(245,240,230,.8);}
-
-/* CONTENEDOR */
-.wrap{padding:18px 16px 10px;max-width:600px;margin:0 auto;}
-
-/* BOTÓN VOLVER */
-.back{
-  display:inline-flex;align-items:center;gap:6px;
-  color:var(--verde);font-size:15px;font-weight:600;
-  background:var(--blanco);
-  padding:9px 16px;border-radius:999px;
-  box-shadow:var(--sombra);
-  margin-bottom:16px;
-  text-decoration:none;
-}
-
-/* TARJETAS RESUMEN */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
-.card{
-  background:var(--blanco);
-  border-radius:var(--radio);
-  padding:16px;
-  box-shadow:var(--sombra);
-}
-.card .label{font-size:12px;color:var(--texto2);font-weight:600;text-transform:uppercase;letter-spacing:.8px;}
-.card .value{font-size:24px;font-weight:800;margin-top:6px;color:var(--verde);font-family:Georgia,serif;}
-.card .value.dorado{color:var(--dorado);}
-.card .value.rojo{color:var(--rojo);}
-
-/* AVISO */
-.aviso{
-  background:linear-gradient(135deg,#fbf4e4,#f6ebd2);
-  border-left:4px solid var(--dorado);
-  border-radius:14px;
-  padding:13px 15px;
-  font-size:13.5px;
-  color:#5a4626;
-  line-height:1.5;
-  margin-bottom:18px;
-}
-
-/* SECCIÓN TÍTULO */
-.section-title{font-size:20px;margin:22px 0 12px;color:var(--verde);}
-
-/* BOTONES GRANDES */
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.menu-btn{
-  background:var(--blanco);
-  border-radius:var(--radio);
-  padding:18px 14px;
-  text-align:left;
-  box-shadow:var(--sombra);
-  transition:transform .12s ease, box-shadow .12s ease;
-  display:flex;flex-direction:column;gap:4px;
-  min-height:120px;
-}
-.menu-btn:active{transform:scale(.97);box-shadow:0 2px 8px rgba(31,61,43,.15);}
-.menu-btn .ico{font-size:26px;margin-bottom:4px;}
-.menu-btn .t{font-weight:700;font-size:15px;color:var(--verde);}
-.menu-btn .s{font-size:12px;color:var(--texto2);line-height:1.3;}
-.menu-btn.destacado{background:linear-gradient(135deg,#e8f0e5,#dce9d8);}
-
-/* FORMULARIOS */
-.form-card{
-  background:var(--blanco);
-  border-radius:var(--radio);
-  padding:18px;
-  box-shadow:var(--sombra);
-  margin-bottom:16px;
-}
-.field{margin-bottom:14px;}
-.field label{display:block;font-size:13px;font-weight:600;color:var(--verde);margin-bottom:6px;}
-.field input,.field select{
-  width:100%;
-  padding:13px 14px;
-  border:1.5px solid #ddd6c6;
-  border-radius:12px;
-  background:#fdfbf6;
-  color:var(--texto);
-  outline:none;
-  transition:border .15s;
-  -webkit-appearance:none;
-  appearance:none;
-}
-.field input:focus,.field select:focus{border-color:var(--dorado);background:#fff;}
-.field input[type="date"]{
-  text-align:center;
-  font-weight:600;
-}
-.btn-primary{
-  background:linear-gradient(135deg,var(--verde),var(--verde2));
-  color:var(--crema);
-  font-weight:700;
-  font-size:15px;
-  padding:14px 24px;
-  border-radius:12px;
-  width:100%;
-  box-shadow:0 4px 12px rgba(31,61,43,.25);
-  transition:transform .1s;
-}
-.btn-primary:active{transform:scale(.98);}
-.btn-danger{
-  background:var(--rojo);
-  color:#fff;
-  font-weight:700;
-  font-size:14px;
-  padding:10px 16px;
-  border-radius:10px;
-}
-.btn-mini{
-  background:#efe7d7;
-  color:var(--verde);
-  font-weight:700;
-  font-size:13px;
-  padding:8px 12px;
-  border-radius:9px;
-}
-
-/* LISTAS */
-.item{
-  background:var(--blanco);
-  border-radius:14px;
-  padding:13px 15px;
-  margin-bottom:10px;
-  box-shadow:0 2px 8px rgba(31,61,43,.07);
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-}
-.item .info{flex:1;min-width:0;}
-.item .name{font-weight:700;font-size:15px;color:var(--texto);}
-.item .meta{font-size:12.5px;color:var(--texto2);margin-top:2px;}
-.item .amount{font-weight:800;font-size:16px;color:var(--verde);white-space:nowrap;}
-.item .amount.pend{color:var(--dorado);}
-
-/* EMPTY */
-.empty{
-  background:var(--blanco);
-  border-radius:14px;
-  padding:22px;
-  text-align:center;
-  color:var(--texto2);
-  font-size:14px;
-  box-shadow:var(--sombra);
-}
-
-/* FOOTER */
-.footer{
-  text-align:center;
-  font-size:12px;
-  color:var(--texto2);
-  padding:20px 16px 10px;
-  line-height:1.5;
-}
-
-/* BADGE */
-.badge{
-  display:inline-block;
-  font-size:11px;
-  font-weight:700;
-  padding:3px 9px;
-  border-radius:999px;
-  background:#e8f0e5;
-  color:var(--verde);
-}
-.badge.pend{background:#fbf0d8;color:#8a6a1e;}
-.badge.alta{background:#fbe3df;color:var(--rojo);}
-.badge.media{background:#fbf0d8;color:#8a6a1e;}
-.badge.baja{background:#e8f0e5;color:var(--verde);}
-
-.row{display:flex;gap:8px;align-items:center;}
-.row > *{flex:1;}
-
-.hidden{display:none !important;}
+:root{--v:#1f3d2b;--v2:#2c5540;--cr:#f5f0e6;--do:#b8893a;--do2:#d4a95a;--tx:#22261f;--tx2:#5a5f55;--bl:#fff;--ro:#a33a2c;--sh:0 4px 16px rgba(31,61,43,.10);--rad:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--cr);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%}
+html{-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(32px + env(safe-area-inset-bottom));min-height:100vh}
+h1,h2,h3{margin:0;font-family:Georgia,"Times New Roman",serif}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select,textarea{font-family:inherit;font-size:16px}
+.hd{background:linear-gradient(135deg,var(--v),var(--v2));color:var(--cr);padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 6px 20px rgba(31,61,43,.25);position:relative;overflow:hidden}
+.hd::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(212,169,90,.25),transparent 70%);pointer-events:none}
+.hd .k{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--do2);font-weight:700}
+.hd h1{font-size:clamp(20px,6vw,24px);margin-top:4px;color:var(--cr);overflow-wrap:anywhere;line-height:1.2}
+.hd p{margin:4px 0 0;font-size:12.5px;color:rgba(245,240,230,.82)}
+.wrap{padding:16px 14px 24px;max-width:620px;margin:0 auto;width:100%}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--v);font-size:14px;font-weight:700;background:var(--bl);padding:9px 14px;border-radius:999px;box-shadow:var(--sh);margin-bottom:14px;text-decoration:none;min-height:40px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.card{background:var(--bl);border-radius:var(--rad);padding:14px;box-shadow:var(--sh);min-width:0}
+.card .l{font-size:11px;color:var(--tx2);font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.25}
+.card .val{font-size:21px;font-weight:800;margin-top:5px;color:var(--v);font-family:Georgia,serif;overflow-wrap:anywhere;line-height:1.15}
+.card .val.d{color:var(--do)}
+.card .val.r{color:var(--ro)}
+.aviso{background:linear-gradient(135deg,#fbf4e4,#f6ebd2);border-left:4px solid var(--do);border-radius:14px;padding:12px 14px;font-size:13px;color:#5a4626;line-height:1.5;margin-bottom:16px;overflow-wrap:anywhere}
+.st{font-size:19px;margin:18px 0 10px;color:var(--v);line-height:1.25}
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mb{background:var(--bl);border-radius:var(--rad);padding:14px 12px;text-align:left;box-shadow:var(--sh);transition:transform .1s;display:flex;flex-direction:column;gap:3px;min-height:102px;min-width:0;width:100%}
+.mb:active{transform:scale(.97)}
+.mb .ic{font-size:23px;line-height:1;flex-shrink:0}
+.mb .t{font-weight:800;font-size:14px;color:var(--v);line-height:1.2;overflow-wrap:anywhere}
+.mb .s{font-size:11.5px;color:var(--tx2);line-height:1.3;overflow-wrap:anywhere}
+.mb.dest{background:linear-gradient(135deg,#e8f0e5,#dce9d8)}
+.wb{padding:12px 14px!important;margin-bottom:12px}
+.wb label{display:block;font-size:12.5px;font-weight:700;color:var(--v);margin-bottom:6px}
+.wbrow{display:flex;gap:8px;align-items:center}
+.wbrow input{flex:1;min-width:0}
+.wbrow .bm{white-space:nowrap;flex-shrink:0;min-height:44px;padding:10px 12px}
+.fc{background:var(--bl);border-radius:var(--rad);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.fld{margin-bottom:12px;min-width:0}
+.fld label{display:block;font-size:12.5px;font-weight:700;color:var(--v);margin-bottom:5px;line-height:1.3}
+.fld input,.fld select{width:100%;max-width:100%;min-width:0;padding:12px 13px;border:1.5px solid #ddd6c6;border-radius:11px;background:#fdfbf6;color:var(--tx);outline:none;-webkit-appearance:none;appearance:none;font-size:16px;line-height:1.25}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231f3d2b' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+.fld input:focus,.fld select:focus{border-color:var(--do);background:#fff}
+.fld input[type="date"]{text-align:center;font-weight:600;display:block;width:100%;min-width:0}
+.hint{font-size:11px;color:var(--tx2);line-height:1.35;margin:5px 0 0}
+.bp{background:linear-gradient(135deg,var(--v),var(--v2));color:var(--cr);font-weight:700;font-size:15px;padding:14px 20px;border-radius:12px;width:100%;box-shadow:0 4px 12px rgba(31,61,43,.25);min-height:48px}
+.bp:active{transform:scale(.98)}
+.bp.sec{background:#efe7d7;color:var(--v);box-shadow:none;border:1.5px solid #ddd6c6;margin-top:10px}
+.bd{background:var(--ro);color:#fff;font-weight:700;font-size:13px;padding:8px 11px;border-radius:9px;flex-shrink:0;min-width:36px;min-height:36px}
+.bm{background:#efe7d7;color:var(--v);font-weight:700;font-size:12.5px;padding:8px 12px;border-radius:9px;flex-shrink:0;min-height:36px}
+.bg{background:#e2f2e4;color:#1f6b32;font-weight:700;font-size:13px;padding:8px 11px;border-radius:9px;flex-shrink:0;min-height:36px}
+.it{background:var(--bl);border-radius:14px;padding:12px 13px;margin-bottom:9px;box-shadow:0 2px 8px rgba(31,61,43,.07);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.it .in{flex:1;min-width:0}
+.it .nm{font-weight:700;font-size:14px;color:var(--tx);line-height:1.3;overflow-wrap:anywhere}
+.it .mt{font-size:11.5px;color:var(--tx2);margin-top:3px;line-height:1.35;overflow-wrap:anywhere}
+.it .am{font-weight:800;font-size:15px;color:var(--v);white-space:nowrap;flex-shrink:0}
+.it .am.p{color:var(--do)}
+.emp{background:var(--bl);border-radius:14px;padding:18px;text-align:center;color:var(--tx2);font-size:13.5px;box-shadow:var(--sh)}
+.ft{text-align:center;font-size:11.5px;color:var(--tx2);padding:16px 12px 8px;line-height:1.5}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e8f0e5;color:var(--v);white-space:nowrap}
+.tag.p{background:#fbf0d8;color:#8a6a1e}
+.tag.r{background:#fbe3df;color:var(--ro)}
+.prev{background:#eef4ec;border-radius:10px;padding:11px 12px;font-size:13.5px;color:var(--v);font-weight:700;margin-bottom:12px;text-align:center;line-height:1.5;overflow-wrap:anywhere}
+.prev small{display:block;font-weight:500;font-size:11.5px;color:var(--tx2);margin-top:3px;line-height:1.35}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.empty-note{font-size:11px;color:var(--tx2);text-align:center;margin:8px 0 0;line-height:1.4}
+.sep{height:1px;background:#e6dfd0;margin:14px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(15px);background:var(--v);color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:999;opacity:0;pointer-events:none;transition:all .2s;max-width:90%;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.bad{background:var(--ro)}
 </style>
 </head>
 <body>
-
 <div id="app"></div>
-
 <script>
-/* ===========================
-   ESTADO Y ALMACENAMIENTO
-   =========================== */
-const KEY = 'miFabricaTabacos_v2';
-const DEFAULT_STATE = {
-  workers: [
-    {id:'jesus', nombre:'Jesús', esJesus:true},
-    {id:'w2', nombre:'Trabajador 2', esJesus:false},
-    {id:'w3', nombre:'Trabajador 3', esJesus:false},
-    {id:'w4', nombre:'Trabajador 4', esJesus:false}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const num=(v,d=0)=>{const n=parseFloat(v);return isNaN(n)?d:n};
+const int=(v,d=0)=>{const n=parseInt(v,10);return isNaN(n)?d:n};
+const toISO=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`};
+const parseISO=iso=>{const [y,m,d]=String(iso||'').split('-').map(Number);return new Date(y||1970,(m||1)-1,d||1)};
+const hoy=()=>toISO(new Date());
+function inicioSemana(d=new Date()){const dt=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=dt.getDay();dt.setDate(dt.getDate()+(day===0?-6:1-day));return toISO(dt)}
+function rangoSemana(iso){const a=parseISO(iso||hoy());const b=new Date(a.getFullYear(),a.getMonth(),a.getDate());b.setDate(b.getDate()+6);return [toISO(a),toISO(b)]}
+const enRango=(f,a,b)=>f>=a&&f<=b;
+
+const DEF={
+  version:7,
+  settings:{nombreFabrica:'Mi Fábrica de Tabacos',moneda:'$',miPct:30},
+  rates:{tabaco:0.06,capa:0.02,anillo:0.05,mazo:0.50,cajaArmado:1.00,cajaLlenado:0.50,mazoSize:25,cajaSize:25},
+  workers:[
+    {id:'jesus',nombre:'Jesús',esJesus:true},
+    {id:'w2',nombre:'Trabajador 2',esJesus:false},
+    {id:'w3',nombre:'Trabajador 3',esJesus:false},
+    {id:'w4',nombre:'Trabajador 4',esJesus:false}
   ],
-  vitolas: [
-    {id:'v1', nombre:'Robusto', precio:2.50},
-    {id:'v2', nombre:'Churchill', precio:3.20},
-    {id:'v3', nombre:'Toro', precio:2.80},
-    {id:'v4', nombre:'Panetela', precio:2.20},
-    {id:'v5', nombre:'Petit Corona', precio:2.00}
+  vitolas:[
+    {id:'v1',nombre:'Robusto',precio:2.50,anillos:1},
+    {id:'v2',nombre:'Churchill',precio:3.20,anillos:1},
+    {id:'v3',nombre:'Toro',precio:2.80,anillos:1},
+    {id:'v4',nombre:'Panetela',precio:2.20,anillos:1},
+    {id:'v5',nombre:'Petit Corona',precio:2.00,anillos:1}
   ],
-  production: [], // {id, fecha, workerId, vitolaId, cantidad, precioUnit, total}
-  jesusWork: [],  // {id, fecha, tabacos, capas}
-  sales: [],      // {id, fecha, cantidad, precioUnit, total, cobrado}
-  expenses: [],   // {id, fecha, descripcion, monto}
-  tasks: [],      // {id, titulo, prioridad, fechaLimite, realizada}
-  settings: {miPorcentaje:30}
+  production:[],sales:[],expenses:[],tasks:[]
 };
+const KEYS=['miFabricaTabacos_v7','miFabricaTabacos_v6','miFabricaTabacos_v5','miFabricaTabacos_v4','miFabricaTabacos_v3','miFabricaTabacos_v2'];
 
-let state = loadState();
-
-function loadState(){
-  try{
-    const raw = localStorage.getItem(KEY);
-    if(!raw) return structuredClone(DEFAULT_STATE);
-    const parsed = JSON.parse(raw);
-    return Object.assign(structuredClone(DEFAULT_STATE), parsed);
-  }catch(e){
-    return structuredClone(DEFAULT_STATE);
+function normalizar(p){
+  const d=clone(DEF);
+  if(!p||typeof p!=='object')return d;
+  const st=d;
+  const s=p.settings||{};
+  st.settings.nombreFabrica=String(s.nombreFabrica||p.nombreFabrica||st.settings.nombreFabrica).trim()||st.settings.nombreFabrica;
+  st.settings.moneda=String(s.moneda||'$').trim().slice(0,4)||'$';
+  let pct=s.miPct??s.miPorcentaje??p.rates?.miPct??p.settings?.miPorcentaje??30;
+  st.settings.miPct=Math.max(0,Math.min(100,num(pct,30)));
+  const pr=p.rates||{};
+  for(const k of ['tabaco','capa','anillo','mazo','cajaArmado','cajaLlenado']){
+    const val=pr[k]??(k==='anillo'?pr.anillado:undefined)??DEF.rates[k];
+    st.rates[k]=Math.max(0,num(val,DEF.rates[k]));
   }
-}
-function saveState(){
-  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
-}
-
-/* ===========================
-   UTILIDADES
-   =========================== */
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const fmt = n => '$' + (Number(n)||0).toFixed(2);
-const todayISO = () => new Date().toISOString().slice(0,10);
-function startOfWeekISO(d=new Date()){
-  const dt = new Date(d);
-  const day = dt.getDay(); // 0 dom
-  const diff = (day === 0 ? -6 : 1 - day); // lunes inicio
-  dt.setDate(dt.getDate() + diff);
-  return dt.toISOString().slice(0,10);
-}
-function weekRange(semanaISO){
-  const start = new Date(semanaISO + 'T00:00:00');
-  const end = new Date(start);
-  end.setDate(end.getDate() + 6);
-  return [start.toISOString().slice(0,10), end.toISOString().slice(0,10)];
-}
-function inRange(dateISO, a, b){ return dateISO >= a && dateISO <= b; }
-function workerById(id){ return state.workers.find(w=>w.id===id); }
-function vitolaById(id){ return state.vitolas.find(v=>v.id===id); }
-
-/* ===========================
-   CÁLCULOS SEMANA
-   =========================== */
-function calcularSemana(semanaISO){
-  const [ini, fin] = weekRange(semanaISO);
-
-  // Producción
-  const prodSem = state.production.filter(p => inRange(p.fecha, ini, fin));
-  const salarios = prodSem.reduce((s,p)=> s + (Number(p.total)||0), 0);
-
-  // Trabajo Jesús
-  const jSem = state.jesusWork.filter(j => inRange(j.fecha, ini, fin));
-  const servJesus = jSem.reduce((s,j)=>{
-    const tabacos = Number(j.tabacos)||0;
-    const capas = Number(j.capas)||0;
-    return s + (tabacos * 0.06) + (capas * 0.02);
-  },0);
-
-  // Ventas
-  const ventasSem = state.sales.filter(v => inRange(v.fecha, ini, fin));
-  const ventas = ventasSem.reduce((s,v)=> s + (Number(v.total)||0), 0);
-  const pendiente = ventasSem.filter(v=>!v.cobrado).reduce((s,v)=> s + (Number(v.total)||0), 0);
-
-  // Gastos
-  const gastosSem = state.expenses.filter(g => inRange(g.fecha, ini, fin));
-  const gastos = gastosSem.reduce((s,g)=> s + (Number(g.monto)||0), 0);
-
-  // Beneficio
-  const beneficio = ventas - salarios - servJesus - gastos;
-  const miParte = beneficio > 0 ? beneficio * (state.settings.miPorcentaje/100) : 0;
-
-  return {salarios, servJesus, ventas, pendiente, gastos, beneficio, miParte, prodSem, ventasSem, gastosSem, jSem};
+  st.rates.mazoSize=Math.max(1,int(pr.mazoSize,DEF.rates.mazoSize));
+  st.rates.cajaSize=Math.max(1,int(pr.cajaSize,DEF.rates.cajaSize));
+  if(Array.isArray(p.workers)&&p.workers.length){
+    st.workers=p.workers.map(w=>({id:String(w.id||uid()),nombre:String(w.nombre||'Trabajador').trim()||'Trabajador',esJesus:!!w.esJesus}));
+  }
+  if(Array.isArray(p.vitolas)&&p.vitolas.length){
+    st.vitolas=p.vitolas.map(v=>({id:String(v.id||uid()),nombre:String(v.nombre||'Vitola').trim()||'Vitola',precio:Math.max(0,num(v.precio,0)),anillos:Math.max(1,int(v.anillos,1))}));
+  }
+  if(Array.isArray(p.production)){
+    st.production=p.production.map(x=>({
+      id:String(x.id||uid()),fecha:x.fecha||hoy(),workerId:String(x.workerId||''),workerNombre:x.workerNombre||'',
+      vitolaId:String(x.vitolaId||''),vitolaNombre:x.vitolaNombre||'',etapa:x.etapa||'torcido',
+      cantidad:int(x.cantidad,0),precioUnit:num(x.precioUnit,0),total:num(x.total,0),
+      detalle:x.detalle||'',tabacos:int(x.tabacos,0),capas:int(x.capas,0),
+      anillosPorPuro:int(x.anillosPorPuro,0),totalAnillos:int(x.totalAnillos,0)
+    }));
+  }
+  if(Array.isArray(p.jesusWork)&&!st.production.some(x=>x.etapa==='revision')){
+    p.jesusWork.forEach(j=>{
+      const tab=int(j.tabacos,0),cap=int(j.capas,0);
+      st.production.push({
+        id:String(j.id||uid()),fecha:j.fecha||hoy(),workerId:'jesus',workerNombre:'Jesús',
+        vitolaId:'',vitolaNombre:'',etapa:'revision',cantidad:tab,precioUnit:0,
+        total:tab*st.rates.tabaco+cap*st.rates.capa,detalle:`${tab} tabacos · ${cap} capas`,
+        tabacos:tab,capas:cap,anillosPorPuro:0,totalAnillos:0
+      });
+    });
+  }
+  if(Array.isArray(p.sales)){
+    st.sales=p.sales.map(v=>{
+      const formato=v.formato||'suelto';
+      const cant=int(v.cantidad,0);
+      const pu=num(v.precioUnit,0);
+      let total=num(v.total,0);
+      if(!total)total=cant*pu;
+      let purosEq=int(v.purosEquivalentes,0);
+      if(!purosEq)purosEq=formato==='mazo'?cant*st.rates.mazoSize:formato==='caja'?cant*st.rates.cajaSize:cant;
+      return {
+        id:String(v.id||uid()),fecha:v.fecha||hoy(),formato,cantidad:cant,precioUnit:pu,total,
+        purosEquivalentes:purosEq,cliente:String(v.cliente||''),cobrado:!!v.cobrado,
+        formatoLabel:v.formatoLabel||'',costoExtra:Math.max(0,num(v.costoExtra,0))
+      };
+    });
+  }
+  if(Array.isArray(p.expenses)){
+    st.expenses=p.expenses.map(g=>({
+      id:String(g.id||uid()),fecha:g.fecha||hoy(),
+      descripcion:String(g.descripcion||'Gasto'),
+      monto:Math.max(0,num(g.monto,0)),
+      tipo:g.tipo==='material'?'material':'otro'
+    }));
+  }
+  if(Array.isArray(p.tasks)){
+    st.tasks=p.tasks.map(t=>({id:String(t.id||uid()),titulo:String(t.titulo||''),fechaLimite:t.fechaLimite||hoy(),prioridad:t.prioridad||'Media',realizada:!!t.realizada}));
+  }
+  return st;
 }
 
-/* ===========================
-   NAVEGACIÓN
-   =========================== */
-let currentView = 'home';
-let currentSemana = startOfWeekISO();
+function load(){
+  try{
+    for(const k of KEYS){
+      const raw=localStorage.getItem(k);
+      if(raw){
+        const st=normalizar(JSON.parse(raw));
+        if(k!=='miFabricaTabacos_v7')localStorage.setItem('miFabricaTabacos_v7',JSON.stringify(st));
+        return st;
+      }
+    }
+  }catch(e){}
+  return clone(DEF);
+}
+let S=load();
+const save=()=>{try{localStorage.setItem('miFabricaTabacos_v7',JSON.stringify(S))}catch(e){toast('No se pudo guardar',true)}};
+const fmt=n=>{const m=S.settings.moneda||'$';const v=Number(n)||0;return (v<0?'-':'')+m+Math.abs(v).toFixed(2)};
+const wById=id=>S.workers.find(w=>w.id===id);
+const vById=id=>S.vitolas.find(v=>v.id===id);
+const wName=(id,snap)=>snap||(wById(id)?.nombre)||'Trabajador';
+const vName=(id,snap)=>snap||(vById(id)?.nombre)||'Vitola';
 
-function go(view){ currentView = view; render(); window.scrollTo(0,0); }
+function toast(msg,bad=false){
+  let el=$('toast');
+  if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}
+  el.textContent=msg;
+  el.className='show'+(bad?' bad':'');
+  clearTimeout(toast._t);
+  toast._t=setTimeout(()=>{el.className=''},2200);
+}
+
+function calcSemana(iso){
+  const [ini,fin]=rangoSemana(iso);
+  const prod=S.production.filter(p=>enRango(p.fecha,ini,fin));
+  const salarios=prod.reduce((s,p)=>s+(Number(p.total)||0),0);
+  const ventasArr=S.sales.filter(v=>enRango(v.fecha,ini,fin));
+  const ventas=ventasArr.reduce((s,v)=>s+(Number(v.total)||0),0);
+  const ventasCobradas=ventasArr.filter(v=>v.cobrado).reduce((s,v)=>s+(Number(v.total)||0),0);
+  const pendiente=ventasArr.filter(v=>!v.cobrado).reduce((s,v)=>s+(Number(v.total)||0),0);
+  const costoExtraTotal=ventasArr.reduce((s,v)=>s+(Number(v.costoExtra)||0),0);
+  const gastosArr=S.expenses.filter(g=>enRango(g.fecha,ini,fin));
+  const gastosMaterial=gastosArr.filter(g=>g.tipo==='material').reduce((s,g)=>s+(Number(g.monto)||0),0);
+  const gastosOtro=gastosArr.filter(g=>g.tipo!=='material').reduce((s,g)=>s+(Number(g.monto)||0),0);
+  const costoMateriales=costoExtraTotal+gastosMaterial;
+  const neto=ventas-salarios-costoMateriales-gastosOtro;
+  const netoCobrado=ventasCobradas-salarios-costoMateriales-gastosOtro;
+  const pct=S.settings.miPct/100;
+  const ownerPct=1-pct;
+  const parte=neto>0?neto*pct:0;
+  const ownerPart=neto>0?neto*ownerPct:0;
+  const parteDisponible=netoCobrado>0?netoCobrado*pct:0;
+  return {ini,fin,prod,salarios,ventasArr,ventas,ventasCobradas,pendiente,costoExtraTotal,gastosArr,gastosMaterial,gastosOtro,costoMateriales,neto,netoCobrado,parte,ownerPart,parteDisponible,ownerPct};
+}
+
+let view='home', semana=inicioSemana(), editVitolaId=null, editWorkerId=null;
+function go(v){view=v;editVitolaId=null;editWorkerId=null;render();window.scrollTo(0,0)}
 
 function render(){
-  const app = document.getElementById('app');
-  const headerHTML = `
-    <div class="header">
-      <div class="kicker">ADMINISTRACIÓN SENCILLA</div>
-      <h1>Mi Fábrica de Tabacos</h1>
-      <p>Producción · pagos · ventas · ganancias</p>
-    </div>
-  `;
-
-  let content = '';
-  switch(currentView){
-    case 'home': content = viewHome(); break;
-    case 'produccion': content = viewProduccion(); break;
-    case 'trabajadores': content = viewTrabajadores(); break;
-    case 'vitolas': content = viewVitolas(); break;
-    case 'jesus': content = viewJesus(); break;
-    case 'ventas': content = viewVentas(); break;
-    case 'gastos': content = viewGastos(); break;
-    case 'tareas': content = viewTareas(); break;
-    case 'ganancias': content = viewGanancias(); break;
-    case 'backup': content = viewBackup(); break;
-    default: content = viewHome();
-  }
-
-  app.innerHTML = headerHTML + `<div class="wrap">${content}</div>`;
-
-  // Bind listeners
-  bindEvents();
+  const app=$('app');
+  const hd=`<div class="hd"><div class="k">ADMINISTRACIÓN DE FÁBRICA</div><h1>${esc(S.settings.nombreFabrica)}</h1><p>Torcido · terminado · ventas · ganancias</p></div>`;
+  const map={home:vHome,prod:vProd,term:vTerm,rev:vRev,vent:vVent,gast:vGast,pag:vPag,gan:vGan,trab:vTrab,vit:vVit,tar:vTar,tareas:vTareas,back:vBack};
+  const c=(map[view]||vHome)();
+  app.innerHTML=hd+`<div class="wrap">${c}</div>`;
+  bind();
 }
 
-/* ===========================
-   VISTA INICIO
-   =========================== */
-function viewHome(){
-  const s = calcularSemana(currentSemana);
-  const [ini, fin] = weekRange(currentSemana);
-  return `
-    <div class="section-title" style="margin-top:4px;">Resumen de la semana</div>
-    <div class="form-card" style="padding:14px 16px;">
-      <label style="display:block;font-size:13px;font-weight:600;color:var(--verde);margin-bottom:8px;">Semana que quieres consultar</label>
-      <input type="date" id="semanaInput" value="${currentSemana}" style="width:100%;padding:13px 14px;border:1.5px solid #ddd6c6;border-radius:12px;background:#fdfbf6;text-align:center;font-weight:600;-webkit-appearance:none;">
+function weekBar(){
+  return `<div class="fc wb">
+    <label>Semana que quieres consultar</label>
+    <div class="wbrow">
+      <input type="date" id="semInput" value="${esc(semana)}">
+      <button type="button" class="bm" id="btnSemNow">Semana actual</button>
     </div>
-
-    <div class="grid2">
-      <div class="card"><div class="label">Ventas registradas</div><div class="value">${fmt(s.ventas)}</div></div>
-      <div class="card"><div class="label">Salarios + servicios</div><div class="value">${fmt(s.salarios + s.servJesus)}</div></div>
-      <div class="card"><div class="label">Otros gastos</div><div class="value">${fmt(s.gastos)}</div></div>
-      <div class="card"><div class="label">Tu ${state.settings.miPorcentaje} % estimado</div><div class="value dorado">${fmt(s.miParte)}</div></div>
-    </div>
-
-    <div class="aviso">
-      Pendiente de cobro esta semana: <strong>${fmt(s.pendiente)}</strong>. Tu ${state.settings.miPorcentaje} % es estimado sobre las ventas registradas, incluso las que aún no se han cobrado; no retires dinero que todavía no hayas recibido.
-    </div>
-
-    <div class="section-title">¿Qué deseas hacer?</div>
-    <div class="menu-grid">
-      <button class="menu-btn destacado" data-go="produccion">
-        <span class="ico">🌿</span>
-        <span class="t">Registrar producción</span>
-        <span class="s">Producción semanal por trabajador</span>
-      </button>
-      <button class="menu-btn" data-go="trabajadores">
-        <span class="ico">👥</span>
-        <span class="t">Trabajadores</span>
-        <span class="s">Añadir o editar nombres</span>
-      </button>
-      <button class="menu-btn" data-go="jesus">
-        <span class="ico">🤝</span>
-        <span class="t">Trabajo de Jesús</span>
-        <span class="s">Tabacos y capas revisadas</span>
-      </button>
-      <button class="menu-btn destacado" data-go="ventas">
-        <span class="ico">💵</span>
-        <span class="t">Registrar venta</span>
-        <span class="s">Fecha, cantidad y cobro</span>
-      </button>
-      <button class="menu-btn" data-go="gastos">
-        <span class="ico">🧾</span>
-        <span class="t">Registrar gasto</span>
-        <span class="s">Gastos que no sean salarios</span>
-      </button>
-      <button class="menu-btn" data-go="tareas">
-        <span class="ico">📌</span>
-        <span class="t">Tareas pendientes</span>
-        <span class="s">Prioridad y fecha límite</span>
-      </button>
-      <button class="menu-btn" data-go="vitolas">
-        <span class="ico">🚬</span>
-        <span class="t">Tipos de puros</span>
-        <span class="s">Vitolas y tarifas</span>
-      </button>
-      <button class="menu-btn" data-go="ganancias">
-        <span class="ico">📊</span>
-        <span class="t">Mis ganancias</span>
-        <span class="s">Detalle semanal</span>
-      </button>
-    </div>
-
-    <div style="margin-top:16px;">
-      <button class="btn-mini" data-go="backup" style="width:100%;">💾 Copia de seguridad (exportar / importar)</button>
-    </div>
-
-    <div class="footer">Tus registros se guardan en este dispositivo. Haz una copia de seguridad con frecuencia.</div>
-  `;
+  </div>`;
 }
 
-/* ===========================
-   PRODUCCIÓN
-   =========================== */
-function viewProduccion(){
-  const [ini, fin] = weekRange(currentSemana);
-  const prodSem = state.production.filter(p=>inRange(p.fecha,ini,fin));
+function vHome(){
+  const s=calcSemana(semana);
+  const pct=S.settings.miPct;
+  const opct=Math.round(s.ownerPct*100);
   return `
-    <a class="back" data-go="home">← Volver al inicio</a>
-    <div class="section-title">Registrar producción</div>
-    <div class="form-card">
-      <div class="field"><label>Fecha</label><input type="date" id="prodFecha" value="${todayISO()}"></div>
-      <div class="field"><label>Trabajador</label><select id="prodWorker">${state.workers.map(w=>`<option value="${w.id}">${w.nombre}</option>`).join('')}</select></div>
-      <div class="field"><label>Vitola</label><select id="prodVitola">${state.vitolas.map(v=>`<option value="${v.id}">${v.nombre} — ${fmt(v.precio)}</option>`).join('')}</select></div>
-      <div class="field"><label>Cantidad de puros</label><input type="number" id="prodCant" min="1" step="1" placeholder="Ej. 50"></div>
-      <button class="btn-primary" id="btnGuardarProd">Guardar producción</button>
-    </div>
-
-    <div class="section-title" style="font-size:17px;">Producción de esta semana</div>
-    ${prodSem.length ? prodSem.map(p=>{
-      const w = workerById(p.workerId), v = vitolaById(p.vitolaId);
-      return `<div class="item">
-        <div class="info">
-          <div class="name">${w?w.nombre:'?'} · ${v?v.nombre:'?'}</div>
-          <div class="meta">${p.fecha} · ${p.cantidad} puros × ${fmt(p.precioUnit)}</div>
-        </div>
-        <div class="amount">${fmt(p.total)}</div>
-        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-prod="${p.id}">✕</button>
-      </div>`;
-    }).join('') : `<div class="empty">No hay producción registrada esta semana.</div>`}
-  `;
+  <div class="st" style="margin-top:2px">Resumen de la semana</div>
+  ${weekBar()}
+  <div class="grid2">
+    <div class="card"><div class="l">Ventas registradas</div><div class="val">${fmt(s.ventas)}</div></div>
+    <div class="card"><div class="l">Beneficio neto</div><div class="val ${s.neto<0?'r':''}">${fmt(s.neto)}</div></div>
+    <div class="card"><div class="l">Tu ${pct}% estimado</div><div class="val d">${fmt(s.parte)}</div></div>
+    <div class="card"><div class="l">Tu ${pct}% disponible</div><div class="val d">${fmt(s.parteDisponible)}</div></div>
+    <div class="card"><div class="l">Dueño ${opct}%</div><div class="val">${fmt(s.ownerPart)}</div></div>
+    <div class="card"><div class="l">Pendiente de cobro</div><div class="val ${s.pendiente>0?'d':''}">${fmt(s.pendiente)}</div></div>
+  </div>
+  <div class="aviso">
+    <strong>Desglose:</strong><br>
+    − Pagos producción: ${fmt(s.salarios)}<br>
+    − Costos materiales: ${fmt(s.costoMateriales)}<br>
+    − Otros gastos: ${fmt(s.gastosOtro)}<br>
+    = Beneficio neto: <strong>${fmt(s.neto)}</strong><br><br>
+    Tu ${pct}% disponible se calcula solo con ventas cobradas. <strong>No retires dinero pendiente de cobro.</strong>
+  </div>
+  <div class="st">Producción</div>
+  <div class="mg">
+    <button type="button" class="mb dest" data-go="prod"><span class="ic">🌿</span><span class="t">Torcido</span><span class="s">Puros por trabajador y vitola</span></button>
+    <button type="button" class="mb dest" data-go="term"><span class="ic">💼</span><span class="t">Terminado</span><span class="s">Anillado por anillo, mazos y cajas</span></button>
+    <button type="button" class="mb" data-go="rev"><span class="ic">🍃</span><span class="t">Revisión de tabacos y capas</span><span class="s">${fmt(S.rates.tabaco)}/tabaco · ${fmt(S.rates.capa)}/capa</span></button>
+    <button type="button" class="mb" data-go="pag"><span class="ic">💰</span><span class="t">Pagos por trabajador</span><span class="s">Desglose semanal por etapa</span></button>
+  </div>
+  <div class="st">Ventas y gastos</div>
+  <div class="mg">
+    <button type="button" class="mb dest" data-go="vent"><span class="ic">💵</span><span class="t">Registrar venta</span><span class="s">Suelto, mazo o caja</span></button>
+    <button type="button" class="mb" data-go="gast"><span class="ic">🧾</span><span class="t">Registrar gasto</span><span class="s">Materiales en lote u otros</span></button>
+    <button type="button" class="mb" data-go="gan"><span class="ic">📊</span><span class="t">Mis ganancias</span><span class="s">Beneficio, tu parte y dueño</span></button>
+    <button type="button" class="mb" data-go="tareas"><span class="ic">📌</span><span class="t">Tareas pendientes</span><span class="s">Prioridad y fecha límite</span></button>
+  </div>
+  <div class="st">Configuración</div>
+  <div class="mg">
+    <button type="button" class="mb" data-go="vit"><span class="ic">🚬</span><span class="t">Tipos de puros</span><span class="s">Vitolas, precio y anillos</span></button>
+    <button type="button" class="mb" data-go="trab"><span class="ic">👥</span><span class="t">Trabajadores</span><span class="s">Añadir, editar o eliminar</span></button>
+    <button type="button" class="mb" data-go="tar"><span class="ic">⚙️</span><span class="t">Ajustes y tarifas</span><span class="s">Todos los parámetros</span></button>
+    <button type="button" class="mb" data-go="back"><span class="ic">💾</span><span class="t">Copia de seguridad</span><span class="s">Exportar / importar</span></button>
+  </div>
+  <div class="ft">Tus registros se guardan solo en este iPhone. Exporta copias con frecuencia.</div>`;
 }
 
-/* ===========================
-   TRABAJADORES
-   =========================== */
-function viewTrabajadores(){
+function vProd(){
+  const [ini,fin]=rangoSemana(semana);
+  const lista=S.production.filter(p=>p.etapa==='torcido'&&enRango(p.fecha,ini,fin)).slice().reverse();
   return `
-    <a class="back" data-go="home">← Volver al inicio</a>
-    <div class="section-title">Trabajadores</div>
-    <div class="form-card">
-      <div class="field"><label>Nuevo trabajador</label><input type="text" id="newWorkerName" placeholder="Nombre"></div>
-      <button class="btn-primary" id="btnAddWorker">Añadir trabajador</button>
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Torcido de puros</div>
+  ${weekBar()}
+  <div class="fc">
+    <div class="fld"><label>Fecha</label><input type="date" id="prFecha" value="${hoy()}"></div>
+    <div class="fld"><label>Trabajador (torcedor)</label><select id="prWorker">${S.workers.map(w=>`<option value="${esc(w.id)}">${esc(w.nombre)}</option>`).join('')}</select></div>
+    <div class="fld"><label>Vitola</label><select id="prVitola">${S.vitolas.map(v=>`<option value="${esc(v.id)}">${esc(v.nombre)} — ${fmt(v.precio)}/puro (${v.anillos} anillo${v.anillos>1?'s':''})</option>`).join('')}</select></div>
+    <div class="fld"><label>Cantidad de puros torcidos</label><input type="number" id="prCant" min="1" step="1" placeholder="Ej. 50" inputmode="numeric"></div>
+    <div class="prev" id="prPrev">Total: ${fmt(0)}</div>
+    <button type="button" class="bp" id="btnProd">Guardar torcido</button>
+  </div>
+  <div class="st" style="font-size:16px">Torcido de esta semana</div>
+  ${lista.length?lista.map(p=>{
+    const wn=wName(p.workerId,p.workerNombre),vn=vName(p.vitolaId,p.vitolaNombre);
+    return `<div class="it"><div class="in"><div class="nm">${esc(wn)} · ${esc(vn)}</div><div class="mt">${esc(p.fecha)} · ${p.cantidad} puros × ${fmt(p.precioUnit)}</div></div><div class="am">${fmt(p.total)}</div><button type="button" class="bd" data-dp="${esc(p.id)}">✕</button></div>`;
+  }).join(''):`<div class="emp">No hay torcido registrado esta semana.</div>`}`;
+}
+
+function vTerm(){
+  const [ini,fin]=rangoSemana(semana);
+  const ets=['anillado','mazo','cajaArmado','cajaLlenado'];
+  const lista=S.production.filter(p=>ets.includes(p.etapa)&&enRango(p.fecha,ini,fin)).slice().reverse();
+  const lab={anillado:'Anillado',mazo:'Armar mazo',cajaArmado:'Armar caja',cajaLlenado:'Llenar caja'};
+  return `
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Terminado</div>
+  ${weekBar()}
+  <div class="fc">
+    <div class="fld"><label>Etapa de terminado</label>
+      <select id="tmEtapa">
+        <option value="anillado">Anillado (${fmt(S.rates.anillo)} por anillo)</option>
+        <option value="mazo">Armar mazo (${fmt(S.rates.mazo)} por mazo de ${S.rates.mazoSize})</option>
+        <option value="cajaArmado">Armar caja (${fmt(S.rates.cajaArmado)} por caja)</option>
+        <option value="cajaLlenado">Llenar caja (${fmt(S.rates.cajaLlenado)} por caja)</option>
+      </select>
     </div>
-    ${state.workers.map(w=>`
-      <div class="item">
-        <div class="info"><div class="name">${w.nombre} ${w.esJesus?'<span class="badge">Jesús</span>':''}</div></div>
-        ${w.esJesus?'':`<button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-worker="${w.id}">✕</button>`}
+    <div class="fld"><label>Fecha</label><input type="date" id="tmFecha" value="${hoy()}"></div>
+    <div class="fld"><label>Trabajador</label><select id="tmWorker">${S.workers.map(w=>`<option value="${esc(w.id)}">${esc(w.nombre)}</option>`).join('')}</select></div>
+    <div class="fld" id="boxTmVit"><label>Vitola (define cuántos anillos lleva cada puro)</label><select id="tmVitola">${S.vitolas.map(v=>`<option value="${esc(v.id)}">${esc(v.nombre)} — ${v.anillos} anillo${v.anillos>1?'s':''}/puro</option>`).join('')}</select></div>
+    <div class="fld"><label id="lblTmCant">Cantidad de puros anillados</label><input type="number" id="tmCant" min="1" step="1" placeholder="Ej. 25" inputmode="numeric"></div>
+    <div class="prev" id="tmPrev">Total: ${fmt(0)}</div>
+    <button type="button" class="bp" id="btnTerm">Guardar terminado</button>
+    <p class="empty-note">El anillado se paga por anillo × anillos de la vitola.</p>
+  </div>
+  <div class="st" style="font-size:16px">Terminado de esta semana</div>
+  ${lista.length?lista.map(p=>`
+    <div class="it"><div class="in"><div class="nm">${esc(wName(p.workerId,p.workerNombre))} · ${lab[p.etapa]||p.etapa}</div><div class="mt">${esc(p.fecha)} · ${esc(p.detalle||'')}</div></div><div class="am">${fmt(p.total)}</div><button type="button" class="bd" data-dp="${esc(p.id)}">✕</button></div>
+  `).join(''):`<div class="emp">No hay terminado esta semana.</div>`}`;
+}
+
+function vRev(){
+  const [ini,fin]=rangoSemana(semana);
+  const lista=S.production.filter(p=>p.etapa==='revision'&&enRango(p.fecha,ini,fin)).slice().reverse();
+  return `
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Revisión de tabacos y capas</div>
+  ${weekBar()}
+  <div class="fc">
+    <div class="fld"><label>Fecha</label><input type="date" id="rvFecha" value="${hoy()}"></div>
+    <div class="fld"><label>Persona que realizó</label><select id="rvWorker">${S.workers.map(w=>`<option value="${esc(w.id)}" ${w.esJesus?'selected':''}>${esc(w.nombre)}</option>`).join('')}</select></div>
+    <div class="fld"><label>Tabacos revisados y picados</label><input type="number" id="rvTab" min="0" step="1" placeholder="Cantidad total" inputmode="numeric"></div>
+    <div class="fld"><label>Capas revisadas y seleccionadas</label><input type="number" id="rvCap" min="0" step="1" placeholder="Cantidad" inputmode="numeric"></div>
+    <div class="prev" id="rvPrev">Total: ${fmt(0)}</div>
+    <button type="button" class="bp" id="btnRev">Guardar revisión</button>
+    <p class="empty-note">Tabacos: ${fmt(S.rates.tabaco)} c/u (${fmt(S.rates.tabaco*25)} por 25) · Capas: ${fmt(S.rates.capa)} c/u</p>
+  </div>
+  <div class="st" style="font-size:16px">Revisión de esta semana</div>
+  ${lista.length?lista.map(p=>`
+    <div class="it"><div class="in"><div class="nm">${esc(wName(p.workerId,p.workerNombre))}</div><div class="mt">${esc(p.fecha)} · ${esc(p.detalle||`${p.tabacos||0} tabacos · ${p.capas||0} capas`)}</div></div><div class="am">${fmt(p.total)}</div><button type="button" class="bd" data-dp="${esc(p.id)}">✕</button></div>
+  `).join(''):`<div class="emp">No hay revisión esta semana.</div>`}`;
+}
+
+function vVent(){
+  const [ini,fin]=rangoSemana(semana);
+  const lista=S.sales.filter(v=>enRango(v.fecha,ini,fin)).slice().reverse();
+  const mSize=S.rates.mazoSize,cSize=S.rates.cajaSize;
+  return `
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Registrar venta</div>
+  ${weekBar()}
+  <div class="fc">
+    <div class="fld"><label>Fecha</label><input type="date" id="vnFecha" value="${hoy()}"></div>
+    <div class="fld"><label>Formato</label>
+      <select id="vnFormato">
+        <option value="suelto">Puros sueltos (unidad)</option>
+        <option value="mazo">Mazo de ${mSize} puros</option>
+        <option value="caja">Caja de ${cSize} puros</option>
+      </select>
+    </div>
+    <div class="fld"><label id="lblVnCant">Cantidad de puros</label><input type="number" id="vnCant" min="1" step="1" placeholder="Ej. 25" inputmode="numeric"></div>
+    <div class="fld"><label id="lblVnPrec">Precio por puro (${esc(S.settings.moneda)})</label><input type="number" id="vnPrecio" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></div>
+    <div class="fld">
+      <label>Costo extra de materiales (opcional)</label>
+      <input type="number" id="vnCostoExtra" min="0" step="0.01" placeholder="0.00" inputmode="decimal">
+      <p class="hint">Cajas, anillos, papelitos y celofán <strong>de esta venta específica</strong>. NO lo pongas aquí si ya lo registraste en "Registrar gasto".</p>
+    </div>
+    <div class="fld"><label>Cliente (opcional)</label><input type="text" id="vnCliente" placeholder="Nombre del comprador"></div>
+    <div class="fld"><label>Estado de cobro</label>
+      <select id="vnCobrado"><option value="1">Cobrado</option><option value="0">Pendiente</option></select>
+    </div>
+    <div class="prev" id="vnPrev">Total: ${fmt(0)}</div>
+    <button type="button" class="bp" id="btnVenta">Guardar venta</button>
+  </div>
+  <div class="st" style="font-size:16px">Ventas de esta semana</div>
+  ${lista.length?lista.map(v=>{
+    const fl=v.formatoLabel||(v.formato==='mazo'?`Mazo (${mSize})`:v.formato==='caja'?`Caja (${cSize})`:'Suelto');
+    const eq=(v.formato==='mazo'||v.formato==='caja')?` · ${v.purosEquivalentes} puros`:'';
+    const ce=v.costoExtra>0?` · Extra: ${fmt(v.costoExtra)}`:'';
+    return `<div class="it">
+      <div class="in">
+        <div class="nm">${esc(fl)} · ${v.cantidad}${v.cliente?` · ${esc(v.cliente)}`:''}</div>
+        <div class="mt">${esc(v.fecha)}${eq}${ce} · ${v.cobrado?'<span class="tag">Cobrado</span>':'<span class="tag p">Pendiente</span>'}</div>
       </div>
-    `).join('')}
-  `;
+      <div class="am ${v.cobrado?'':'p'}">${fmt(v.total)}</div>
+      <button type="button" class="bg" data-cobrar="${esc(v.id)}">${v.cobrado?'↺':'✓'}</button>
+      <button type="button" class="bd" data-dv="${esc(v.id)}">✕</button>
+    </div>`;
+  }).join(''):`<div class="emp">No hay ventas esta semana.</div>`}`;
 }
 
-/* ===========================
-   VITOLAS
-   =========================== */
-function viewVitolas(){
+function vGast(){
+  const [ini,fin]=rangoSemana(semana);
+  const lista=S.expenses.filter(g=>enRango(g.fecha,ini,fin)).slice().reverse();
   return `
-    <a class="back" data-go="home">← Volver al inicio</a>
-    <div class="section-title">Tipos de puros (vitolas)</div>
-    <div class="form-card">
-      <div class="field"><label>Nombre de la vitola</label><input type="text" id="newVitolaName" placeholder="Ej. Double Corona"></div>
-      <div class="field"><label>Precio por unidad ($)</label><input type="number" id="newVitolaPrecio" min="0" step="0.01" placeholder="0.00"></div>
-      <button class="btn-primary" id="btnAddVitola">Añadir vitola</button>
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Registrar gasto</div>
+  ${weekBar()}
+  <div class="fc">
+    <div class="fld"><label>Fecha</label><input type="date" id="gsFecha" value="${hoy()}"></div>
+    <div class="fld">
+      <label>Categoría</label>
+      <select id="gsTipo">
+        <option value="material">Materiales (cajas, anillos, papelitos…)</option>
+        <option value="otro" selected>Otro (luz, renta, etc.)</option>
+      </select>
+      <p class="hint">Si compras materiales en lote, regístralos aquí. <strong>NO</strong> los pongas también como "costo extra" en las ventas.</p>
     </div>
-    ${state.vitolas.map(v=>`
-      <div class="item">
-        <div class="info"><div class="name">${v.nombre}</div><div class="meta">Tarifa por puro</div></div>
-        <div class="amount">${fmt(v.precio)}</div>
-        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-vitola="${v.id}">✕</button>
-      </div>
-    `).join('')}
-  `;
+    <div class="fld"><label>Descripción</label><input type="text" id="gsDesc" placeholder="Ej. Cajas, anillos o electricidad"></div>
+    <div class="fld"><label>Monto (${esc(S.settings.moneda)})</label><input type="number" id="gsMonto" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></div>
+    <button type="button" class="bp" id="btnGasto">Guardar gasto</button>
+    <p class="empty-note">Salarios y revisiones se descuentan solos; no los pongas aquí.</p>
+  </div>
+  <div class="st" style="font-size:16px">Gastos de esta semana</div>
+  ${lista.length?lista.map(g=>`<div class="it"><div class="in"><div class="nm">${esc(g.descripcion)}</div><div class="mt">${esc(g.fecha)} · <span class="tag ${g.tipo==='material'?'p':''}">${g.tipo==='material'?'Material':'Otro'}</span></div></div><div class="am">${fmt(g.monto)}</div><button type="button" class="bd" data-dg="${esc(g.id)}">✕</button></div>`).join(''):`<div class="emp">No hay gastos esta semana.</div>`}`;
 }
 
-/* ===========================
-   JESÚS
-   =========================== */
-function viewJesus(){
-  const [ini, fin] = weekRange(currentSemana);
-  const jSem = state.jesusWork.filter(j=>inRange(j.fecha,ini,fin));
-  return `
-    <a class="back" data-go="home">← Volver al inicio</a>
-    <div class="section-title">Trabajo adicional de Jesús</div>
-    <div class="form-card">
-      <div class="field"><label>Fecha</label><input type="date" id="jFecha" value="${todayISO()}"></div>
-      <div class="field"><label>Tabacos revisados y picados</label><input type="number" id="jTabacos" min="0" step="1" placeholder="Cantidad total"></div>
-      <div class="field"><label>Capas revisadas y seleccionadas</label><input type="number" id="jCapas" min="0" step="1" placeholder="Cantidad"></div>
-      <button class="btn-primary" id="btnGuardarJesus">Guardar trabajo de Jesús</button>
-      <p style="font-size:12px;color:var(--texto2);margin:10px 0 0;">Tabacos: $0.06 c/u · Capas: $0.02 c/u</p>
-    </div>
-    <div class="section-title" style="font-size:17px;">Registros de esta semana</div>
-    ${jSem.length ? jSem.map(j=>{
-      const sub = (Number(j.tabacos)||0)*0.06 + (Number(j.capas)||0)*0.02;
-      return `<div class="item">
-        <div class="info">
-          <div class="name">${j.fecha}</div>
-          <div class="meta">${j.tabacos||0} tabacos · ${j.capas||0} capas</div>
-        </div>
-        <div class="amount">${fmt(sub)}</div>
-        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-jesus="${j.id}">✕</button>
-      </div>`;
-    }).join('') : `<div class="empty">No hay registros de Jesús esta semana.</div>`}
-  `;
-}
-
-/* ===========================
-   VENTAS
-   =========================== */
-function viewVentas(){
-  const [ini, fin] = weekRange(currentSemana);
-  const ventasSem = state.sales.filter(v=>inRange(v.fecha,ini,fin));
-  return `
-    <a class="back" data-go="home">← Volver al inicio</a>
-    <div class="section-title">Registrar venta</div>
-    <div class="form-card">
-      <div class="field"><label>Fecha</label><input type="date" id="ventaFecha" value="${todayISO()}"></div>
-      <div class="field"><label>Cantidad</label><input type="number" id="ventaCant" min="1" step="1" placeholder="Ej. 20"></div>
-      <div class="field"><label>Precio por unidad ($)</label><input type="number" id="ventaPrecio" min="0" step="0.01" placeholder="0.00"></div>
-      <div class="field"><label>Estado de cobro</label>
-        <select id="ventaCobrado">
-          <option value="1">Cobrado</option>
-          <option value="0">Pendiente</option>
-        </select>
-      </div>
-      <button class="btn-primary" id="btnGuardarVenta">Guardar venta</button>
-    </div>
-    <div class="section-title" style="font-size:17px;">Ventas de esta semana</div>
-    ${ventasSem.length ? ventasSem.map(v=>`
-      <div class="item">
-        <div class="info">
-          <div class="name">${v.fecha}</div>
-          <div class="meta">${v.cantidad} × ${fmt(v.precioUnit)}</div>
-        </div>
-        <div class="amount ${v.cobrado?'':'pend'}">${fmt(v.total)}</div>
-        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-venta="${v.id}">✕</button>
-      </div>
-    `).join('') : `<div class="empty">No hay ventas esta semana.</div>`}
-  `;
-}
-
-/* ===========================
-   GASTOS
-   =========================== */
-function viewGastos(){
-  const [ini, fin] = weekRange(currentSemana);
-  const gastosSem = state.expenses.filter(g=>inRange(g.fecha,ini,fin));
-  return `
-    <a class="back" data-go="home">← Volver al inicio</a>
-    <div class="section-title">Registrar gasto</div>
-    <div class="form-card">
-      <div class="field"><label>Fecha</label><input type="date" id="gastoFecha" value="${todayISO()}"></div>
-      <div class="field"><label>Descripción</label><input type="text" id="gastoDesc" placeholder="Ej. Electricidad"></div>
-      <div class="field"><label>Monto ($)</label><input type="number" id="gastoMonto" min="0" step="0.01" placeholder="0.00"></div>
-      <button class="btn-primary" id="btnGuardarGasto">Guardar gasto</button>
-      <p style="font-size:12px;color:var(--texto2);margin:10px 0 0;">No registres aquí salarios ni servicios de Jesús; ya se descuentan automáticamente.</p>
-    </div>
-    <div class="section-title" style="font-size:17px;">Gastos de esta semana</div>
-    ${gastosSem.length ? gastosSem.map(g=>`
-      <div class="item">
-        <div class="info"><div class="name">${g.descripcion}</div><div class="meta">${g.fecha}</div></div>
-        <div class="amount">${fmt(g.monto)}</div>
-        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-gasto="${g.id}">✕</button>
-      </div>
-    `).join('') : `<div class="empty">No hay gastos esta semana.</div>`}
-  `;
-}
-
-/* ===========================
-   TAREAS
-   =========================== */
-function viewTareas(){
-  return `
-    <a class="back" data-go="home">← Volver al inicio</a>
-    <div class="section-title">Tareas pendientes</div>
-    <div class="form-card">
-      <div class="field"><label>Tarea</label><input type="text" id="tareaTitulo" placeholder="Descripción"></div>
-      <div class="field"><label>Fecha límite</label><input type="date" id="tareaFecha" value="${todayISO()}"></div>
-      <div class="field"><label>Prioridad</label>
-        <select id="tareaPrioridad">
-          <option value="Alta">Alta</option>
-          <option value="Media">Media</option>
-          <option value="Baja">Baja</option>
-        </select>
-      </div>
-      <button class="btn-primary" id="btnGuardarTarea">Guardar</button>
-    </div>
-    ${state.tasks.length ? state.tasks.map(t=>`
-      <div class="item">
-        <div class="info">
-          <div class="name">${t.titulo}</div>
-          <div class="meta">${t.fechaLimite} · <span class="badge ${t.prioridad.toLowerCase()}">${t.prioridad}</span></div>
-        </div>
-        <button class="btn-mini" data-toggle-tarea="${t.id}">${t.realizada?'✅':'☐'}</button>
-        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-tarea="${t.id}">✕</button>
-      </div>
-    `).join('') : `<div class="empty">Todavía no hay tareas.</div>`}
-  `;
-}
-
-/* ===========================
-   GANANCIAS
-   =========================== */
-function viewGanancias(){
-  const s = calcularSemana(currentSemana);
-  return `
-    <a class="back" data-go="home">← Volver al inicio</a>
-    <div class="section-title">Mis ganancias</div>
-    <div class="card" style="margin-bottom:14px;">
-      <div class="label">Beneficio neto de la semana</div>
-      <div class="value">${fmt(s.beneficio)}</div>
-    </div>
-    <div class="card" style="margin-bottom:14px;">
-      <div class="label">Tu ${state.settings.miPorcentaje} %</div>
-      <div class="value dorado">${fmt(s.miParte)}</div>
-    </div>
-    <div class="form-card">
-      <div class="field"><label>Porcentaje de tu participación (%)</label><input type="number" id="miPct" min="0" max="100" step="1" value="${state.settings.miPorcentaje}"></div>
-      <button class="btn-primary" id="btnGuardarPct">Guardar porcentaje</button>
-    </div>
-    <div class="card">
-      <div class="label">Desglose</div>
-      <p style="margin:10px 0 0;font-size:14px;line-height:1.8;">
-        Ventas: <strong>${fmt(s.ventas)}</strong><br>
-        − Salarios producción: <strong>${fmt(s.salarios)}</strong><br>
-        − Servicios Jesús: <strong>${fmt(s.servJesus)}</strong><br>
-        − Otros gastos: <strong>${fmt(s.gastos)}</strong><br>
-        = Beneficio neto: <strong>${fmt(s.beneficio)}</strong><br>
-        Tu parte: <strong>${fmt(s.miParte)}</strong><br>
-        Pendiente de cobro: <strong>${fmt(s.pendiente)}</strong>
-      </p>
-    </div>
-  `;
-}
-
-/* ===========================
-   BACKUP
-   =========================== */
-function viewBackup(){
-  return `
-    <a class="back" data-go="home">← Volver al inicio</a>
-    <div class="section-title">Copia de seguridad</div>
-    <div class="form-card">
-      <p style="font-size:14px;color:var(--texto2);line-height:1.5;margin-top:0;">Exporta tus datos a un archivo JSON para guardarlo en tu iPhone o en iCloud. Luego puedes importarlo si cambias de teléfono o borras datos de Safari.</p>
-      <button class="btn-primary" id="btnExportar" style="margin-bottom:10px;">Exportar copia de seguridad</button>
-      <label class="btn-mini" style="display:block;text-align:center;padding:12px;">Importar copia de seguridad
-        <input type="file" id="inputImportar" accept="application/json" style="display:none;">
-      </label>
-    </div>
-  `;
-}
-
-/* ===========================
-   EVENTOS
-   =========================== */
-function bindEvents(){
-  // Navegación
-  document.querySelectorAll('[data-go]').forEach(el=>{
-    el.addEventListener('click', e=>{ e.preventDefault(); go(el.getAttribute('data-go')); });
+function vPag(){
+  const [ini,fin]=rangoSemana(semana);
+  const prod=S.production.filter(p=>enRango(p.fecha,ini,fin));
+  const por={};
+  prod.forEach(p=>{
+    const key=p.workerId||'sin';
+    if(!por[key])por[key]={nombre:wName(p.workerId,p.workerNombre),total:0,etapas:{}};
+    por[key].total+=Number(p.total)||0;
+    const et=p.etapa||'otro';
+    por[key].etapas[et]=(por[key].etapas[et]||0)+(Number(p.total)||0);
   });
+  const nomEt={torcido:'Torcido',anillado:'Anillado',mazo:'Mazos',cajaArmado:'Armar caja',cajaLlenado:'Llenar caja',revision:'Revisión'};
+  const total=Object.values(por).reduce((s,x)=>s+x.total,0);
+  const rows=Object.keys(por).map(k=>{
+    const d=por[k];
+    const desg=Object.keys(d.etapas).map(et=>`${nomEt[et]||et}: ${fmt(d.etapas[et])}`).join(' · ');
+    return `<div class="it"><div class="in"><div class="nm">${esc(d.nombre)}</div><div class="mt">${esc(desg)}</div></div><div class="am">${fmt(d.total)}</div></div>`;
+  }).join('');
+  return `
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Pagos por trabajador</div>
+  ${weekBar()}
+  ${rows||`<div class="emp">No hay pagos registrados esta semana.</div>`}
+  ${rows?`<div class="fc" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><strong style="color:var(--v)">Total de producción</strong><span style="font-size:19px;font-weight:800;color:var(--v)">${fmt(total)}</span></div>`:''}`;
+}
 
-  // Semana
-  const semanaInput = document.getElementById('semanaInput');
-  if(semanaInput){
-    semanaInput.addEventListener('change', e=>{
-      currentSemana = e.target.value;
-      render();
+function vGan(){
+  const s=calcSemana(semana);
+  const pct=S.settings.miPct;
+  const opct=Math.round(s.ownerPct*100);
+  return `
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Mis ganancias</div>
+  ${weekBar()}
+  <div class="grid2">
+    <div class="card"><div class="l">Ventas</div><div class="val">${fmt(s.ventas)}</div></div>
+    <div class="card"><div class="l">Beneficio neto</div><div class="val ${s.neto<0?'r':''}">${fmt(s.neto)}</div></div>
+    <div class="card"><div class="l">Tu ${pct}% estimado</div><div class="val d">${fmt(s.parte)}</div></div>
+    <div class="card"><div class="l">Dueño ${opct}%</div><div class="val">${fmt(s.ownerPart)}</div></div>
+    <div class="card"><div class="l">Tu ${pct}% disponible</div><div class="val d">${fmt(s.parteDisponible)}</div></div>
+    <div class="card"><div class="l">Pendiente de cobro</div><div class="val ${s.pendiente>0?'d':''}">${fmt(s.pendiente)}</div></div>
+  </div>
+  <div class="aviso">
+    El <strong>disponible</strong> se calcula solo sobre ventas <strong>cobradas</strong>. Lo pendiente no es dinero tuyo todavía.
+  </div>
+  <div class="card">
+    <div class="l">Desglose completo</div>
+    <p style="margin:10px 0 0;font-size:14px;line-height:1.9;color:var(--tx)">
+      Ventas totales: <strong>${fmt(s.ventas)}</strong><br>
+      Ventas cobradas: <strong>${fmt(s.ventasCobradas)}</strong><br>
+      Ventas pendientes: <strong>${fmt(s.pendiente)}</strong><br>
+      − Pagos producción (torcido + terminado + revisión): <strong>${fmt(s.salarios)}</strong><br>
+      − Costos materiales (extra en ventas + gastos material): <strong>${fmt(s.costoMateriales)}</strong><br>
+      − Otros gastos: <strong>${fmt(s.gastosOtro)}</strong><br>
+      = Beneficio neto: <strong>${fmt(s.neto)}</strong><br><br>
+      Beneficio neto sobre cobros: <strong>${fmt(s.netoCobrado)}</strong><br>
+      Tu parte estimada (${pct}%): <strong>${fmt(s.parte)}</strong><br>
+      Dueño del negocio (${opct}%): <strong>${fmt(s.ownerPart)}</strong><br>
+      Tu parte disponible (${pct}% sobre cobrado): <strong>${fmt(s.parteDisponible)}</strong>
+    </p>
+  </div>`;
+}
+
+function vVit(){
+  const ev=editVitolaId?S.vitolas.find(v=>v.id===editVitolaId):null;
+  return `
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Tipos de puros (${S.vitolas.length})</div>
+  <div class="fc">
+    <div class="fld"><label>Nombre de la vitola</label><input type="text" id="nvName" placeholder="Ej. Double Corona" value="${ev?esc(ev.nombre):''}"></div>
+    <div class="row2">
+      <div class="fld"><label>Precio torcido (${esc(S.settings.moneda)}/puro)</label><input type="number" id="nvPrec" step="0.01" min="0" placeholder="0.00" inputmode="decimal" value="${ev?ev.precio:''}"></div>
+      <div class="fld"><label>Anillos por puro</label><input type="number" id="nvAni" min="1" step="1" value="${ev?ev.anillos:1}" inputmode="numeric"></div>
+    </div>
+    <button type="button" class="bp" id="btnNv">${ev?'Guardar cambios':'Añadir vitola'}</button>
+    ${ev?`<button type="button" class="bp sec" id="btnCancelVit">Cancelar edición</button>`:''}
+    <p class="empty-note">Indica cuántos anillos lleva cada puro (1, 2 o 3). El anillado se paga por anillo.</p>
+  </div>
+  ${S.vitolas.map(v=>`
+    <div class="it">
+      <div class="in">
+        <div class="nm">${esc(v.nombre)}</div>
+        <div class="mt">Torcido: ${fmt(v.precio)}/puro · ${v.anillos} anillo${v.anillos>1?'s':''} por puro</div>
+      </div>
+      <button type="button" class="bm" data-ev="${esc(v.id)}">Editar</button>
+      <button type="button" class="bd" data-dvita="${esc(v.id)}">✕</button>
+    </div>`).join('')}`;
+}
+
+function vTrab(){
+  const ew=editWorkerId?S.workers.find(w=>w.id===editWorkerId):null;
+  return `
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Trabajadores (${S.workers.length})</div>
+  <div class="fc">
+    <div class="fld"><label>Nombre del trabajador</label><input type="text" id="nwName" placeholder="Nombre completo" value="${ew?esc(ew.nombre):''}"></div>
+    <button type="button" class="bp" id="btnNw">${ew?'Guardar cambios':'Añadir trabajador'}</button>
+    ${ew?`<button type="button" class="bp sec" id="btnCancelW">Cancelar edición</button>`:''}
+    <p class="empty-note">Sin límite. Jesús se mantiene para la revisión por defecto, pero puedes renombrarlo.</p>
+  </div>
+  ${S.workers.map(w=>`
+    <div class="it">
+      <div class="in"><div class="nm">${esc(w.nombre)} ${w.esJesus?'<span class="tag">Jesús</span>':''}</div></div>
+      <button type="button" class="bm" data-ew="${esc(w.id)}">Editar</button>
+      ${w.esJesus?'':`<button type="button" class="bd" data-dw="${esc(w.id)}">✕</button>`}
+    </div>`).join('')}`;
+}
+
+function vTar(){
+  const r=S.rates,s=S.settings;
+  return `
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Ajustes y tarifas</div>
+  <div class="fc">
+    <div class="fld"><label>Nombre de la fábrica</label><input type="text" id="stNombre" value="${esc(s.nombreFabrica)}" maxlength="60"></div>
+    <div class="row2">
+      <div class="fld"><label>Símbolo de moneda</label><input type="text" id="stMoneda" value="${esc(s.moneda)}" maxlength="4"></div>
+      <div class="fld"><label>Tu % de participación</label><input type="number" id="stPct" min="0" max="100" step="1" value="${s.miPct}" inputmode="numeric"></div>
+    </div>
+    <p class="hint">El resto del porcentaje corresponde al dueño del negocio.</p>
+    <div class="sep"></div>
+    <div class="row2">
+      <div class="fld"><label>Tabaco revisado (${esc(s.moneda)}/u)</label><input type="number" id="rtTab" min="0" step="0.01" value="${r.tabaco}" inputmode="decimal"></div>
+      <div class="fld"><label>Capa revisada (${esc(s.moneda)}/u)</label><input type="number" id="rtCap" min="0" step="0.01" value="${r.capa}" inputmode="decimal"></div>
+    </div>
+    <p class="hint">Con ${fmt(r.tabaco)} por tabaco, 25 tabacos = ${fmt(r.tabaco*25)}. Proporcional por unidad.</p>
+    <div class="sep"></div>
+    <div class="fld"><label>Anillado (${esc(s.moneda)}/anillo)</label><input type="number" id="rtAni" min="0" step="0.01" value="${r.anillo}" inputmode="decimal"></div>
+    <p class="hint">Se paga por anillo. Cada vitola define cuántos anillos lleva cada puro.</p>
+    <div class="row2">
+      <div class="fld"><label>Armar mazo (${esc(s.moneda)}/mazo)</label><input type="number" id="rtMazo" min="0" step="0.01" value="${r.mazo}" inputmode="decimal"></div>
+      <div class="fld"><label>Puros por mazo</label><input type="number" id="rtMazoSize" min="1" step="1" value="${r.mazoSize}" inputmode="numeric"></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label>Armar caja (${esc(s.moneda)}/caja)</label><input type="number" id="rtCajaArm" min="0" step="0.01" value="${r.cajaArmado}" inputmode="decimal"></div>
+      <div class="fld"><label>Llenar caja (${esc(s.moneda)}/caja)</label><input type="number" id="rtCajaLlen" min="0" step="0.01" value="${r.cajaLlenado}" inputmode="decimal"></div>
+    </div>
+    <div class="fld"><label>Puros por caja</label><input type="number" id="rtCajaSize" min="1" step="1" value="${r.cajaSize}" inputmode="numeric"></div>
+    <button type="button" class="bp" id="btnTar">Guardar ajustes</button>
+    <button type="button" class="bp sec" id="btnResetRates">Restaurar tarifas por defecto</button>
+  </div>`;
+}
+
+function vTareas(){
+  const order={Alta:0,Media:1,Baja:2};
+  const list=S.tasks.slice().sort((a,b)=>{
+    if(a.realizada!==b.realizada)return a.realizada?1:-1;
+    const p=(order[a.prioridad]??1)-(order[b.prioridad]??1);
+    if(p!==0)return p;
+    return String(a.fechaLimite).localeCompare(String(b.fechaLimite));
+  });
+  return `
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Tareas pendientes</div>
+  <div class="fc">
+    <div class="fld"><label>Tarea</label><input type="text" id="trTit" placeholder="Descripción"></div>
+    <div class="fld"><label>Fecha límite</label><input type="date" id="trFec" value="${hoy()}"></div>
+    <div class="fld"><label>Prioridad</label>
+      <select id="trPri"><option value="Alta">Alta</option><option value="Media" selected>Media</option><option value="Baja">Baja</option></select>
+    </div>
+    <button type="button" class="bp" id="btnTarea">Guardar tarea</button>
+  </div>
+  ${list.length?list.map(t=>`
+    <div class="it">
+      <div class="in">
+        <div class="nm" style="${t.realizada?'text-decoration:line-through;opacity:.55':''}">${esc(t.titulo)}</div>
+        <div class="mt">${esc(t.fechaLimite)} · <span class="tag ${t.prioridad==='Alta'?'r':t.prioridad==='Media'?'p':''}">${esc(t.prioridad)}</span> ${t.realizada?'· Realizada':''}</div>
+      </div>
+      <button type="button" class="bm" data-tt="${esc(t.id)}">${t.realizada?'↺':'✓'}</button>
+      <button type="button" class="bd" data-dt="${esc(t.id)}">✕</button>
+    </div>`).join(''):`<div class="emp">No hay tareas pendientes.</div>`}`;
+}
+
+function vBack(){
+  return `
+  <a class="back" data-go="home">← Volver al inicio</a>
+  <div class="st">Copia de seguridad</div>
+  <div class="fc">
+    <p style="font-size:13.5px;color:var(--tx2);line-height:1.5;margin-top:0">Guarda un archivo JSON en Archivos o iCloud. Podrás restaurarlo si cambias de iPhone o borras los datos de Safari.</p>
+    <button type="button" class="bp" id="btnExp" style="margin-bottom:10px">Exportar copia de seguridad</button>
+    <label class="bm" style="display:block;text-align:center;padding:13px;font-size:14px">Importar copia de seguridad
+      <input type="file" id="inpImp" accept="application/json,.json,text/plain" style="display:none">
+    </label>
+    <p class="hint" style="margin-top:12px">Registros actuales: ${S.production.length} de producción · ${S.sales.length} ventas · ${S.expenses.length} gastos · ${S.tasks.length} tareas.</p>
+  </div>`;
+}
+
+function bind(){
+  document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();go(el.dataset.go)}));
+  const si=$('semInput');
+  if(si)si.addEventListener('change',()=>{semana=si.value||inicioSemana();render()});
+  const bs=$('btnSemNow');
+  if(bs)bs.addEventListener('click',()=>{semana=inicioSemana();render()});
+
+  // Torcido
+  const bp=$('btnProd');
+  if(bp){
+    const upd=()=>{
+      const v=vById($('prVitola').value);
+      const c=int($('prCant').value,0);
+      $('prPrev').textContent=`Total: ${fmt((v?v.precio:0)*c)}`;
+    };
+    ['prVitola','prCant'].forEach(id=>$(id)?.addEventListener('input',upd));
+    upd();
+    bp.addEventListener('click',()=>{
+      const fecha=$('prFecha').value;
+      const workerId=$('prWorker').value;
+      const vitolaId=$('prVitola').value;
+      const cantidad=int($('prCant').value,0);
+      const w=wById(workerId),v=vById(vitolaId);
+      if(!fecha||!w||!v||cantidad<1){toast('Completa todos los campos',true);return}
+      const pu=v.precio;
+      S.production.push({
+        id:uid(),fecha,workerId,workerNombre:w.nombre,vitolaId,vitolaNombre:v.nombre,
+        etapa:'torcido',cantidad,precioUnit:pu,total:cantidad*pu,
+        detalle:`${cantidad} puros (${v.nombre})`,tabacos:0,capas:0,anillosPorPuro:0,totalAnillos:0
+      });
+      semana=inicioSemana(parseISO(fecha));
+      save();render();toast('Torcido guardado');
     });
   }
 
-  // Producción
-  const btnGuardarProd = document.getElementById('btnGuardarProd');
-  if(btnGuardarProd){
-    btnGuardarProd.addEventListener('click', ()=>{
-      const fecha = document.getElementById('prodFecha').value;
-      const workerId = document.getElementById('prodWorker').value;
-      const vitolaId = document.getElementById('prodVitola').value;
-      const cantidad = parseInt(document.getElementById('prodCant').value,10);
-      const vitola = vitolaById(vitolaId);
-      if(!fecha || !workerId || !vitolaId || !cantidad || cantidad<=0){ alert('Completa todos los campos.'); return; }
-      const total = cantidad * (vitola?v.precio:0);
-      state.production.push({id:uid(), fecha, workerId, vitolaId, cantidad, precioUnit:vitola?v.precio:0, total});
-      saveState(); render();
+  // Terminado
+  const bt=$('btnTerm');
+  if(bt){
+    const upd=()=>{
+      const et=$('tmEtapa').value;
+      const v=vById($('tmVitola').value);
+      const c=int($('tmCant').value,0);
+      const box=$('boxTmVit'),lbl=$('lblTmCant'),prev=$('tmPrev');
+      let total=0,det='';
+      if(et==='anillado'){
+        box.style.display='block';
+        lbl.textContent='Cantidad de puros anillados';
+        const ap=v?v.anillos:1;
+        const anillos=ap*c;
+        total=anillos*S.rates.anillo;
+        det=`${c} puros × ${ap} anillo${ap>1?'s':''} = ${anillos} anillos × ${fmt(S.rates.anillo)}`;
+      }else if(et==='mazo'){
+        box.style.display='none';
+        lbl.textContent='Cantidad de mazos armados';
+        total=c*S.rates.mazo;
+        det=`${c} mazo${c===1?'':'s'} de ${S.rates.mazoSize} puros (${c*S.rates.mazoSize} puros)`;
+      }else if(et==='cajaArmado'){
+        box.style.display='none';
+        lbl.textContent='Cantidad de cajas armadas';
+        total=c*S.rates.cajaArmado;
+        det=`${c} caja${c===1?'':'s'} armada${c===1?'':'s'}`;
+      }else{
+        box.style.display='none';
+        lbl.textContent='Cantidad de cajas llenadas';
+        total=c*S.rates.cajaLlenado;
+        det=`${c} caja${c===1?'':'s'} llenada${c===1?'':'s'}`;
+      }
+      prev.innerHTML=`Total: ${fmt(total)}<small>${esc(det)}</small>`;
+    };
+    ['tmEtapa','tmVitola','tmCant'].forEach(id=>$(id)?.addEventListener('input',upd));
+    upd();
+    bt.addEventListener('click',()=>{
+      const etapa=$('tmEtapa').value;
+      const fecha=$('tmFecha').value;
+      const workerId=$('tmWorker').value;
+      const vitolaId=$('tmVitola').value;
+      const cant=int($('tmCant').value,0);
+      const w=wById(workerId);
+      if(!fecha||!w||cant<1){toast('Completa fecha, trabajador y cantidad',true);return}
+      const v=vById(vitolaId);
+      let total=0,detalle='',precioUnit=0,anillosPorPuro=0,totalAnillos=0;
+      if(etapa==='anillado'){
+        if(!v){toast('Elige una vitola',true);return}
+        anillosPorPuro=v.anillos;
+        totalAnillos=v.anillos*cant;
+        precioUnit=S.rates.anillo;
+        total=totalAnillos*precioUnit;
+        detalle=`${cant} puros × ${v.anillos} anillo${v.anillos>1?'s':''} = ${totalAnillos} anillos (${v.nombre})`;
+      }else if(etapa==='mazo'){
+        precioUnit=S.rates.mazo;total=cant*precioUnit;
+        detalle=`${cant} mazo${cant===1?'':'s'} de ${S.rates.mazoSize} puros`;
+      }else if(etapa==='cajaArmado'){
+        precioUnit=S.rates.cajaArmado;total=cant*precioUnit;
+        detalle=`${cant} caja${cant===1?'':'s'} armada${cant===1?'':'s'}`;
+      }else{
+        precioUnit=S.rates.cajaLlenado;total=cant*precioUnit;
+        detalle=`${cant} caja${cant===1?'':'s'} llenada${cant===1?'':'s'}`;
+      }
+      S.production.push({
+        id:uid(),fecha,workerId,workerNombre:w.nombre,
+        vitolaId:etapa==='anillado'?vitolaId:'',
+        vitolaNombre:etapa==='anillado'&&v?v.nombre:'',
+        etapa,cantidad:cant,precioUnit,total,detalle,
+        tabacos:0,capas:0,anillosPorPuro,totalAnillos
+      });
+      semana=inicioSemana(parseISO(fecha));
+      save();render();toast('Terminado guardado');
     });
   }
-  document.querySelectorAll('[data-del-prod]').forEach(b=>{
-    b.addEventListener('click', ()=>{ state.production = state.production.filter(p=>p.id!==b.dataset.delProd); saveState(); render(); });
+
+  document.querySelectorAll('[data-dp]').forEach(b=>b.addEventListener('click',()=>{
+    S.production=S.production.filter(p=>p.id!==b.dataset.dp);save();render();toast('Registro eliminado');
+  }));
+
+  // Revisión
+  const br=$('btnRev');
+  if(br){
+    const upd=()=>{
+      const t=int($('rvTab').value,0),c=int($('rvCap').value,0);
+      $('rvPrev').textContent=`Total: ${fmt(t*S.rates.tabaco+c*S.rates.capa)}`;
+    };
+    ['rvTab','rvCap'].forEach(id=>$(id)?.addEventListener('input',upd));
+    upd();
+    br.addEventListener('click',()=>{
+      const fecha=$('rvFecha').value;
+      const workerId=$('rvWorker').value;
+      const tab=int($('rvTab').value,0),cap=int($('rvCap').value,0);
+      const w=wById(workerId);
+      if(!fecha||!w||(tab===0&&cap===0)){toast('Ingresa fecha y al menos una cantidad',true);return}
+      const total=tab*S.rates.tabaco+cap*S.rates.capa;
+      S.production.push({
+        id:uid(),fecha,workerId,workerNombre:w.nombre,vitolaId:'',vitolaNombre:'',
+        etapa:'revision',cantidad:tab,precioUnit:0,total,
+        detalle:`${tab} tabacos · ${cap} capas`,tabacos:tab,capas:cap,anillosPorPuro:0,totalAnillos:0
+      });
+      semana=inicioSemana(parseISO(fecha));
+      save();render();toast('Revisión guardada');
+    });
+  }
+
+  // Ventas
+  const bv=$('btnVenta');
+  if(bv){
+    const upd=()=>{
+      const f=$('vnFormato').value;
+      const c=int($('vnCant').value,0);
+      const p=num($('vnPrecio').value,0);
+      const lc=$('lblVnCant'),lp=$('lblVnPrec');
+      const m=S.settings.moneda;
+      let eq=0,det='';
+      if(f==='suelto'){
+        lc.textContent='Cantidad de puros sueltos';
+        lp.textContent=`Precio por puro (${m})`;
+        eq=c;det=`${c} puros × ${fmt(p)}`;
+      }else if(f==='mazo'){
+        lc.textContent='Cantidad de mazos';
+        lp.textContent=`Precio por mazo (${m})`;
+        eq=c*S.rates.mazoSize;det=`${c} mazo${c===1?'':'s'} de ${S.rates.mazoSize} puros (${eq} puros) × ${fmt(p)}`;
+      }else{
+        lc.textContent='Cantidad de cajas';
+        lp.textContent=`Precio por caja (${m})`;
+        eq=c*S.rates.cajaSize;det=`${c} caja${c===1?'':'s'} de ${S.rates.cajaSize} puros (${eq} puros) × ${fmt(p)}`;
+      }
+      const total=c*p;
+      $('vnPrev').innerHTML=`Total: ${fmt(total)}<small>${esc(det)}</small>`;
+    };
+    ['vnFormato','vnCant','vnPrecio'].forEach(id=>$(id)?.addEventListener('input',upd));
+    upd();
+    bv.addEventListener('click',()=>{
+      const fecha=$('vnFecha').value;
+      const formato=$('vnFormato').value;
+      const cant=int($('vnCant').value,0);
+      const precio=num($('vnPrecio').value,-1);
+      const costoExtra=Math.max(0,num($('vnCostoExtra').value,0));
+      const cliente=$('vnCliente').value.trim();
+      const cobrado=$('vnCobrado').value==='1';
+      if(!fecha||cant<1||precio<0){toast('Completa fecha, cantidad y precio',true);return}
+      let eq=cant,formatoLabel='Suelto';
+      if(formato==='mazo'){eq=cant*S.rates.mazoSize;formatoLabel=`Mazo (${S.rates.mazoSize})`}
+      else if(formato==='caja'){eq=cant*S.rates.cajaSize;formatoLabel=`Caja (${S.rates.cajaSize})`}
+      S.sales.push({
+        id:uid(),fecha,formato,cantidad:cant,precioUnit:precio,total:cant*precio,
+        purosEquivalentes:eq,cliente,cobrado,formatoLabel,costoExtra
+      });
+      semana=inicioSemana(parseISO(fecha));
+      save();render();toast('Venta guardada');
+    });
+  }
+  document.querySelectorAll('[data-cobrar]').forEach(b=>b.addEventListener('click',()=>{
+    const v=S.sales.find(x=>x.id===b.dataset.cobrar);
+    if(v){v.cobrado=!v.cobrado;save();render();toast(v.cobrado?'Marcada como cobrada':'Marcada como pendiente')}
+  }));
+  document.querySelectorAll('[data-dv]').forEach(b=>b.addEventListener('click',()=>{
+    S.sales=S.sales.filter(v=>v.id!==b.dataset.dv);save();render();toast('Venta eliminada');
+  }));
+
+  // Gastos
+  const bg=$('btnGasto');
+  if(bg)bg.addEventListener('click',()=>{
+    const fecha=$('gsFecha').value;
+    const tipo=$('gsTipo').value;
+    const descripcion=$('gsDesc').value.trim();
+    const monto=num($('gsMonto').value,-1);
+    if(!fecha||!descripcion||monto<0){toast('Completa todos los campos',true);return}
+    S.expenses.push({id:uid(),fecha,descripcion,monto,tipo});
+    semana=inicioSemana(parseISO(fecha));
+    save();render();toast('Gasto guardado');
+  });
+  document.querySelectorAll('[data-dg]').forEach(b=>b.addEventListener('click',()=>{
+    S.expenses=S.expenses.filter(g=>g.id!==b.dataset.dg);save();render();toast('Gasto eliminado');
+  }));
+
+  // Ajustes
+  const btar=$('btnTar');
+  if(btar)btar.addEventListener('click',()=>{
+    const nombre=$('stNombre').value.trim()||'Mi Fábrica de Tabacos';
+    const moneda=$('stMoneda').value.trim().slice(0,4)||'$';
+    const pct=int($('stPct').value,-1);
+    const vals=['rtTab','rtCap','rtAni','rtMazo','rtCajaArm','rtCajaLlen'].map(id=>num($(id).value,-1));
+    const mSize=int($('rtMazoSize').value,0),cSize=int($('rtCajaSize').value,0);
+    if(pct<0||pct>100||vals.some(v=>v<0)||mSize<1||cSize<1){toast('Revisa los valores',true);return}
+    S.settings.nombreFabrica=nombre;
+    S.settings.moneda=moneda;
+    S.settings.miPct=pct;
+    S.rates.tabaco=vals[0];S.rates.capa=vals[1];S.rates.anillo=vals[2];
+    S.rates.mazo=vals[3];S.rates.cajaArmado=vals[4];S.rates.cajaLlenado=vals[5];
+    S.rates.mazoSize=mSize;S.rates.cajaSize=cSize;
+    save();render();toast('Ajustes guardados');
+  });
+  const breset=$('btnResetRates');
+  if(breset)breset.addEventListener('click',()=>{
+    S.rates=clone(DEF.rates);
+    S.settings.miPct=DEF.settings.miPct;
+    save();render();toast('Tarifas restauradas');
   });
 
   // Trabajadores
-  const btnAddWorker = document.getElementById('btnAddWorker');
-  if(btnAddWorker){
-    btnAddWorker.addEventListener('click', ()=>{
-      const nombre = document.getElementById('newWorkerName').value.trim();
-      if(!nombre){ alert('Escribe un nombre.'); return; }
-      state.workers.push({id:uid(), nombre, esJesus:false});
-      saveState(); render();
-    });
-  }
-  document.querySelectorAll('[data-del-worker]').forEach(b=>{
-    b.addEventListener('click', ()=>{ state.workers = state.workers.filter(w=>w.id!==b.dataset.delWorker); saveState(); render(); });
+  const bnw=$('btnNw');
+  if(bnw)bnw.addEventListener('click',()=>{
+    const nombre=$('nwName').value.trim();
+    if(!nombre){toast('Escribe un nombre',true);return}
+    if(editWorkerId){
+      const w=wById(editWorkerId);
+      if(w)w.nombre=nombre;
+      editWorkerId=null;save();render();toast('Trabajador actualizado');
+    }else{
+      S.workers.push({id:uid(),nombre,esJesus:false});
+      save();render();toast('Trabajador añadido');
+    }
   });
+  const bcw=$('btnCancelW');
+  if(bcw)bcw.addEventListener('click',()=>{editWorkerId=null;render()});
+  document.querySelectorAll('[data-ew]').forEach(b=>b.addEventListener('click',()=>{editWorkerId=b.dataset.ew;render();window.scrollTo(0,0)}));
+  document.querySelectorAll('[data-dw]').forEach(b=>b.addEventListener('click',()=>{
+    S.workers=S.workers.filter(w=>w.id!==b.dataset.dw);
+    if(editWorkerId===b.dataset.dw)editWorkerId=null;
+    save();render();toast('Trabajador eliminado');
+  }));
 
   // Vitolas
-  const btnAddVitola = document.getElementById('btnAddVitola');
-  if(btnAddVitola){
-    btnAddVitola.addEventListener('click', ()=>{
-      const nombre = document.getElementById('newVitolaName').value.trim();
-      const precio = parseFloat(document.getElementById('newVitolaPrecio').value);
-      if(!nombre || isNaN(precio) || precio<0){ alert('Completa nombre y precio.'); return; }
-      state.vitolas.push({id:uid(), nombre, precio});
-      saveState(); render();
-    });
-  }
-  document.querySelectorAll('[data-del-vitola]').forEach(b=>{
-    b.addEventListener('click', ()=>{ state.vitolas = state.vitolas.filter(v=>v.id!==b.dataset.delVitola); saveState(); render(); });
+  const bnv=$('btnNv');
+  if(bnv)bnv.addEventListener('click',()=>{
+    const nombre=$('nvName').value.trim();
+    const precio=num($('nvPrec').value,-1);
+    const anillos=Math.max(1,int($('nvAni').value,1)||1);
+    if(!nombre||precio<0){toast('Completa nombre y precio',true);return}
+    if(editVitolaId){
+      const v=vById(editVitolaId);
+      if(v){v.nombre=nombre;v.precio=precio;v.anillos=anillos}
+      editVitolaId=null;save();render();toast('Vitola actualizada');
+    }else{
+      S.vitolas.push({id:uid(),nombre,precio,anillos});
+      save();render();toast('Vitola añadida');
+    }
   });
-
-  // Jesús
-  const btnGuardarJesus = document.getElementById('btnGuardarJesus');
-  if(btnGuardarJesus){
-    btnGuardarJesus.addEventListener('click', ()=>{
-      const fecha = document.getElementById('jFecha').value;
-      const tabacos = parseInt(document.getElementById('jTabacos').value,10)||0;
-      const capas = parseInt(document.getElementById('jCapas').value,10)||0;
-      if(!fecha || (tabacos===0 && capas===0)){ alert('Ingresa fecha y al menos una cantidad.'); return; }
-      state.jesusWork.push({id:uid(), fecha, tabacos, capas});
-      saveState(); render();
-    });
-  }
-  document.querySelectorAll('[data-del-jesus]').forEach(b=>{
-    b.addEventListener('click', ()=>{ state.jesusWork = state.jesusWork.filter(j=>j.id!==b.dataset.delJesus); saveState(); render(); });
-  });
-
-  // Ventas
-  const btnGuardarVenta = document.getElementById('btnGuardarVenta');
-  if(btnGuardarVenta){
-    btnGuardarVenta.addEventListener('click', ()=>{
-      const fecha = document.getElementById('ventaFecha').value;
-      const cantidad = parseInt(document.getElementById('ventaCant').value,10);
-      const precioUnit = parseFloat(document.getElementById('ventaPrecio').value);
-      const cobrado = document.getElementById('ventaCobrado').value === '1';
-      if(!fecha || !cantidad || isNaN(precioUnit) || precioUnit<0){ alert('Completa todos los campos.'); return; }
-      state.sales.push({id:uid(), fecha, cantidad, precioUnit, total:cantidad*precioUnit, cobrado});
-      saveState(); render();
-    });
-  }
-  document.querySelectorAll('[data-del-venta]').forEach(b=>{
-    b.addEventListener('click', ()=>{ state.sales = state.sales.filter(v=>v.id!==b.dataset.delVenta); saveState(); render(); });
-  });
-
-  // Gastos
-  const btnGuardarGasto = document.getElementById('btnGuardarGasto');
-  if(btnGuardarGasto){
-    btnGuardarGasto.addEventListener('click', ()=>{
-      const fecha = document.getElementById('gastoFecha').value;
-      const descripcion = document.getElementById('gastoDesc').value.trim();
-      const monto = parseFloat(document.getElementById('gastoMonto').value);
-      if(!fecha || !descripcion || isNaN(monto) || monto<0){ alert('Completa todos los campos.'); return; }
-      state.expenses.push({id:uid(), fecha, descripcion, monto});
-      saveState(); render();
-    });
-  }
-  document.querySelectorAll('[data-del-gasto]').forEach(b=>{
-    b.addEventListener('click', ()=>{ state.expenses = state.expenses.filter(g=>g.id!==b.dataset.delGasto); saveState(); render(); });
-  });
+  const bcv=$('btnCancelVit');
+  if(bcv)bcv.addEventListener('click',()=>{editVitolaId=null;render()});
+  document.querySelectorAll('[data-ev]').forEach(b=>b.addEventListener('click',()=>{editVitolaId=b.dataset.ev;render();window.scrollTo(0,0)}));
+  document.querySelectorAll('[data-dvita]').forEach(b=>b.addEventListener('click',()=>{
+    S.vitolas=S.vitolas.filter(v=>v.id!==b.dataset.dvita);
+    if(editVitolaId===b.dataset.dvita)editVitolaId=null;
+    save();render();toast('Vitola eliminada');
+  }));
 
   // Tareas
-  const btnGuardarTarea = document.getElementById('btnGuardarTarea');
-  if(btnGuardarTarea){
-    btnGuardarTarea.addEventListener('click', ()=>{
-      const titulo = document.getElementById('tareaTitulo').value.trim();
-      const fechaLimite = document.getElementById('tareaFecha').value;
-      const prioridad = document.getElementById('tareaPrioridad').value;
-      if(!titulo){ alert('Escribe la tarea.'); return; }
-      state.tasks.push({id:uid(), titulo, prioridad, fechaLimite, realizada:false});
-      saveState(); render();
-    });
-  }
-  document.querySelectorAll('[data-toggle-tarea]').forEach(b=>{
-    b.addEventListener('click', ()=>{
-      const t = state.tasks.find(x=>x.id===b.dataset.toggleTarea);
-      if(t){ t.realizada = !t.realizada; saveState(); render(); }
-    });
+  const btr=$('btnTarea');
+  if(btr)btr.addEventListener('click',()=>{
+    const titulo=$('trTit').value.trim();
+    const fechaLimite=$('trFec').value||hoy();
+    const prioridad=$('trPri').value;
+    if(!titulo){toast('Escribe la tarea',true);return}
+    S.tasks.push({id:uid(),titulo,fechaLimite,prioridad,realizada:false});
+    save();render();toast('Tarea guardada');
   });
-  document.querySelectorAll('[data-del-tarea]').forEach(b=>{
-    b.addEventListener('click', ()=>{ state.tasks = state.tasks.filter(t=>t.id!==b.dataset.delTarea); saveState(); render(); });
-  });
-
-  // Ganancias
-  const btnGuardarPct = document.getElementById('btnGuardarPct');
-  if(btnGuardarPct){
-    btnGuardarPct.addEventListener('click', ()=>{
-      const pct = parseFloat(document.getElementById('miPct').value);
-      if(isNaN(pct) || pct<0 || pct>100){ alert('Porcentaje inválido.'); return; }
-      state.settings.miPorcentaje = pct;
-      saveState(); render();
-    });
-  }
+  document.querySelectorAll('[data-tt]').forEach(b=>b.addEventListener('click',()=>{
+    const t=S.tasks.find(x=>x.id===b.dataset.tt);
+    if(t){t.realizada=!t.realizada;save();render()}
+  }));
+  document.querySelectorAll('[data-dt]').forEach(b=>b.addEventListener('click',()=>{
+    S.tasks=S.tasks.filter(t=>t.id!==b.dataset.dt);save();render();toast('Tarea eliminada');
+  }));
 
   // Backup
-  const btnExportar = document.getElementById('btnExportar');
-  if(btnExportar){
-    btnExportar.addEventListener('click', ()=>{
-      const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'mi-fabrica-backup-'+todayISO()+'.json';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    });
-  }
-  const inputImportar = document.getElementById('inputImportar');
-  if(inputImportar){
-    inputImportar.addEventListener('change', e=>{
-      const file = e.target.files[0];
-      if(!file) return;
-      const reader = new FileReader();
-      reader.onload = ev=>{
-        try{
-          const data = JSON.parse(ev.target.result);
-          if(!data || typeof data !== 'object') throw new Error('Archivo inválido');
-          state = Object.assign(structuredClone(DEFAULT_STATE), data);
-          saveState(); render();
-          alert('Copia de seguridad restaurada correctamente.');
-        }catch(err){
-          alert('No se pudo importar el archivo: '+err.message);
-        }
-      };
-      reader.readAsText(file);
-    });
-  }
+  const be=$('btnExp');
+  if(be)be.addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=`mi-fabrica-backup-${hoy()}.json`;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast('Copia exportada');
+  });
+  const bi=$('inpImp');
+  if(bi)bi.addEventListener('change',e=>{
+    const file=e.target.files[0];if(!file)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      try{
+        const data=JSON.parse(ev.target.result);
+        S=normalizar(data);
+        save();render();toast('Copia restaurada correctamente');
+      }catch(err){toast('Archivo inválido',true)}
+      e.target.value='';
+    };
+    r.readAsText(file);
+  });
 }
 
-/* ===========================
-   INICIO
-   =========================== */
 render();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+}
 </script>
 </body>
 </html>
