@@ -1,70 +1,888 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#26372c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mi Fábrica">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi Fábrica">
+<meta name="theme-color" content="#1f3d2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Mi Fábrica de Tabacos</title>
 <style>
-:root{--bg:#f4f1e9;--paper:#fffdf8;--ink:#26372c;--muted:#73796f;--green:#355b43;--gold:#b47a35;--line:#e6e0d4;--red:#a84437;--shadow:0 8px 24px #26372c12}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}.top{background:var(--ink);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 24px 24px}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#d7c29f}.top h1{font:700 26px/1.15 Georgia,serif;margin:7px 0}.top p{margin:0;color:#e3e7df;font-size:14px}.wrap{max-width:760px;margin:auto;padding:16px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.section-head h2{font:700 19px Georgia,serif;margin:0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border:0;border-radius:17px;background:var(--paper);padding:17px 14px;text-align:left;box-shadow:var(--shadow);min-height:104px;color:var(--ink);font:inherit;display:flex;flex-direction:column;justify-content:space-between}.tile .ico{font-size:24px}.tile strong{font-size:15px}.tile small{color:var(--muted);font-size:12px}.tile.primary{background:#e5ecdf}.tile.gold{background:#f2e7d4}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--paper);border-radius:15px;padding:14px;box-shadow:var(--shadow)}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{display:block;font-size:21px;margin-top:4px;font-variant-numeric:tabular-nums}.panel{background:var(--paper);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin:12px 0}.hidden{display:none!important}button,.btn{cursor:pointer}.btn{border:0;border-radius:12px;padding:13px 16px;background:var(--green);color:white;font-weight:650;font-size:15px}.btn.secondary{background:#e8e8df;color:var(--ink)}.btn.danger{background:#f5e5e1;color:var(--red)}.btn.small{padding:8px 11px;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.back{border:0;background:transparent;color:#fff;font-size:15px;padding:0 0 12px}.screen h2{font:700 23px Georgia,serif;margin:4px 0 6px}.screen .intro{color:var(--muted);margin:0 0 16px;font-size:14px}label{display:block;font-size:13px;font-weight:650;margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:13px;font:inherit;color:var(--ink);min-height:48px}textarea{min-height:84px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid>div{min-width:0}.item{border-bottom:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.item:last-child{border:0}.item b{display:block}.item small{color:var(--muted)}.amount{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.empty{padding:20px;text-align:center;color:var(--muted);font-size:14px}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#e8eee5;color:var(--green);font-size:11px;font-weight:700}.pill.pending{background:#f5e8d6;color:#87551f}.pill.done{background:#e7eee5}.weekbar{display:flex;gap:8px;align-items:center}.weekbar input{flex:1}.notice{background:#f5eddf;border-radius:12px;padding:12px;font-size:13px;color:#6d512b;margin:12px 0}.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 12px}.link{color:var(--green);text-decoration:underline;background:none;border:0;padding:0;font:inherit}
-@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,1fr)}}
-</style></head>
+:root{
+  --verde:#1f3d2b;
+  --verde2:#2c5540;
+  --crema:#f5f0e6;
+  --crema2:#efe7d7;
+  --dorado:#b8893a;
+  --dorado2:#d4a95a;
+  --madera:#6b4a2f;
+  --texto:#22261f;
+  --texto2:#5a5f55;
+  --blanco:#ffffff;
+  --rojo:#a33a2c;
+  --sombra:0 4px 16px rgba(31,61,43,.10);
+  --radio:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--crema);color:var(--texto);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;}
+body{padding-bottom:90px;min-height:100vh;}
+h1,h2,h3{margin:0;font-family:Georgia,"Times New Roman",serif;letter-spacing:.2px;}
+button{font-family:inherit;cursor:pointer;border:none;}
+input,select,textarea{font-family:inherit;font-size:16px;}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,var(--verde) 0%,var(--verde2) 100%);
+  color:var(--crema);
+  padding:22px 20px 24px;
+  border-bottom-left-radius:26px;
+  border-bottom-right-radius:26px;
+  box-shadow:0 6px 20px rgba(31,61,43,.25);
+  position:relative;
+  overflow:hidden;
+}
+.header::after{
+  content:"";
+  position:absolute;right:-40px;top:-40px;
+  width:160px;height:160px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(212,169,90,.25),transparent 70%);
+}
+.header .kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--dorado2);font-weight:600;}
+.header h1{font-size:26px;margin-top:6px;color:var(--crema);}
+.header p{margin:6px 0 0;font-size:13px;color:rgba(245,240,230,.8);}
+
+/* CONTENEDOR */
+.wrap{padding:18px 16px 10px;max-width:600px;margin:0 auto;}
+
+/* BOTÓN VOLVER */
+.back{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--verde);font-size:15px;font-weight:600;
+  background:var(--blanco);
+  padding:9px 16px;border-radius:999px;
+  box-shadow:var(--sombra);
+  margin-bottom:16px;
+  text-decoration:none;
+}
+
+/* TARJETAS RESUMEN */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+.card{
+  background:var(--blanco);
+  border-radius:var(--radio);
+  padding:16px;
+  box-shadow:var(--sombra);
+}
+.card .label{font-size:12px;color:var(--texto2);font-weight:600;text-transform:uppercase;letter-spacing:.8px;}
+.card .value{font-size:24px;font-weight:800;margin-top:6px;color:var(--verde);font-family:Georgia,serif;}
+.card .value.dorado{color:var(--dorado);}
+.card .value.rojo{color:var(--rojo);}
+
+/* AVISO */
+.aviso{
+  background:linear-gradient(135deg,#fbf4e4,#f6ebd2);
+  border-left:4px solid var(--dorado);
+  border-radius:14px;
+  padding:13px 15px;
+  font-size:13.5px;
+  color:#5a4626;
+  line-height:1.5;
+  margin-bottom:18px;
+}
+
+/* SECCIÓN TÍTULO */
+.section-title{font-size:20px;margin:22px 0 12px;color:var(--verde);}
+
+/* BOTONES GRANDES */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.menu-btn{
+  background:var(--blanco);
+  border-radius:var(--radio);
+  padding:18px 14px;
+  text-align:left;
+  box-shadow:var(--sombra);
+  transition:transform .12s ease, box-shadow .12s ease;
+  display:flex;flex-direction:column;gap:4px;
+  min-height:120px;
+}
+.menu-btn:active{transform:scale(.97);box-shadow:0 2px 8px rgba(31,61,43,.15);}
+.menu-btn .ico{font-size:26px;margin-bottom:4px;}
+.menu-btn .t{font-weight:700;font-size:15px;color:var(--verde);}
+.menu-btn .s{font-size:12px;color:var(--texto2);line-height:1.3;}
+.menu-btn.destacado{background:linear-gradient(135deg,#e8f0e5,#dce9d8);}
+
+/* FORMULARIOS */
+.form-card{
+  background:var(--blanco);
+  border-radius:var(--radio);
+  padding:18px;
+  box-shadow:var(--sombra);
+  margin-bottom:16px;
+}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--verde);margin-bottom:6px;}
+.field input,.field select{
+  width:100%;
+  padding:13px 14px;
+  border:1.5px solid #ddd6c6;
+  border-radius:12px;
+  background:#fdfbf6;
+  color:var(--texto);
+  outline:none;
+  transition:border .15s;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.field input:focus,.field select:focus{border-color:var(--dorado);background:#fff;}
+.field input[type="date"]{
+  text-align:center;
+  font-weight:600;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--verde),var(--verde2));
+  color:var(--crema);
+  font-weight:700;
+  font-size:15px;
+  padding:14px 24px;
+  border-radius:12px;
+  width:100%;
+  box-shadow:0 4px 12px rgba(31,61,43,.25);
+  transition:transform .1s;
+}
+.btn-primary:active{transform:scale(.98);}
+.btn-danger{
+  background:var(--rojo);
+  color:#fff;
+  font-weight:700;
+  font-size:14px;
+  padding:10px 16px;
+  border-radius:10px;
+}
+.btn-mini{
+  background:#efe7d7;
+  color:var(--verde);
+  font-weight:700;
+  font-size:13px;
+  padding:8px 12px;
+  border-radius:9px;
+}
+
+/* LISTAS */
+.item{
+  background:var(--blanco);
+  border-radius:14px;
+  padding:13px 15px;
+  margin-bottom:10px;
+  box-shadow:0 2px 8px rgba(31,61,43,.07);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.item .info{flex:1;min-width:0;}
+.item .name{font-weight:700;font-size:15px;color:var(--texto);}
+.item .meta{font-size:12.5px;color:var(--texto2);margin-top:2px;}
+.item .amount{font-weight:800;font-size:16px;color:var(--verde);white-space:nowrap;}
+.item .amount.pend{color:var(--dorado);}
+
+/* EMPTY */
+.empty{
+  background:var(--blanco);
+  border-radius:14px;
+  padding:22px;
+  text-align:center;
+  color:var(--texto2);
+  font-size:14px;
+  box-shadow:var(--sombra);
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  font-size:12px;
+  color:var(--texto2);
+  padding:20px 16px 10px;
+  line-height:1.5;
+}
+
+/* BADGE */
+.badge{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#e8f0e5;
+  color:var(--verde);
+}
+.badge.pend{background:#fbf0d8;color:#8a6a1e;}
+.badge.alta{background:#fbe3df;color:var(--rojo);}
+.badge.media{background:#fbf0d8;color:#8a6a1e;}
+.badge.baja{background:#e8f0e5;color:var(--verde);}
+
+.row{display:flex;gap:8px;align-items:center;}
+.row > *{flex:1;}
+
+.hidden{display:none !important;}
+</style>
+</head>
 <body>
-<header class="top"><div class="eyebrow">Administración sencilla</div><h1>Mi Fábrica de Tabacos</h1><p>Producción · pagos · ventas · ganancias</p></header>
-<main class="wrap">
-<div id="home">
- <div class="section-head"><h2>Resumen de la semana</h2><span class="muted" id="weekLabel"></span></div>
- <div class="panel"><label for="weekPick">Semana que quieres consultar</label><input type="date" id="weekPick"></div>
- <div class="stats"><div class="stat"><span>Ventas registradas</span><b id="sSales">$0.00</b></div><div class="stat"><span>Salarios + servicios</span><b id="sWages">$0.00</b></div><div class="stat"><span>Otros gastos</span><b id="sExpenses">$0.00</b></div><div class="stat"><span>Tu 30 % estimado</span><b id="sShare">$0.00</b></div></div>
- <div class="notice" id="pendingNotice">Las ventas pendientes de cobro se mostrarán aquí.</div>
- <div class="section-head"><h2>¿Qué deseas hacer?</h2></div>
- <div class="grid">
-  <button class="tile primary" data-screen="production"><span class="ico">🌿</span><strong>Registrar producción</strong><small>Producción semanal por trabajador</small></button>
-  <button class="tile" data-screen="workers"><span class="ico">👥</span><strong>Trabajadores</strong><small>Editar nombres y tarifas</small></button>
-  <button class="tile" data-screen="services"><span class="ico">👐</span><strong>Trabajo de Jesús</strong><small>Tabacos y capas revisadas</small></button>
-  <button class="tile gold" data-screen="sales"><span class="ico">💵</span><strong>Registrar venta</strong><small>Fecha, cantidad y cobro</small></button>
-  <button class="tile" data-screen="expenses"><span class="ico">🧾</span><strong>Registrar gasto</strong><small>Gastos que no sean salarios</small></button>
-  <button class="tile" data-screen="tasks"><span class="ico">📌</span><strong>Tareas pendientes</strong><small>Prioridad y fecha límite</small></button>
-  <button class="tile primary" data-screen="summary"><span class="ico">📊</span><strong>Mis ganancias</strong><small>Detalle del cálculo semanal</small></button>
-  <button class="tile" data-screen="backup"><span class="ico">🔐</span><strong>Copia de seguridad</strong><small>Guardar o recuperar tus datos</small></button>
-  <button class="tile" data-screen="catalog"><span class="ico">🚬</span><strong>Tipos de puros</strong><small>Crear tipos y precios por unidad</small></button>
- </div>
-</div>
-<div id="screen" class="screen hidden"><button class="back" id="goBack">← Volver al inicio</button><h2 id="screenTitle"></h2><p class="intro" id="screenIntro"></p><div id="screenBody"></div></div>
-<div class="footer">Tus registros se guardan en este dispositivo. Haz una copia de seguridad con frecuencia.</div>
-</main>
+
+<div id="app"></div>
+
 <script>
-const KEY='mi_fabrica_tabacos_v1';
-const defaults={workers:[{id:'w1',name:'Jesús',active:true},{id:'w2',name:'Trabajador 2',active:true},{id:'w3',name:'Trabajador 3',active:true},{id:'w4',name:'Trabajador 4',active:true}],types:[],production:[],services:[],sales:[],expenses:[],tasks:[]};
-let db=load();let current='';
-function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));renderHome()}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function money(n){return '$'+(Number(n)||0).toFixed(2)}
-function today(){return new Date().toISOString().slice(0,10)}
-function monday(d){let x=new Date(d+'T12:00:00');let day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x.toISOString().slice(0,10)}
-function inWeek(date,start){let end=new Date(start+'T12:00:00');end.setDate(end.getDate()+6);return date>=start&&date<=end.toISOString().slice(0,10)}
-function weekData(start){let sales=db.sales.filter(x=>inWeek(x.date,start));let prod=db.production.filter(x=>x.week===start);let serv=db.services.filter(x=>x.week===start);let exp=db.expenses.filter(x=>inWeek(x.date,start));let wages=prod.reduce((a,x)=>a+Number(x.total||0),0);let jesus=serv.reduce((a,x)=>a+Number(x.tobacco||0)*.06+Number(x.leaves||0)*.02,0);let expenses=exp.reduce((a,x)=>a+Number(x.amount||0),0);let revenue=sales.reduce((a,x)=>a+Number(x.total||0),0);let net=revenue-wages-jesus-expenses;return {sales,prod,serv,exp,wages,jesus,expenses,revenue,net,share:Math.max(0,net*.3),pending:sales.filter(x=>!x.paid).reduce((a,x)=>a+Number(x.total||0),0)}}
-function renderHome(){let start=monday(document.getElementById('weekPick')?.value||today());let d=weekData(start);document.getElementById('weekLabel').textContent=start;document.getElementById('sSales').textContent=money(d.revenue);document.getElementById('sWages').textContent=money(d.wages+d.jesus);document.getElementById('sExpenses').textContent=money(d.expenses);document.getElementById('sShare').textContent=money(d.share);document.getElementById('pendingNotice').innerHTML=`Pendiente de cobro esta semana: <b>${money(d.pending)}</b>. Tu 30 % es estimado sobre las ventas registradas, incluso las que aún no se han cobrado; no retires dinero que todavía no hayas recibido.`}
-const titles={production:['Registrar producción','Anota una vez por semana lo que elaboró cada torcedor.'],workers:['Trabajadores','Puedes cambiar los nombres de los cuatro trabajadores.'],services:['Trabajo adicional de Jesús','Los servicios se suman automáticamente a su pago semanal.'],sales:['Registrar venta','Cada venta se registra con su fecha y estado de cobro.'],expenses:['Registrar gasto','Añade aquí otros gastos. No vuelvas a incluir salarios ni servicios de Jesús.'],tasks:['Tareas pendientes','Organiza lo que falta por hacer.'],summary:['Mis ganancias','El cálculo descuenta producción, servicios y otros gastos.'],backup:['Copia de seguridad','Exporta tus datos para guardarlos o restaura una copia anterior.'],catalog:['Tipos de puros','Añade cada tipo y el pago que corresponde por unidad.']};
-function openScreen(name){current=name;document.getElementById('home').classList.add('hidden');document.getElementById('screen').classList.remove('hidden');document.getElementById('screenTitle').textContent=titles[name][0];document.getElementById('screenIntro').textContent=titles[name][1];renderScreen()}
-function closeScreen(){document.getElementById('screen').classList.add('hidden');document.getElementById('home').classList.remove('hidden');renderHome()}
-document.querySelectorAll('[data-screen]').forEach(b=>b.addEventListener('click',()=>openScreen(b.dataset.screen)));document.getElementById('goBack').onclick=closeScreen;document.getElementById('weekPick').value=today();document.getElementById('weekPick').addEventListener('change',renderHome);
-function field(label,name,type='text',value='',extra=''){let attrs=typeof extra==='object'?Object.entries(extra).map(([k,v])=>`${k}="${esc(v)}"`).join(' '):extra;return `<label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${attrs}>`}
-function select(label,name,options){return `<label>${label}</label><select name="${name}">${options.map(o=>`<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('')}</select>`}
-function form(html,button='Guardar'){return `<form class="panel" id="dataForm">${html}<div class="actions"><button class="btn" type="submit">${button}</button></div></form>`}
-function list(items,render){return items.length?`<div class="panel">${items.map(render).join('')}</div>`:`<div class="panel empty">Todavía no hay registros.</div>`}
-function renderScreen(){let b=document.getElementById('screenBody');switch(current){
-case'workers':b.innerHTML=form(db.workers.map((w,i)=>`<label>Trabajador ${i+1}</label><input name="worker${i}" value="${esc(w.name)}" required>`).join('')+'<p class="muted">Jesús debe mantenerse en la lista para asociar sus servicios.</p>','Guardar trabajadores');document.getElementById('dataForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.workers.forEach((w,i)=>w.name=f.get('worker'+i).trim());save();alert('Trabajadores guardados.');};break;
-case'catalog':b.innerHTML=form(field('Nombre del tipo de puro','name')+field('Pago por unidad (USD)','rate','number','',{step:'0.01',min:'0'}) )+list(db.types,t=>`<div class="item"><div><b>${esc(t.name)}</b><small>Pago por unidad: ${money(t.rate)}</small></div><button class="btn danger small" data-deltype="${t.id}">Eliminar</button></div>`);document.getElementById('dataForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.types.push({id:uid(),name:f.get('name').trim(),rate:Number(f.get('rate'))});save();renderScreen()};b.querySelectorAll('[data-deltype]').forEach(x=>x.onclick=()=>{if(confirm('¿Eliminar este tipo?')){db.types=db.types.filter(t=>t.id!==x.dataset.deltype);save();renderScreen()}});break;
-case'production':{let workerOpts=db.workers.map(w=>({value:w.id,label:w.name}));let typeOpts=db.types.map(t=>({value:t.id,label:t.name}));b.innerHTML=(db.types.length?form(field('Semana (elige cualquier día de esa semana)','week','date',today())+select('Trabajador','worker',workerOpts)+select('Tipo de puro','type',typeOpts)+field('Cantidad elaborada','qty','number','',{min:'1',step:'1'})):`<div class="notice">Primero añade los tipos de puros y sus tarifas en «Tipos de puros».</div>`)+list(db.production.slice().reverse(),x=>{let w=db.workers.find(y=>y.id===x.worker),t=db.types.find(y=>y.id===x.type);return `<div class="item"><div><b>${esc(w?.name||'Trabajador')} · ${esc(t?.name||'Tipo eliminado')}</b><small>Semana ${esc(x.week)} · ${x.qty} unidades</small></div><span class="amount">${money(x.total)}</span></div>`});let fm=document.getElementById('dataForm');if(fm)fm.onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),t=db.types.find(x=>x.id===f.get('type'));let d=f.get('week');db.production.push({id:uid(),week:monday(d),worker:f.get('worker'),type:f.get('type'),qty:Number(f.get('qty')),total:Number(f.get('qty'))*Number(t.rate)});save();renderScreen()};break}
-case'services':b.innerHTML=form(field('Semana (elige cualquier día)','week','date',today())+field('Cantidad de tabacos revisados','tobacco','number','0',{min:'0',step:'1'})+field('Cantidad de capas revisadas','leaves','number','0',{min:'0',step:'1'})+'<div class="notice">Tabacos: $0.06 cada uno (equivale a $1.50 por 25). Capas: $0.02 cada una. Se cuentan todos los tabacos revisados, buenos o malos.</div>')+list(db.services.slice().reverse(),x=>`<div class="item"><div><b>Semana ${esc(x.week)}</b><small>${x.tobacco} tabacos · ${x.leaves} capas</small></div><span class="amount">${money(x.tobacco*.06+x.leaves*.02)}</span></div>`);document.getElementById('dataForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.services.push({id:uid(),week:monday(f.get('week')),tobacco:Number(f.get('tobacco')),leaves:Number(f.get('leaves'))});save();renderScreen()};break;
-case'sales':b.innerHTML=form(field('Fecha de la venta','date','date',today())+field('Descripción / tipo de puro','description')+field('Cantidad','qty','number','1',{min:'1'})+field('Precio total de la venta (USD)','total','number','',{min:'0',step:'0.01'})+`<label>¿Ya cobraste esta venta?</label><select name="paid"><option value="yes">Sí, cobrada</option><option value="no">No, pendiente</option></select>`)+list(db.sales.slice().reverse(),x=>`<div class="item"><div><b>${esc(x.description||'Venta')} · ${x.qty} unidades</b><small>${esc(x.date)} · <span class="pill ${x.paid?'':'pending'}">${x.paid?'Cobrada':'Pendiente'}</span></small></div><span class="amount">${money(x.total)}</span></div>`);document.getElementById('dataForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.sales.push({id:uid(),date:f.get('date'),description:f.get('description'),qty:Number(f.get('qty')),total:Number(f.get('total')),paid:f.get('paid')==='yes'});save();renderScreen()};break;
-case'expenses':b.innerHTML=form(field('Fecha','date','date',today())+field('Concepto','description')+field('Importe (USD)','amount','number','',{min:'0',step:'0.01'})+'<div class="notice">No registres aquí los pagos de producción ni los servicios de Jesús: ya se descuentan automáticamente.</div>')+list(db.expenses.slice().reverse(),x=>`<div class="item"><div><b>${esc(x.description)}</b><small>${esc(x.date)}</small></div><span class="amount">${money(x.amount)}</span></div>`);document.getElementById('dataForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.expenses.push({id:uid(),date:f.get('date'),description:f.get('description'),amount:Number(f.get('amount'))});save();renderScreen()};break;
-case'tasks':b.innerHTML=form(field('Tarea','title')+field('Fecha límite','due','date',today())+select('Prioridad','priority',[{value:'Alta',label:'Alta'},{value:'Media',label:'Media'},{value:'Baja',label:'Baja'}]))+list(db.tasks.slice().sort((a,b)=>a.done-b.done).map(x=>x),x=>`<div class="item"><div><b style="${x.done?'text-decoration:line-through;opacity:.55':''}">${esc(x.title)}</b><small>${esc(x.due)} · Prioridad ${esc(x.priority)} · ${x.done?'Hecha':'Pendiente'}</small><div class="actions"><button class="btn small secondary" data-task="${x.id}">${x.done?'Reabrir':'Marcar hecha'}</button><button class="btn small danger" data-taskdel="${x.id}">Eliminar</button></div></div></div>`);document.getElementById('dataForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);db.tasks.push({id:uid(),title:f.get('title'),due:f.get('due'),priority:f.get('priority'),done:false});save();renderScreen()};b.querySelectorAll('[data-task]').forEach(x=>x.onclick=()=>{let t=db.tasks.find(y=>y.id===x.dataset.task);t.done=!t.done;save();renderScreen()});b.querySelectorAll('[data-taskdel]').forEach(x=>x.onclick=()=>{db.tasks=db.tasks.filter(y=>y.id!==x.dataset.taskdel);save();renderScreen()});break;
-case'summary':{let start=monday(document.getElementById('weekPick').value||today()),d=weekData(start);b.innerHTML=`<div class="panel"><label>Semana consultada</label><input type="date" id="sumDate" value="${start}"><div class="item"><span>Ventas registradas</span><b>${money(d.revenue)}</b></div><div class="item"><span>Pago por producción</span><b>${money(d.wages)}</b></div><div class="item"><span>Servicios adicionales de Jesús</span><b>${money(d.jesus)}</b></div><div class="item"><span>Otros gastos</span><b>${money(d.expenses)}</b></div><div class="item"><b>Beneficio neto</b><b>${money(d.net)}</b></div><div class="item"><b>Tu participación (30 %)</b><b>${money(d.share)}</b></div><div class="item"><span>Ventas pendientes de cobro</span><b>${money(d.pending)}</b></div><div class="notice">Fórmula: ventas − producción − servicios de Jesús − otros gastos. Si el resultado es negativo, tu participación queda en $0. El cálculo usa las ventas registradas, aunque estén pendientes de cobro.</div></div>`;document.getElementById('sumDate').onchange=e=>{document.getElementById('weekPick').value=e.target.value;renderScreen();renderHome()};break}
-case'backup':b.innerHTML=`<div class="panel"><h3>Guardar una copia</h3><p class="muted">Descarga un archivo con todos tus trabajadores, tarifas, producciones, ventas, gastos y tareas.</p><button class="btn" id="export">Descargar copia de seguridad</button></div><div class="panel"><h3>Restaurar una copia</h3><p class="muted">Esto sustituirá los datos actuales por los del archivo elegido.</p><input type="file" id="restoreFile" accept="application/json"><div class="actions"><button class="btn secondary" id="restore">Restaurar datos</button></div></div><div class="notice">Importante: los datos se guardan en el navegador de este iPhone. Si borras los datos del sitio o cambias de teléfono, puedes perderlos. Descarga una copia con frecuencia y guárdala también en iCloud Drive.</div>`;document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='copia-fabrica-tabacos-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};document.getElementById('restore').onclick=()=>{let file=document.getElementById('restoreFile').files[0];if(!file)return alert('Selecciona primero el archivo de copia.');if(!confirm('¿Seguro? Los datos actuales serán sustituidos.'))return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.workers||!x.sales)throw Error();db={...structuredClone(defaults),...x};save();alert('Copia restaurada.');renderScreen()}catch(e){alert('El archivo no parece una copia válida de esta aplicación.')}};r.readAsText(file)};break;
-}}
-renderHome();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+/* ===========================
+   ESTADO Y ALMACENAMIENTO
+   =========================== */
+const KEY = 'miFabricaTabacos_v2';
+const DEFAULT_STATE = {
+  workers: [
+    {id:'jesus', nombre:'Jesús', esJesus:true},
+    {id:'w2', nombre:'Trabajador 2', esJesus:false},
+    {id:'w3', nombre:'Trabajador 3', esJesus:false},
+    {id:'w4', nombre:'Trabajador 4', esJesus:false}
+  ],
+  vitolas: [
+    {id:'v1', nombre:'Robusto', precio:2.50},
+    {id:'v2', nombre:'Churchill', precio:3.20},
+    {id:'v3', nombre:'Toro', precio:2.80},
+    {id:'v4', nombre:'Panetela', precio:2.20},
+    {id:'v5', nombre:'Petit Corona', precio:2.00}
+  ],
+  production: [], // {id, fecha, workerId, vitolaId, cantidad, precioUnit, total}
+  jesusWork: [],  // {id, fecha, tabacos, capas}
+  sales: [],      // {id, fecha, cantidad, precioUnit, total, cobrado}
+  expenses: [],   // {id, fecha, descripcion, monto}
+  tasks: [],      // {id, titulo, prioridad, fechaLimite, realizada}
+  settings: {miPorcentaje:30}
+};
+
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    return Object.assign(structuredClone(DEFAULT_STATE), parsed);
+  }catch(e){
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+function saveState(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ===========================
+   UTILIDADES
+   =========================== */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const fmt = n => '$' + (Number(n)||0).toFixed(2);
+const todayISO = () => new Date().toISOString().slice(0,10);
+function startOfWeekISO(d=new Date()){
+  const dt = new Date(d);
+  const day = dt.getDay(); // 0 dom
+  const diff = (day === 0 ? -6 : 1 - day); // lunes inicio
+  dt.setDate(dt.getDate() + diff);
+  return dt.toISOString().slice(0,10);
+}
+function weekRange(semanaISO){
+  const start = new Date(semanaISO + 'T00:00:00');
+  const end = new Date(start);
+  end.setDate(end.getDate() + 6);
+  return [start.toISOString().slice(0,10), end.toISOString().slice(0,10)];
+}
+function inRange(dateISO, a, b){ return dateISO >= a && dateISO <= b; }
+function workerById(id){ return state.workers.find(w=>w.id===id); }
+function vitolaById(id){ return state.vitolas.find(v=>v.id===id); }
+
+/* ===========================
+   CÁLCULOS SEMANA
+   =========================== */
+function calcularSemana(semanaISO){
+  const [ini, fin] = weekRange(semanaISO);
+
+  // Producción
+  const prodSem = state.production.filter(p => inRange(p.fecha, ini, fin));
+  const salarios = prodSem.reduce((s,p)=> s + (Number(p.total)||0), 0);
+
+  // Trabajo Jesús
+  const jSem = state.jesusWork.filter(j => inRange(j.fecha, ini, fin));
+  const servJesus = jSem.reduce((s,j)=>{
+    const tabacos = Number(j.tabacos)||0;
+    const capas = Number(j.capas)||0;
+    return s + (tabacos * 0.06) + (capas * 0.02);
+  },0);
+
+  // Ventas
+  const ventasSem = state.sales.filter(v => inRange(v.fecha, ini, fin));
+  const ventas = ventasSem.reduce((s,v)=> s + (Number(v.total)||0), 0);
+  const pendiente = ventasSem.filter(v=>!v.cobrado).reduce((s,v)=> s + (Number(v.total)||0), 0);
+
+  // Gastos
+  const gastosSem = state.expenses.filter(g => inRange(g.fecha, ini, fin));
+  const gastos = gastosSem.reduce((s,g)=> s + (Number(g.monto)||0), 0);
+
+  // Beneficio
+  const beneficio = ventas - salarios - servJesus - gastos;
+  const miParte = beneficio > 0 ? beneficio * (state.settings.miPorcentaje/100) : 0;
+
+  return {salarios, servJesus, ventas, pendiente, gastos, beneficio, miParte, prodSem, ventasSem, gastosSem, jSem};
+}
+
+/* ===========================
+   NAVEGACIÓN
+   =========================== */
+let currentView = 'home';
+let currentSemana = startOfWeekISO();
+
+function go(view){ currentView = view; render(); window.scrollTo(0,0); }
+
+function render(){
+  const app = document.getElementById('app');
+  const headerHTML = `
+    <div class="header">
+      <div class="kicker">ADMINISTRACIÓN SENCILLA</div>
+      <h1>Mi Fábrica de Tabacos</h1>
+      <p>Producción · pagos · ventas · ganancias</p>
+    </div>
+  `;
+
+  let content = '';
+  switch(currentView){
+    case 'home': content = viewHome(); break;
+    case 'produccion': content = viewProduccion(); break;
+    case 'trabajadores': content = viewTrabajadores(); break;
+    case 'vitolas': content = viewVitolas(); break;
+    case 'jesus': content = viewJesus(); break;
+    case 'ventas': content = viewVentas(); break;
+    case 'gastos': content = viewGastos(); break;
+    case 'tareas': content = viewTareas(); break;
+    case 'ganancias': content = viewGanancias(); break;
+    case 'backup': content = viewBackup(); break;
+    default: content = viewHome();
+  }
+
+  app.innerHTML = headerHTML + `<div class="wrap">${content}</div>`;
+
+  // Bind listeners
+  bindEvents();
+}
+
+/* ===========================
+   VISTA INICIO
+   =========================== */
+function viewHome(){
+  const s = calcularSemana(currentSemana);
+  const [ini, fin] = weekRange(currentSemana);
+  return `
+    <div class="section-title" style="margin-top:4px;">Resumen de la semana</div>
+    <div class="form-card" style="padding:14px 16px;">
+      <label style="display:block;font-size:13px;font-weight:600;color:var(--verde);margin-bottom:8px;">Semana que quieres consultar</label>
+      <input type="date" id="semanaInput" value="${currentSemana}" style="width:100%;padding:13px 14px;border:1.5px solid #ddd6c6;border-radius:12px;background:#fdfbf6;text-align:center;font-weight:600;-webkit-appearance:none;">
+    </div>
+
+    <div class="grid2">
+      <div class="card"><div class="label">Ventas registradas</div><div class="value">${fmt(s.ventas)}</div></div>
+      <div class="card"><div class="label">Salarios + servicios</div><div class="value">${fmt(s.salarios + s.servJesus)}</div></div>
+      <div class="card"><div class="label">Otros gastos</div><div class="value">${fmt(s.gastos)}</div></div>
+      <div class="card"><div class="label">Tu ${state.settings.miPorcentaje} % estimado</div><div class="value dorado">${fmt(s.miParte)}</div></div>
+    </div>
+
+    <div class="aviso">
+      Pendiente de cobro esta semana: <strong>${fmt(s.pendiente)}</strong>. Tu ${state.settings.miPorcentaje} % es estimado sobre las ventas registradas, incluso las que aún no se han cobrado; no retires dinero que todavía no hayas recibido.
+    </div>
+
+    <div class="section-title">¿Qué deseas hacer?</div>
+    <div class="menu-grid">
+      <button class="menu-btn destacado" data-go="produccion">
+        <span class="ico">🌿</span>
+        <span class="t">Registrar producción</span>
+        <span class="s">Producción semanal por trabajador</span>
+      </button>
+      <button class="menu-btn" data-go="trabajadores">
+        <span class="ico">👥</span>
+        <span class="t">Trabajadores</span>
+        <span class="s">Añadir o editar nombres</span>
+      </button>
+      <button class="menu-btn" data-go="jesus">
+        <span class="ico">🤝</span>
+        <span class="t">Trabajo de Jesús</span>
+        <span class="s">Tabacos y capas revisadas</span>
+      </button>
+      <button class="menu-btn destacado" data-go="ventas">
+        <span class="ico">💵</span>
+        <span class="t">Registrar venta</span>
+        <span class="s">Fecha, cantidad y cobro</span>
+      </button>
+      <button class="menu-btn" data-go="gastos">
+        <span class="ico">🧾</span>
+        <span class="t">Registrar gasto</span>
+        <span class="s">Gastos que no sean salarios</span>
+      </button>
+      <button class="menu-btn" data-go="tareas">
+        <span class="ico">📌</span>
+        <span class="t">Tareas pendientes</span>
+        <span class="s">Prioridad y fecha límite</span>
+      </button>
+      <button class="menu-btn" data-go="vitolas">
+        <span class="ico">🚬</span>
+        <span class="t">Tipos de puros</span>
+        <span class="s">Vitolas y tarifas</span>
+      </button>
+      <button class="menu-btn" data-go="ganancias">
+        <span class="ico">📊</span>
+        <span class="t">Mis ganancias</span>
+        <span class="s">Detalle semanal</span>
+      </button>
+    </div>
+
+    <div style="margin-top:16px;">
+      <button class="btn-mini" data-go="backup" style="width:100%;">💾 Copia de seguridad (exportar / importar)</button>
+    </div>
+
+    <div class="footer">Tus registros se guardan en este dispositivo. Haz una copia de seguridad con frecuencia.</div>
+  `;
+}
+
+/* ===========================
+   PRODUCCIÓN
+   =========================== */
+function viewProduccion(){
+  const [ini, fin] = weekRange(currentSemana);
+  const prodSem = state.production.filter(p=>inRange(p.fecha,ini,fin));
+  return `
+    <a class="back" data-go="home">← Volver al inicio</a>
+    <div class="section-title">Registrar producción</div>
+    <div class="form-card">
+      <div class="field"><label>Fecha</label><input type="date" id="prodFecha" value="${todayISO()}"></div>
+      <div class="field"><label>Trabajador</label><select id="prodWorker">${state.workers.map(w=>`<option value="${w.id}">${w.nombre}</option>`).join('')}</select></div>
+      <div class="field"><label>Vitola</label><select id="prodVitola">${state.vitolas.map(v=>`<option value="${v.id}">${v.nombre} — ${fmt(v.precio)}</option>`).join('')}</select></div>
+      <div class="field"><label>Cantidad de puros</label><input type="number" id="prodCant" min="1" step="1" placeholder="Ej. 50"></div>
+      <button class="btn-primary" id="btnGuardarProd">Guardar producción</button>
+    </div>
+
+    <div class="section-title" style="font-size:17px;">Producción de esta semana</div>
+    ${prodSem.length ? prodSem.map(p=>{
+      const w = workerById(p.workerId), v = vitolaById(p.vitolaId);
+      return `<div class="item">
+        <div class="info">
+          <div class="name">${w?w.nombre:'?'} · ${v?v.nombre:'?'}</div>
+          <div class="meta">${p.fecha} · ${p.cantidad} puros × ${fmt(p.precioUnit)}</div>
+        </div>
+        <div class="amount">${fmt(p.total)}</div>
+        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-prod="${p.id}">✕</button>
+      </div>`;
+    }).join('') : `<div class="empty">No hay producción registrada esta semana.</div>`}
+  `;
+}
+
+/* ===========================
+   TRABAJADORES
+   =========================== */
+function viewTrabajadores(){
+  return `
+    <a class="back" data-go="home">← Volver al inicio</a>
+    <div class="section-title">Trabajadores</div>
+    <div class="form-card">
+      <div class="field"><label>Nuevo trabajador</label><input type="text" id="newWorkerName" placeholder="Nombre"></div>
+      <button class="btn-primary" id="btnAddWorker">Añadir trabajador</button>
+    </div>
+    ${state.workers.map(w=>`
+      <div class="item">
+        <div class="info"><div class="name">${w.nombre} ${w.esJesus?'<span class="badge">Jesús</span>':''}</div></div>
+        ${w.esJesus?'':`<button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-worker="${w.id}">✕</button>`}
+      </div>
+    `).join('')}
+  `;
+}
+
+/* ===========================
+   VITOLAS
+   =========================== */
+function viewVitolas(){
+  return `
+    <a class="back" data-go="home">← Volver al inicio</a>
+    <div class="section-title">Tipos de puros (vitolas)</div>
+    <div class="form-card">
+      <div class="field"><label>Nombre de la vitola</label><input type="text" id="newVitolaName" placeholder="Ej. Double Corona"></div>
+      <div class="field"><label>Precio por unidad ($)</label><input type="number" id="newVitolaPrecio" min="0" step="0.01" placeholder="0.00"></div>
+      <button class="btn-primary" id="btnAddVitola">Añadir vitola</button>
+    </div>
+    ${state.vitolas.map(v=>`
+      <div class="item">
+        <div class="info"><div class="name">${v.nombre}</div><div class="meta">Tarifa por puro</div></div>
+        <div class="amount">${fmt(v.precio)}</div>
+        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-vitola="${v.id}">✕</button>
+      </div>
+    `).join('')}
+  `;
+}
+
+/* ===========================
+   JESÚS
+   =========================== */
+function viewJesus(){
+  const [ini, fin] = weekRange(currentSemana);
+  const jSem = state.jesusWork.filter(j=>inRange(j.fecha,ini,fin));
+  return `
+    <a class="back" data-go="home">← Volver al inicio</a>
+    <div class="section-title">Trabajo adicional de Jesús</div>
+    <div class="form-card">
+      <div class="field"><label>Fecha</label><input type="date" id="jFecha" value="${todayISO()}"></div>
+      <div class="field"><label>Tabacos revisados y picados</label><input type="number" id="jTabacos" min="0" step="1" placeholder="Cantidad total"></div>
+      <div class="field"><label>Capas revisadas y seleccionadas</label><input type="number" id="jCapas" min="0" step="1" placeholder="Cantidad"></div>
+      <button class="btn-primary" id="btnGuardarJesus">Guardar trabajo de Jesús</button>
+      <p style="font-size:12px;color:var(--texto2);margin:10px 0 0;">Tabacos: $0.06 c/u · Capas: $0.02 c/u</p>
+    </div>
+    <div class="section-title" style="font-size:17px;">Registros de esta semana</div>
+    ${jSem.length ? jSem.map(j=>{
+      const sub = (Number(j.tabacos)||0)*0.06 + (Number(j.capas)||0)*0.02;
+      return `<div class="item">
+        <div class="info">
+          <div class="name">${j.fecha}</div>
+          <div class="meta">${j.tabacos||0} tabacos · ${j.capas||0} capas</div>
+        </div>
+        <div class="amount">${fmt(sub)}</div>
+        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-jesus="${j.id}">✕</button>
+      </div>`;
+    }).join('') : `<div class="empty">No hay registros de Jesús esta semana.</div>`}
+  `;
+}
+
+/* ===========================
+   VENTAS
+   =========================== */
+function viewVentas(){
+  const [ini, fin] = weekRange(currentSemana);
+  const ventasSem = state.sales.filter(v=>inRange(v.fecha,ini,fin));
+  return `
+    <a class="back" data-go="home">← Volver al inicio</a>
+    <div class="section-title">Registrar venta</div>
+    <div class="form-card">
+      <div class="field"><label>Fecha</label><input type="date" id="ventaFecha" value="${todayISO()}"></div>
+      <div class="field"><label>Cantidad</label><input type="number" id="ventaCant" min="1" step="1" placeholder="Ej. 20"></div>
+      <div class="field"><label>Precio por unidad ($)</label><input type="number" id="ventaPrecio" min="0" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label>Estado de cobro</label>
+        <select id="ventaCobrado">
+          <option value="1">Cobrado</option>
+          <option value="0">Pendiente</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="btnGuardarVenta">Guardar venta</button>
+    </div>
+    <div class="section-title" style="font-size:17px;">Ventas de esta semana</div>
+    ${ventasSem.length ? ventasSem.map(v=>`
+      <div class="item">
+        <div class="info">
+          <div class="name">${v.fecha}</div>
+          <div class="meta">${v.cantidad} × ${fmt(v.precioUnit)}</div>
+        </div>
+        <div class="amount ${v.cobrado?'':'pend'}">${fmt(v.total)}</div>
+        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-venta="${v.id}">✕</button>
+      </div>
+    `).join('') : `<div class="empty">No hay ventas esta semana.</div>`}
+  `;
+}
+
+/* ===========================
+   GASTOS
+   =========================== */
+function viewGastos(){
+  const [ini, fin] = weekRange(currentSemana);
+  const gastosSem = state.expenses.filter(g=>inRange(g.fecha,ini,fin));
+  return `
+    <a class="back" data-go="home">← Volver al inicio</a>
+    <div class="section-title">Registrar gasto</div>
+    <div class="form-card">
+      <div class="field"><label>Fecha</label><input type="date" id="gastoFecha" value="${todayISO()}"></div>
+      <div class="field"><label>Descripción</label><input type="text" id="gastoDesc" placeholder="Ej. Electricidad"></div>
+      <div class="field"><label>Monto ($)</label><input type="number" id="gastoMonto" min="0" step="0.01" placeholder="0.00"></div>
+      <button class="btn-primary" id="btnGuardarGasto">Guardar gasto</button>
+      <p style="font-size:12px;color:var(--texto2);margin:10px 0 0;">No registres aquí salarios ni servicios de Jesús; ya se descuentan automáticamente.</p>
+    </div>
+    <div class="section-title" style="font-size:17px;">Gastos de esta semana</div>
+    ${gastosSem.length ? gastosSem.map(g=>`
+      <div class="item">
+        <div class="info"><div class="name">${g.descripcion}</div><div class="meta">${g.fecha}</div></div>
+        <div class="amount">${fmt(g.monto)}</div>
+        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-gasto="${g.id}">✕</button>
+      </div>
+    `).join('') : `<div class="empty">No hay gastos esta semana.</div>`}
+  `;
+}
+
+/* ===========================
+   TAREAS
+   =========================== */
+function viewTareas(){
+  return `
+    <a class="back" data-go="home">← Volver al inicio</a>
+    <div class="section-title">Tareas pendientes</div>
+    <div class="form-card">
+      <div class="field"><label>Tarea</label><input type="text" id="tareaTitulo" placeholder="Descripción"></div>
+      <div class="field"><label>Fecha límite</label><input type="date" id="tareaFecha" value="${todayISO()}"></div>
+      <div class="field"><label>Prioridad</label>
+        <select id="tareaPrioridad">
+          <option value="Alta">Alta</option>
+          <option value="Media">Media</option>
+          <option value="Baja">Baja</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="btnGuardarTarea">Guardar</button>
+    </div>
+    ${state.tasks.length ? state.tasks.map(t=>`
+      <div class="item">
+        <div class="info">
+          <div class="name">${t.titulo}</div>
+          <div class="meta">${t.fechaLimite} · <span class="badge ${t.prioridad.toLowerCase()}">${t.prioridad}</span></div>
+        </div>
+        <button class="btn-mini" data-toggle-tarea="${t.id}">${t.realizada?'✅':'☐'}</button>
+        <button class="btn-danger" style="padding:6px 10px;font-size:12px;" data-del-tarea="${t.id}">✕</button>
+      </div>
+    `).join('') : `<div class="empty">Todavía no hay tareas.</div>`}
+  `;
+}
+
+/* ===========================
+   GANANCIAS
+   =========================== */
+function viewGanancias(){
+  const s = calcularSemana(currentSemana);
+  return `
+    <a class="back" data-go="home">← Volver al inicio</a>
+    <div class="section-title">Mis ganancias</div>
+    <div class="card" style="margin-bottom:14px;">
+      <div class="label">Beneficio neto de la semana</div>
+      <div class="value">${fmt(s.beneficio)}</div>
+    </div>
+    <div class="card" style="margin-bottom:14px;">
+      <div class="label">Tu ${state.settings.miPorcentaje} %</div>
+      <div class="value dorado">${fmt(s.miParte)}</div>
+    </div>
+    <div class="form-card">
+      <div class="field"><label>Porcentaje de tu participación (%)</label><input type="number" id="miPct" min="0" max="100" step="1" value="${state.settings.miPorcentaje}"></div>
+      <button class="btn-primary" id="btnGuardarPct">Guardar porcentaje</button>
+    </div>
+    <div class="card">
+      <div class="label">Desglose</div>
+      <p style="margin:10px 0 0;font-size:14px;line-height:1.8;">
+        Ventas: <strong>${fmt(s.ventas)}</strong><br>
+        − Salarios producción: <strong>${fmt(s.salarios)}</strong><br>
+        − Servicios Jesús: <strong>${fmt(s.servJesus)}</strong><br>
+        − Otros gastos: <strong>${fmt(s.gastos)}</strong><br>
+        = Beneficio neto: <strong>${fmt(s.beneficio)}</strong><br>
+        Tu parte: <strong>${fmt(s.miParte)}</strong><br>
+        Pendiente de cobro: <strong>${fmt(s.pendiente)}</strong>
+      </p>
+    </div>
+  `;
+}
+
+/* ===========================
+   BACKUP
+   =========================== */
+function viewBackup(){
+  return `
+    <a class="back" data-go="home">← Volver al inicio</a>
+    <div class="section-title">Copia de seguridad</div>
+    <div class="form-card">
+      <p style="font-size:14px;color:var(--texto2);line-height:1.5;margin-top:0;">Exporta tus datos a un archivo JSON para guardarlo en tu iPhone o en iCloud. Luego puedes importarlo si cambias de teléfono o borras datos de Safari.</p>
+      <button class="btn-primary" id="btnExportar" style="margin-bottom:10px;">Exportar copia de seguridad</button>
+      <label class="btn-mini" style="display:block;text-align:center;padding:12px;">Importar copia de seguridad
+        <input type="file" id="inputImportar" accept="application/json" style="display:none;">
+      </label>
+    </div>
+  `;
+}
+
+/* ===========================
+   EVENTOS
+   =========================== */
+function bindEvents(){
+  // Navegación
+  document.querySelectorAll('[data-go]').forEach(el=>{
+    el.addEventListener('click', e=>{ e.preventDefault(); go(el.getAttribute('data-go')); });
+  });
+
+  // Semana
+  const semanaInput = document.getElementById('semanaInput');
+  if(semanaInput){
+    semanaInput.addEventListener('change', e=>{
+      currentSemana = e.target.value;
+      render();
+    });
+  }
+
+  // Producción
+  const btnGuardarProd = document.getElementById('btnGuardarProd');
+  if(btnGuardarProd){
+    btnGuardarProd.addEventListener('click', ()=>{
+      const fecha = document.getElementById('prodFecha').value;
+      const workerId = document.getElementById('prodWorker').value;
+      const vitolaId = document.getElementById('prodVitola').value;
+      const cantidad = parseInt(document.getElementById('prodCant').value,10);
+      const vitola = vitolaById(vitolaId);
+      if(!fecha || !workerId || !vitolaId || !cantidad || cantidad<=0){ alert('Completa todos los campos.'); return; }
+      const total = cantidad * (vitola?v.precio:0);
+      state.production.push({id:uid(), fecha, workerId, vitolaId, cantidad, precioUnit:vitola?v.precio:0, total});
+      saveState(); render();
+    });
+  }
+  document.querySelectorAll('[data-del-prod]').forEach(b=>{
+    b.addEventListener('click', ()=>{ state.production = state.production.filter(p=>p.id!==b.dataset.delProd); saveState(); render(); });
+  });
+
+  // Trabajadores
+  const btnAddWorker = document.getElementById('btnAddWorker');
+  if(btnAddWorker){
+    btnAddWorker.addEventListener('click', ()=>{
+      const nombre = document.getElementById('newWorkerName').value.trim();
+      if(!nombre){ alert('Escribe un nombre.'); return; }
+      state.workers.push({id:uid(), nombre, esJesus:false});
+      saveState(); render();
+    });
+  }
+  document.querySelectorAll('[data-del-worker]').forEach(b=>{
+    b.addEventListener('click', ()=>{ state.workers = state.workers.filter(w=>w.id!==b.dataset.delWorker); saveState(); render(); });
+  });
+
+  // Vitolas
+  const btnAddVitola = document.getElementById('btnAddVitola');
+  if(btnAddVitola){
+    btnAddVitola.addEventListener('click', ()=>{
+      const nombre = document.getElementById('newVitolaName').value.trim();
+      const precio = parseFloat(document.getElementById('newVitolaPrecio').value);
+      if(!nombre || isNaN(precio) || precio<0){ alert('Completa nombre y precio.'); return; }
+      state.vitolas.push({id:uid(), nombre, precio});
+      saveState(); render();
+    });
+  }
+  document.querySelectorAll('[data-del-vitola]').forEach(b=>{
+    b.addEventListener('click', ()=>{ state.vitolas = state.vitolas.filter(v=>v.id!==b.dataset.delVitola); saveState(); render(); });
+  });
+
+  // Jesús
+  const btnGuardarJesus = document.getElementById('btnGuardarJesus');
+  if(btnGuardarJesus){
+    btnGuardarJesus.addEventListener('click', ()=>{
+      const fecha = document.getElementById('jFecha').value;
+      const tabacos = parseInt(document.getElementById('jTabacos').value,10)||0;
+      const capas = parseInt(document.getElementById('jCapas').value,10)||0;
+      if(!fecha || (tabacos===0 && capas===0)){ alert('Ingresa fecha y al menos una cantidad.'); return; }
+      state.jesusWork.push({id:uid(), fecha, tabacos, capas});
+      saveState(); render();
+    });
+  }
+  document.querySelectorAll('[data-del-jesus]').forEach(b=>{
+    b.addEventListener('click', ()=>{ state.jesusWork = state.jesusWork.filter(j=>j.id!==b.dataset.delJesus); saveState(); render(); });
+  });
+
+  // Ventas
+  const btnGuardarVenta = document.getElementById('btnGuardarVenta');
+  if(btnGuardarVenta){
+    btnGuardarVenta.addEventListener('click', ()=>{
+      const fecha = document.getElementById('ventaFecha').value;
+      const cantidad = parseInt(document.getElementById('ventaCant').value,10);
+      const precioUnit = parseFloat(document.getElementById('ventaPrecio').value);
+      const cobrado = document.getElementById('ventaCobrado').value === '1';
+      if(!fecha || !cantidad || isNaN(precioUnit) || precioUnit<0){ alert('Completa todos los campos.'); return; }
+      state.sales.push({id:uid(), fecha, cantidad, precioUnit, total:cantidad*precioUnit, cobrado});
+      saveState(); render();
+    });
+  }
+  document.querySelectorAll('[data-del-venta]').forEach(b=>{
+    b.addEventListener('click', ()=>{ state.sales = state.sales.filter(v=>v.id!==b.dataset.delVenta); saveState(); render(); });
+  });
+
+  // Gastos
+  const btnGuardarGasto = document.getElementById('btnGuardarGasto');
+  if(btnGuardarGasto){
+    btnGuardarGasto.addEventListener('click', ()=>{
+      const fecha = document.getElementById('gastoFecha').value;
+      const descripcion = document.getElementById('gastoDesc').value.trim();
+      const monto = parseFloat(document.getElementById('gastoMonto').value);
+      if(!fecha || !descripcion || isNaN(monto) || monto<0){ alert('Completa todos los campos.'); return; }
+      state.expenses.push({id:uid(), fecha, descripcion, monto});
+      saveState(); render();
+    });
+  }
+  document.querySelectorAll('[data-del-gasto]').forEach(b=>{
+    b.addEventListener('click', ()=>{ state.expenses = state.expenses.filter(g=>g.id!==b.dataset.delGasto); saveState(); render(); });
+  });
+
+  // Tareas
+  const btnGuardarTarea = document.getElementById('btnGuardarTarea');
+  if(btnGuardarTarea){
+    btnGuardarTarea.addEventListener('click', ()=>{
+      const titulo = document.getElementById('tareaTitulo').value.trim();
+      const fechaLimite = document.getElementById('tareaFecha').value;
+      const prioridad = document.getElementById('tareaPrioridad').value;
+      if(!titulo){ alert('Escribe la tarea.'); return; }
+      state.tasks.push({id:uid(), titulo, prioridad, fechaLimite, realizada:false});
+      saveState(); render();
+    });
+  }
+  document.querySelectorAll('[data-toggle-tarea]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const t = state.tasks.find(x=>x.id===b.dataset.toggleTarea);
+      if(t){ t.realizada = !t.realizada; saveState(); render(); }
+    });
+  });
+  document.querySelectorAll('[data-del-tarea]').forEach(b=>{
+    b.addEventListener('click', ()=>{ state.tasks = state.tasks.filter(t=>t.id!==b.dataset.delTarea); saveState(); render(); });
+  });
+
+  // Ganancias
+  const btnGuardarPct = document.getElementById('btnGuardarPct');
+  if(btnGuardarPct){
+    btnGuardarPct.addEventListener('click', ()=>{
+      const pct = parseFloat(document.getElementById('miPct').value);
+      if(isNaN(pct) || pct<0 || pct>100){ alert('Porcentaje inválido.'); return; }
+      state.settings.miPorcentaje = pct;
+      saveState(); render();
+    });
+  }
+
+  // Backup
+  const btnExportar = document.getElementById('btnExportar');
+  if(btnExportar){
+    btnExportar.addEventListener('click', ()=>{
+      const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'mi-fabrica-backup-'+todayISO()+'.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
+  const inputImportar = document.getElementById('inputImportar');
+  if(inputImportar){
+    inputImportar.addEventListener('change', e=>{
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = ev=>{
+        try{
+          const data = JSON.parse(ev.target.result);
+          if(!data || typeof data !== 'object') throw new Error('Archivo inválido');
+          state = Object.assign(structuredClone(DEFAULT_STATE), data);
+          saveState(); render();
+          alert('Copia de seguridad restaurada correctamente.');
+        }catch(err){
+          alert('No se pudo importar el archivo: '+err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+}
+
+/* ===========================
+   INICIO
+   =========================== */
+render();
+</script>
+</body>
+</html>
