@@ -57,6 +57,10 @@ input,select,textarea{font-family:inherit;font-size:16px}
 .bp{background:linear-gradient(135deg,var(--v),var(--v2));color:var(--cr);font-weight:700;font-size:15px;padding:14px 20px;border-radius:12px;width:100%;box-shadow:0 4px 12px rgba(31,61,43,.25);min-height:48px}
 .bp:active{transform:scale(.98)}
 .bp.sec{background:#efe7d7;color:var(--v);box-shadow:none;border:1.5px solid #ddd6c6;margin-top:10px}
+.st+.mg,.st+.grid2{margin-top:4px}
+.it .in .mt .tag{vertical-align:middle}
+.fld input[type="number"]{-moz-appearance:textfield}
+.fld input[type="number"]::-webkit-outer-spin-button,.fld input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .bd{background:var(--ro);color:#fff;font-weight:700;font-size:13px;padding:8px 11px;border-radius:9px;flex-shrink:0;min-width:36px;min-height:36px}
 .bm{background:#efe7d7;color:var(--v);font-weight:700;font-size:12.5px;padding:8px 12px;border-radius:9px;flex-shrink:0;min-height:36px}
 .bg{background:#e2f2e4;color:#1f6b32;font-weight:700;font-size:13px;padding:8px 11px;border-radius:9px;flex-shrink:0;min-height:36px}
@@ -98,9 +102,9 @@ function rangoSemana(iso){const a=parseISO(iso||hoy());const b=new Date(a.getFul
 const enRango=(f,a,b)=>f>=a&&f<=b;
 
 const DEF={
-  version:11,
+  version:12,
   settings:{nombreFabrica:'Mi Fábrica de Tabacos',moneda:'$',miPct:30,costoTabacoKg:0},
-  rates:{tabaco:0.06,capa:0.02,anillo:0.05,caja:1.00,cajaSize:25,rechazo:0},
+  rates:{tabaco:0.06,capa:0.02,anillo:0.05,caja:1.00,cajaSize:25,habilitaciones:0,rechazo:0},
   workers:[
     {id:'jesus',nombre:'Jesús',esJesus:true},
     {id:'w2',nombre:'Trabajador 2',esJesus:false},
@@ -108,16 +112,16 @@ const DEF={
     {id:'w4',nombre:'Trabajador 4',esJesus:false}
   ],
   vitolas:[
-    {id:'v1',nombre:'Robusto',precio:2.50,anillos:1,pesoGr:0,costoCapa:0,otrosMateriales:0},
-    {id:'v2',nombre:'Robusto Reserva',precio:2.50,anillos:2,pesoGr:0,costoCapa:0,otrosMateriales:0},
-    {id:'v3',nombre:'Churchill',precio:3.20,anillos:1,pesoGr:14,costoCapa:0.02},
-    {id:'v4',nombre:'Toro',precio:2.80,anillos:1,pesoGr:13,costoCapa:0.02},
-    {id:'v5',nombre:'Panetela',precio:2.20,anillos:1,pesoGr:9,costoCapa:0.02},
-    {id:'v6',nombre:'Petit Corona',precio:2.00,anillos:1,pesoGr:8,costoCapa:0.02}
+    {id:'v1',nombre:'Robusto',largo:'',ring:'',precio:2.50,anillos:1,pesoGr:0,costoCapa:0,otrosMateriales:0},
+    {id:'v2',nombre:'Robusto Reserva',largo:'',ring:'',precio:2.50,anillos:2,pesoGr:0,costoCapa:0,otrosMateriales:0},
+    {id:'v3',nombre:'Churchill',largo:'',ring:'',precio:3.20,anillos:1,pesoGr:14,costoCapa:0.02,otrosMateriales:0},
+    {id:'v4',nombre:'Toro',largo:'',ring:'',precio:2.80,anillos:1,pesoGr:13,costoCapa:0.02,otrosMateriales:0},
+    {id:'v5',nombre:'Panetela',largo:'',ring:'',precio:2.20,anillos:1,pesoGr:9,costoCapa:0.02,otrosMateriales:0},
+    {id:'v6',nombre:'Petit Corona',largo:'',ring:'',precio:2.00,anillos:1,pesoGr:8,costoCapa:0.02,otrosMateriales:0}
   ],
   production:[],sales:[],expenses:[],tasks:[]
 };
-const KEYS=['miFabricaTabacos_v11','miFabricaTabacos_v10','miFabricaTabacos_v9','miFabricaTabacos_v8','miFabricaTabacos_v7','miFabricaTabacos_v6','miFabricaTabacos_v5','miFabricaTabacos_v4','miFabricaTabacos_v3','miFabricaTabacos_v2'];
+const KEYS=['miFabricaTabacos_v12','miFabricaTabacos_v11','miFabricaTabacos_v10','miFabricaTabacos_v9','miFabricaTabacos_v8','miFabricaTabacos_v7','miFabricaTabacos_v6','miFabricaTabacos_v5','miFabricaTabacos_v4','miFabricaTabacos_v3','miFabricaTabacos_v2'];
 
 function normalizar(p){
   const st=clone(DEF);
@@ -134,12 +138,23 @@ function normalizar(p){
   st.rates.anillo=Math.max(0,num(pr.anillo??pr.anillado,DEF.rates.anillo));
   st.rates.caja=Math.max(0,num(pr.caja??pr.cajaArmado,DEF.rates.caja));
   st.rates.cajaSize=Math.max(1,int(pr.cajaSize,DEF.rates.cajaSize));
+  st.rates.habilitaciones=Math.max(0,num(pr.habilitaciones??pr.habilitacion,0));
   st.rates.rechazo=Math.max(0,num(pr.rechazo,0));
   if(Array.isArray(p.workers)&&p.workers.length){
     st.workers=p.workers.map(w=>({id:String(w.id||uid()),nombre:String(w.nombre||'Trabajador').trim()||'Trabajador',esJesus:!!w.esJesus}));
   }
   if(Array.isArray(p.vitolas)&&p.vitolas.length){
-    st.vitolas=p.vitolas.map(v=>({id:String(v.id||uid()),nombre:String(v.nombre||'Vitola').trim()||'Vitola',precio:Math.max(0,num(v.precio,0)),anillos:Math.max(1,int(v.anillos,1)),pesoGr:Math.max(0,num(v.pesoGr,0)),costoCapa:Math.max(0,num(v.costoCapa,0)),otrosMateriales:Math.max(0,num(v.otrosMateriales,0))}));
+    st.vitolas=p.vitolas.map(v=>({
+      id:String(v.id||uid()),
+      nombre:String(v.nombre||'Vitola').trim()||'Vitola',
+      largo:String(v.largo??v.longitud??'').trim(),
+      ring:String(v.ring??v.ringGauge??v.grosor??'').trim(),
+      precio:Math.max(0,num(v.precio,0)),
+      anillos:Math.max(1,int(v.anillos,1)),
+      pesoGr:Math.max(0,num(v.pesoGr,0)),
+      costoCapa:Math.max(0,num(v.costoCapa,0)),
+      otrosMateriales:Math.max(0,num(v.otrosMateriales,0))
+    }));
   }
   if(Array.isArray(p.production)){
     st.production=p.production.map(x=>{
@@ -196,13 +211,23 @@ function normalizar(p){
         vitolaId:String(v.vitolaId||''),vitolaNombre:v.vitolaNombre||'',
         cliente:String(v.cliente||''),cobrado:!!v.cobrado,
         cobros:(()=>{const a=Array.isArray(v.cobros)?v.cobros.map(c=>({fecha:c.fecha||v.fecha||hoy(),monto:Math.max(0,num(c.monto,0))})).filter(c=>c.monto>0):((v.cobrado&&total>0)?[{fecha:v.fecha||hoy(),monto:total}]:[]);let left=total;return a.map(c=>{const monto=Math.min(left,c.monto);left-=monto;return {fecha:c.fecha,monto}}).filter(c=>c.monto>0)})(),
-        formatoLabel:v.formatoLabel||'',costoExtra:Math.max(0,num(v.costoExtra,0)),
+        formatoLabel:v.formatoLabel||'',
+        costoExtraUnit:Math.max(0,num(v.costoExtraUnit,0)),
+        costoExtraTotal:Math.max(0,num(v.costoExtraTotal??v.costoExtra,0)),
+        costoExtra:Math.max(0,num(v.costoExtraTotal??v.costoExtra,0)),
+        habilitaciones:Math.max(0,num(v.habilitaciones,0)),
         tipoCaja:String(v.tipoCaja||''),origen:v.origen==='comprado'?'comprado':'taller',costoUnitario:Math.max(0,num(v.costoUnitario,0)),costoProduccionTotal:Math.max(0,num(v.costoProduccionTotal,0)),costoMaterialTotal:Math.max(0,num(v.costoMaterialTotal,0)),costoManoObraTotal:Math.max(0,num(v.costoManoObraTotal,0))
       };
     });
   }
   if(Array.isArray(p.expenses)){
-    st.expenses=p.expenses.map(g=>({id:String(g.id||uid()),fecha:g.fecha||hoy(),descripcion:String(g.descripcion||'Gasto'),monto:Math.max(0,num(g.monto,0)),tipo:g.tipo==='material'?'material':'otro'}));
+    st.expenses=p.expenses.map(g=>{
+      let tipo='otro';
+      if(g.tipo==='material'||g.tipo==='tabaco'||g.tipo==='hojas')tipo='material';
+      else if(g.tipo==='capa')tipo='capa';
+      else if(g.tipo==='habilitaciones'||g.tipo==='habilitacion')tipo='habilitaciones';
+      return {id:String(g.id||uid()),fecha:g.fecha||hoy(),descripcion:String(g.descripcion||'Gasto'),monto:Math.max(0,num(g.monto,0)),tipo};
+    });
   }
   if(Array.isArray(p.tasks)){
     st.tasks=p.tasks.map(t=>({id:String(t.id||uid()),titulo:String(t.titulo||''),fechaLimite:t.fechaLimite||hoy(),prioridad:t.prioridad||'Media',realizada:!!t.realizada}));
@@ -216,9 +241,9 @@ function load(){
       const raw=localStorage.getItem(k);
       if(!raw)continue;
       const st=normalizar(JSON.parse(raw));
-      if(k!=='miFabricaTabacos_v11'){
-        try{localStorage.setItem('miFabricaTabacos_backup_pre_v11',raw)}catch(_){}
-        try{localStorage.setItem('miFabricaTabacos_v11',JSON.stringify(st))}catch(_){}
+      if(k!=='miFabricaTabacos_v12'){
+        try{localStorage.setItem('miFabricaTabacos_backup_pre_v12',raw)}catch(_){}
+        try{localStorage.setItem('miFabricaTabacos_v12',JSON.stringify(st))}catch(_){}
       }
       return st;
     }catch(e){try{console.error('No se pudo leer la copia local '+k,e)}catch(_){}}
@@ -226,7 +251,7 @@ function load(){
   return clone(DEF);
 }
 let S=load();
-const save=()=>{try{S.version=11;localStorage.setItem('miFabricaTabacos_v11',JSON.stringify(S))}catch(e){toast('No se pudo guardar',true)}};
+const save=()=>{try{S.version=12;localStorage.setItem('miFabricaTabacos_v12',JSON.stringify(S))}catch(e){toast('No se pudo guardar',true)}};
 const fmt=n=>{const m=S.settings.moneda||'$';const v=Number(n)||0;return (v<0?'-':'')+m+Math.abs(v).toFixed(2)};
 const wById=id=>S.workers.find(w=>w.id===id);
 const vById=id=>S.vitolas.find(v=>v.id===id);
@@ -241,17 +266,37 @@ function toast(msg,bad=false){
   clearTimeout(toast._t);toast._t=setTimeout(()=>{el.className=''},2200);
 }
 
-function costoEstimadoPuro(v){
-  if(!v)return {tabaco:0,capa:0,manoObra:0,terminado:0,total:0};
+/**
+ * Costo estimado por puro (sin habilitaciones: esas se ponen al vender la caja, porque cambian por caja).
+ * - 'labor' → solo torcido (pago trabajador)
+ * - 'suelto'/'mazo' → material (hojas) + capa + torcido
+ * - 'caja' → material + capa + torcido + anillo (mano de obra) + armar caja (mano de obra)
+ */
+function costoEstimadoPuro(v, modo='completo'){
+  const empty={tabaco:0,capa:0,otros:0,materiales:0,torcido:0,revision:0,anillo:0,caja:0,habilitaciones:0,terminado:0,manoObra:0,total:0};
+  if(!v)return empty;
   const tabaco=(Math.max(0,num(v.pesoGr,0))*Math.max(0,num(S.settings.costoTabacoKg,0)))/1000;
   const capa=Math.max(0,num(v.costoCapa,0));
   const otros=Math.max(0,num(v.otrosMateriales,0));
-  const torcido=Math.max(0,num(v.precio,0));
-  const revision=Math.max(0,num(S.rates.tabaco,0))+Math.max(0,num(S.rates.capa,0));
-  const terminado=(Math.max(0,num(v.anillos,1))*S.rates.anillo)+(S.rates.caja/Math.max(1,S.rates.cajaSize));
-  const manoObra=torcido+revision+terminado;
   const materiales=tabaco+capa+otros;
-  return {tabaco,capa,otros,materiales,torcido,revision,terminado,manoObra,total:materiales+manoObra};
+  const torcido=Math.max(0,num(v.precio,0));
+  const anilloCost=(Math.max(0,num(v.anillos,1))*Math.max(0,num(S.rates.anillo,0)));
+  const cajaSize=Math.max(1,num(S.rates.cajaSize,25));
+  const cajaLabor=Math.max(0,num(S.rates.caja,0))/cajaSize;
+  const m=String(modo||'completo').toLowerCase();
+  if(m==='labor'||m==='manoobra'||m==='pago'){
+    return {...empty,torcido,manoObra:torcido,total:torcido};
+  }
+  if(m==='suelto'||m==='mazo'||m==='sinterminar'){
+    return {...empty,tabaco,capa,otros,materiales,torcido,manoObra:torcido,total:materiales+torcido};
+  }
+  const terminado=anilloCost+cajaLabor;
+  return {
+    tabaco,capa,otros,materiales,torcido,revision:0,
+    anillo:anilloCost,caja:cajaLabor,habilitaciones:0,
+    terminado,manoObra:torcido+terminado,
+    total:materiales+torcido+terminado
+  };
 }
 function calcSemana(iso){
   const [ini,fin]=rangoSemana(iso);
@@ -268,17 +313,20 @@ function calcSemana(iso){
   const margenVentasEstimado=ingresosVentasConCosto-costoEstimadoVentas;
   const gastosArr=S.expenses.filter(g=>enRango(g.fecha,ini,fin));
   const gastosMaterial=gastosArr.filter(g=>g.tipo==='material').reduce((s,g)=>s+(Number(g.monto)||0),0);
-  const gastosOtro=gastosArr.filter(g=>g.tipo!=='material').reduce((s,g)=>s+(Number(g.monto)||0),0);
+  const gastosCapa=gastosArr.filter(g=>g.tipo==='capa').reduce((s,g)=>s+(Number(g.monto)||0),0);
+  const gastosHabilitaciones=gastosArr.filter(g=>g.tipo==='habilitaciones').reduce((s,g)=>s+(Number(g.monto)||0),0);
+  const gastosOtro=gastosArr.filter(g=>!['material','capa','habilitaciones'].includes(g.tipo)).reduce((s,g)=>s+(Number(g.monto)||0),0);
   const costoMaterialVentas=ventasArr.reduce((s,v)=>s+(Number(v.costoMaterialTotal)>0?Number(v.costoMaterialTotal):(Number(v.costoExtra)||0)),0);
-  const costoMateriales=costoMaterialVentas+gastosMaterial;
-  const neto=ventas-salarios-costoMateriales-gastosOtro;
+  // Costos de insumos en lote (material, capa, habilitaciones) + estimado de ventas
+  const costoInsumos=costoMaterialVentas+gastosMaterial+gastosCapa+gastosHabilitaciones;
+  const costoMateriales=costoInsumos; // alias para pantallas existentes
+  const neto=ventas-salarios-costoInsumos-gastosOtro;
   // Cobros de la semana son por fecha real de cobro, no por fecha de la venta.
-  // Los costos se toman por fecha de registro; no equivale a caja real si aún no se pagaron.
-  const netoCobrado=ventasCobradas-salarios-costoMateriales-gastosOtro;
+  const netoCobrado=ventasCobradas-salarios-costoInsumos-gastosOtro;
   const pct=S.settings.miPct/100,ownerPct=1-pct;
   const parte=neto>0?neto*pct:0,ownerPart=neto>0?neto*ownerPct:0;
   const parteDisponible=netoCobrado>0?netoCobrado*pct:0;
-  return {ini,fin,prod,salarios,ventasArr,ventas,ventasCobradas,pendiente,costoExtraTotal,costoMaterialVentas,costoEstimadoVentas,margenVentasEstimado,ingresosVentasConCosto,gastosArr,gastosMaterial,gastosOtro,costoMateriales,neto,netoCobrado,parte,ownerPart,parteDisponible,ownerPct};
+  return {ini,fin,prod,salarios,ventasArr,ventas,ventasCobradas,pendiente,costoExtraTotal,costoMaterialVentas,costoEstimadoVentas,margenVentasEstimado,ingresosVentasConCosto,gastosArr,gastosMaterial,gastosCapa,gastosHabilitaciones,gastosOtro,costoMateriales,costoInsumos,neto,netoCobrado,parte,ownerPart,parteDisponible,ownerPct};
 }
 
 let view='home',semana=inicioSemana(),editVitolaId=null,editWorkerId=null;
@@ -308,22 +356,15 @@ function vHome(){
   <div class="st" style="margin-top:2px">Resumen de la semana</div>
   ${weekBar()}
   <div class="grid2">
-    <div class="card"><div class="l">Ventas registradas</div><div class="val">${fmt(s.ventas)}</div></div>
-    <div class="card"><div class="l">Beneficio semanal estimado</div><div class="val ${s.neto<0?'r':''}">${fmt(s.neto)}</div></div>
-    <div class="card"><div class="l">Margen de ventas con costo calculado</div><div class="val ${s.margenVentasEstimado<0?'r':''}">${fmt(s.margenVentasEstimado)}</div></div>
-    <div class="card"><div class="l">Tu ${pct}% estimado</div><div class="val d">${fmt(s.parte)}</div></div>
-    <div class="card"><div class="l">Tu ${pct}% sobre cobros (estimado)</div><div class="val d">${fmt(s.parteDisponible)}</div></div>
-    <div class="card"><div class="l">Dueño ${opct}%</div><div class="val">${fmt(s.ownerPart)}</div></div>
-    <div class="card"><div class="l">Pendiente de cobro</div><div class="val ${s.pendiente>0?'d':''}">${fmt(s.pendiente)}</div></div>
+    <div class="card"><div class="l">Ventas</div><div class="val">${fmt(s.ventas)}</div></div>
+    <div class="card"><div class="l">Beneficio estimado</div><div class="val ${s.neto<0?'r':''}">${fmt(s.neto)}</div></div>
+    <div class="card"><div class="l">Tu parte ${pct}%</div><div class="val d">${fmt(s.parte)}</div></div>
+    <div class="card"><div class="l">Pendiente cobro</div><div class="val ${s.pendiente>0?'d':''}">${fmt(s.pendiente)}</div></div>
   </div>
   <div class="aviso">
-    <strong>Desglose:</strong><br>
-    − Pagos producción registrados: ${fmt(s.salarios)}<br>
-    − Material estimado de puros vendidos + otros materiales: ${fmt(s.costoMateriales)}<br>
-    − Otros gastos: ${fmt(s.gastosOtro)}<br>
-    = Beneficio semanal estimado: <strong>${fmt(s.neto)}</strong><br><br>
-    <strong>Control de costo por venta:</strong> ingresos de ventas con costo calculado: ${fmt(s.ingresosVentasConCosto)} · costo estimado: ${fmt(s.costoEstimadoVentas)} · margen: ${fmt(s.margenVentasEstimado)}. Las ventas antiguas sin costo guardado no se mezclan en este cálculo.<br><br>
-    Tu parte sobre cobros usa los importes recibidos esta semana. Los costos se restan por fecha de registro, aunque todavía no se hayan pagado; por eso es una estimación y no un saldo bancario exacto.
+    <strong>Desglose rápido</strong><br>
+    Pagos producción: ${fmt(s.salarios)} · Insumos: ${fmt(s.costoMateriales)} · Otros: ${fmt(s.gastosOtro)}<br>
+    Dueño ${opct}%: ${fmt(s.ownerPart)} · Tu parte sobre cobros: ${fmt(s.parteDisponible)} · Margen ventas con costo: ${fmt(s.margenVentasEstimado)}
   </div>
   <div class="st">Producción</div>
   <div class="mg">
@@ -335,18 +376,18 @@ function vHome(){
   <div class="st">Ventas y gastos</div>
   <div class="mg">
     <button type="button" class="mb dest" data-go="vent"><span class="ic">💵</span><span class="t">Registrar venta</span><span class="s">Suelto, mazo o caja variable</span></button>
-    <button type="button" class="mb" data-go="gast"><span class="ic">🧾</span><span class="t">Registrar gasto</span><span class="s">Materiales en lote u otros</span></button>
+    <button type="button" class="mb" data-go="gast"><span class="ic">🧾</span><span class="t">Registrar gasto</span><span class="s">Material, capa, habilitaciones u otros</span></button>
     <button type="button" class="mb" data-go="gan"><span class="ic">📊</span><span class="t">Mis ganancias</span><span class="s">Beneficio, tu parte y dueño</span></button>
     <button type="button" class="mb" data-go="tareas"><span class="ic">📌</span><span class="t">Tareas pendientes</span><span class="s">Prioridad y fecha límite</span></button>
   </div>
   <div class="st">Configuración</div>
   <div class="mg">
-    <button type="button" class="mb" data-go="vit"><span class="ic">🚬</span><span class="t">Tipos de puros</span><span class="s">Vitolas, precio y anillos</span></button>
+    <button type="button" class="mb" data-go="vit"><span class="ic">🚬</span><span class="t">Tipos de puros</span><span class="s">Largo, ring, peso, capa y torcido</span></button>
     <button type="button" class="mb" data-go="trab"><span class="ic">👥</span><span class="t">Trabajadores</span><span class="s">Añadir, editar o eliminar</span></button>
     <button type="button" class="mb" data-go="tar"><span class="ic">⚙️</span><span class="t">Ajustes y tarifas</span><span class="s">Todos los parámetros</span></button>
     <button type="button" class="mb" data-go="back"><span class="ic">💾</span><span class="t">Copia de seguridad</span><span class="s">Exportar / importar</span></button>
   </div>
-  <div class="ft">Tus registros se guardan solo en este iPhone. Exporta copias con frecuencia.</div>`;
+  <div class="ft">Mi Fábrica v12 · Datos solo en este iPhone · Exporta copias con frecuencia</div>`;
 }
 
 function vProd(){
@@ -457,7 +498,10 @@ function vVent(){
     <div class="fld"><label>Fecha</label><input type="date" id="vnFecha" value="${hoy()}"></div>
     <div class="fld"><label>Vitola / tipo de puro</label>
       <select id="vnVitola">
-        ${S.vitolas.map(v=>`<option value="${esc(v.id)}">${esc(v.nombre)} (${v.anillos} anillo${v.anillos>1?'s':''})</option>`).join('')}
+        ${S.vitolas.map(v=>{
+          const dims=[v.largo,v.ring?`ring ${v.ring}`:''].filter(Boolean).join(' · ');
+          return `<option value="${esc(v.id)}">${esc(v.nombre)}${dims?` (${esc(dims)})`:''} · ${v.anillos} anillo${v.anillos>1?'s':''}</option>`;
+        }).join('')}
       </select>
     </div>
     <div class="fld"><label>Origen de los puros</label><select id="vnOrigen"><option value="taller">Fabricados en mi taller (costo estimado)</option><option value="comprado">Comprados ya terminados</option></select></div>
@@ -480,10 +524,15 @@ function vVent(){
     </div>
     <div class="fld"><label id="lblVnCant">Cantidad de cajas</label><input type="number" id="vnCant" min="1" step="1" placeholder="Ej. 1" inputmode="numeric"></div>
     <div class="fld"><label id="lblVnPrec">Precio por caja (${esc(S.settings.moneda)})</label><input type="number" id="vnPrecio" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></div>
+    <div class="fld" id="boxHab" style="display:none">
+      <label>Habilitaciones de esta venta — total (${esc(S.settings.moneda)})</label>
+      <input type="number" id="vnHab" min="0" step="0.01" placeholder="0.00" inputmode="decimal" value="0">
+      <p class="hint">Suma lo que costó el empaque de estas cajas (huevo, sello, vitolina, caja, stick, etc.). Cada caja puede llevar cosas distintas: pon solo el total de esta venta.</p>
+    </div>
     <div class="fld">
-      <label>Costo extra de materiales (opcional)</label>
+      <label>Costo extra por unidad del formato (opcional)</label>
       <input type="number" id="vnCostoExtra" min="0" step="0.01" placeholder="0.00" inputmode="decimal">
-      <p class="hint">Cajas vacías, anillos, papelitos o celofán de esta venta. No lo pongas si ya lo registraste como gasto.</p>
+      <p class="hint">Por caja, mazo o puro según el formato. Se multiplica por la cantidad. No lo pongas si ya lo registraste como gasto.</p>
     </div>
     <div class="fld"><label>Cliente (opcional)</label><input type="text" id="vnCliente" placeholder="Nombre del comprador"></div>
     <div class="fld"><label>Estado de cobro</label>
@@ -498,11 +547,12 @@ function vVent(){
     const fl=v.formato==='mazo'?'Mazo':v.formato==='caja'?'Caja':'Suelto';
     const detUni=v.formato==='suelto'?`${v.cantidad} puro${v.cantidad===1?'':'s'}`:`${v.cantidad} ${fl.toLowerCase()}${v.cantidad===1?'':'s'} de ${v.purosPorUnidad} puros (${v.purosEquivalentes} puros)`;
     const tc=v.tipoCaja?` · ${esc(v.tipoCaja)}`:'';
-    const ce=v.costoExtra>0?` · Extra: ${fmt(v.costoExtra)}`:'';
+    const ce=(v.costoExtraTotal||v.costoExtra)>0?` · Extra ${fmt(v.costoExtraTotal||v.costoExtra)}`:'';
+    const hab=v.habilitaciones>0?` · Hab. ${fmt(v.habilitaciones)}`:'';
     return `<div class="it">
       <div class="in">
         <div class="nm">${esc(vn)} · ${esc(detUni)}</div>
-        <div class="mt">${esc(v.fecha)}${tc}${v.cliente?` · ${esc(v.cliente)}`:''}${ce} · ${v.origen==='comprado'?'Comprado':'Taller'} · ${v.costoProduccionTotal>0?`Costo ${fmt(v.costoProduccionTotal)} · Margen ${fmt(v.total-v.costoProduccionTotal)}`:'Costo no guardado (venta anterior)'} · ${(()=>{const cob=(v.cobros||[]).reduce((a,c)=>a+c.monto,0),saldo=Math.max(0,v.total-cob);return saldo<=0.00001?'<span class="tag">Cobrado</span>':cob>0?`<span class="tag p">Abonado ${fmt(cob)} · falta ${fmt(saldo)}</span>`:'<span class="tag p">Pendiente</span>'})()}</div>
+        <div class="mt">${esc(v.fecha)}${tc}${v.cliente?` · ${esc(v.cliente)}`:''}${hab}${ce} · ${v.origen==='comprado'?'Comprado':'Taller'} · ${v.costoProduccionTotal>0?`Costo ${fmt(v.costoProduccionTotal)} · Margen ${fmt(v.total-v.costoProduccionTotal)}`:'Costo no guardado'} · ${(()=>{const cob=(v.cobros||[]).reduce((a,c)=>a+c.monto,0),saldo=Math.max(0,v.total-cob);return saldo<=0.00001?'<span class="tag">Cobrado</span>':cob>0?`<span class="tag p">Abonado ${fmt(cob)} · falta ${fmt(saldo)}</span>`:'<span class="tag p">Pendiente</span>'})()}</div>
       </div>
       <div class="am ${((v.cobros||[]).reduce((a,c)=>a+c.monto,0)<v.total)?'p':''}">${fmt(v.total)}</div>
       <button type="button" class="bg" data-abono="${esc(v.id)}">+ Cobro</button>
@@ -523,18 +573,24 @@ function vGast(){
     <div class="fld">
       <label>Categoría</label>
       <select id="gsTipo">
-        <option value="material">Materiales (cajas, anillos, papelitos…)</option>
+        <option value="material">Material — hojas (capote, seco, volado, ligero)</option>
+        <option value="capa">Capa</option>
+        <option value="habilitaciones">Habilitaciones (empaque)</option>
         <option value="otro" selected>Otro (luz, renta, etc.)</option>
       </select>
-      <p class="hint">Si compras materiales en lote, regístralos aquí. NO los pongas también como costo extra en las ventas.</p>
+      <p class="hint">Para el control de caja cuando compras en lote. Las habilitaciones de una venta de cajas se ponen al registrar la venta (total de esa venta), no hace falta detallar huevo, stick, vitolina, etc.</p>
     </div>
-    <div class="fld"><label>Descripción</label><input type="text" id="gsDesc" placeholder="Ej. Cajas, anillos o electricidad"></div>
+    <div class="fld"><label>Descripción</label><input type="text" id="gsDesc" placeholder="Ej. Compra de capas / material de la semana"></div>
     <div class="fld"><label>Monto (${esc(S.settings.moneda)})</label><input type="number" id="gsMonto" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></div>
     <button type="button" class="bp" id="btnGasto">Guardar gasto</button>
     <p class="empty-note">Salarios y revisiones se descuentan solos; no los pongas aquí.</p>
   </div>
   <div class="st" style="font-size:16px">Gastos de esta semana</div>
-  ${lista.length?lista.map(g=>`<div class="it"><div class="in"><div class="nm">${esc(g.descripcion)}</div><div class="mt">${esc(g.fecha)} · <span class="tag ${g.tipo==='material'?'p':''}">${g.tipo==='material'?'Material':'Otro'}</span></div></div><div class="am">${fmt(g.monto)}</div><button type="button" class="bd" data-dg="${esc(g.id)}">✕</button></div>`).join(''):`<div class="emp">No hay gastos esta semana.</div>`}`;
+  ${lista.length?lista.map(g=>{
+    const label=g.tipo==='material'?'Material':g.tipo==='capa'?'Capa':g.tipo==='habilitaciones'?'Habilitaciones':'Otro';
+    const tagCls=g.tipo==='otro'?'':'p';
+    return `<div class="it"><div class="in"><div class="nm">${esc(g.descripcion)}</div><div class="mt">${esc(g.fecha)} · <span class="tag ${tagCls}">${label}</span></div></div><div class="am">${fmt(g.monto)}</div><button type="button" class="bd" data-dg="${esc(g.id)}">✕</button></div>`;
+  }).join(''):`<div class="emp">No hay gastos esta semana.</div>`}`;
 }
 
 function vPag(){
@@ -587,7 +643,7 @@ function vGan(){
       Cobros recibidos esta semana: <strong>${fmt(s.ventasCobradas)}</strong><br>
       Saldo pendiente de las ventas de esta semana: <strong>${fmt(s.pendiente)}</strong><br>
       − Pagos producción (torcido + terminado + revisión): <strong>${fmt(s.salarios)}</strong><br>
-      − Material estimado de puros vendidos + gastos materiales: <strong>${fmt(s.costoMateriales)}</strong><br>
+      − Insumos (material, capa, habilitaciones): <strong>${fmt(s.costoMateriales)}</strong><br>
       − Otros gastos: <strong>${fmt(s.gastosOtro)}</strong><br>
       = Beneficio semanal estimado: <strong>${fmt(s.neto)}</strong><br><br>
     <strong>Control de costo por venta:</strong> ingresos de ventas con costo calculado: ${fmt(s.ingresosVentasConCosto)} · costo estimado: ${fmt(s.costoEstimadoVentas)} · margen: ${fmt(s.margenVentasEstimado)}. Las ventas antiguas sin costo guardado no se mezclan en este cálculo.<br><br>
@@ -601,34 +657,44 @@ function vGan(){
 
 function vVit(){
   const ev=editVitolaId?S.vitolas.find(v=>v.id===editVitolaId):null;
+  const m=S.settings.moneda;
   return `
   <a class="back" data-go="home">← Volver al inicio</a>
   <div class="st">Tipos de puros (${S.vitolas.length})</div>
   <div class="fc">
     <div class="fld"><label>Nombre de la vitola</label><input type="text" id="nvName" placeholder="Ej. Robusto Reserva" value="${ev?esc(ev.nombre):''}"></div>
     <div class="row2">
-      <div class="fld"><label>Mano de obra de torcido (${esc(S.settings.moneda)}/puro)</label><input type="number" id="nvPrec" step="0.01" min="0" placeholder="0.00" inputmode="decimal" value="${ev?ev.precio:''}"></div>
+      <div class="fld"><label>Largo</label><input type="text" id="nvLargo" placeholder="Ej. 5″ o 127 mm" value="${ev?esc(ev.largo||''):''}"></div>
+      <div class="fld"><label>Ring (grosor)</label><input type="text" id="nvRing" placeholder="Ej. 50" value="${ev?esc(ev.ring||''):''}"></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label>Mano de obra torcido (${esc(m)}/puro)</label><input type="number" id="nvPrec" step="0.01" min="0" placeholder="0.00" inputmode="decimal" value="${ev?ev.precio:''}"></div>
       <div class="fld"><label>Anillos por puro</label><input type="number" id="nvAni" min="1" step="1" value="${ev?ev.anillos:1}" inputmode="numeric"></div>
     </div>
     <div class="row2">
-      <div class="fld"><label>Peso aproximado de tabaco interior por puro (gramos, sin capa)</label><input type="number" id="nvPeso" step="0.1" min="0" value="${ev?num(ev.pesoGr,0):0}" inputmode="decimal"></div>
-      <div class="fld"><label>Costo aproximado de la capa por puro (${esc(S.settings.moneda)})</label><input type="number" id="nvCapa" step="0.001" min="0" value="${ev?num(ev.costoCapa,0):0}" inputmode="decimal"></div>
+      <div class="fld"><label>Peso tabaco interior (g, sin capa)</label><input type="number" id="nvPeso" step="0.1" min="0" value="${ev?num(ev.pesoGr,0):0}" inputmode="decimal"></div>
+      <div class="fld"><label>Costo capa por puro (${esc(m)})</label><input type="number" id="nvCapa" step="0.001" min="0" value="${ev?num(ev.costoCapa,0):0}" inputmode="decimal"></div>
     </div>
-    <div class="fld"><label>Otros materiales por puro (${esc(S.settings.moneda)})</label><input type="number" id="nvOtros" step="0.001" min="0" value="${ev?num(ev.otrosMateriales,0):0}" inputmode="decimal"></div>
-    <div class="prev">Introduce el peso del tabaco interior (sin capa), el costo aproximado de la capa y otros materiales por puro. La aplicación calcula por unidad y multiplica por 25, 50 o la cantidad que corresponda.</div>
+    <div class="fld"><label>Otros costos por puro (opcional, ${esc(m)})</label><input type="number" id="nvOtros" step="0.001" min="0" value="${ev?num(ev.otrosMateriales,0):0}" inputmode="decimal"></div>
+    <div class="prev" id="nvPrevCosto">Completa los datos para ver el desglose de costo.</div>
     <button type="button" class="bp" id="btnNv">${ev?'Guardar cambios':'Añadir vitola'}</button>
     ${ev?`<button type="button" class="bp sec" id="btnCancelVit">Cancelar edición</button>`:''}
-    <p class="empty-note">Indica cuántos anillos lleva cada puro (1, 2 o 3). El anillado se paga por anillo.</p>
+    <p class="empty-note"><strong>Material</strong> = peso de hojas (capote, seco, volado, ligero). <strong>Capa</strong> aparte. Las <strong>habilitaciones</strong> se ponen al vender la caja (total de esa venta).</p>
   </div>
-  ${S.vitolas.map(v=>`
-    <div class="it">
+  ${S.vitolas.map(v=>{
+    const cSuelto=costoEstimadoPuro(v,'suelto');
+    const cCaja=costoEstimadoPuro(v,'caja');
+    const dims=[v.largo,v.ring].filter(Boolean).join(' · Ring ');
+    return `<div class="it">
       <div class="in">
-        <div class="nm">${esc(v.nombre)}</div>
-        <div class="mt">${v.pesoGr||0} g tabaco · capa ${fmt(v.costoCapa||0)} · otros materiales ${fmt(v.otrosMateriales||0)} · mano de obra torcido ${fmt(v.precio)} · ${v.anillos} anillo${v.anillos>1?'s':''}</div><div class="mt">Costo estimado completo: ${fmt(costoEstimadoPuro(v).total)}/puro · ${fmt(costoEstimadoPuro(v).total*25)} por 25</div>
+        <div class="nm">${esc(v.nombre)}${dims?` <span class="tag">${esc(dims)}</span>`:''}</div>
+        <div class="mt">${v.pesoGr||0} g · ${v.anillos} anillo${v.anillos>1?'s':''} · torcido ${fmt(v.precio)}</div>
+        <div class="mt">Suelto/mazo: <strong>${fmt(cSuelto.total)}</strong>/puro · Caja terminada: <strong>${fmt(cCaja.total)}</strong>/puro</div>
       </div>
       <button type="button" class="bm" data-ev="${esc(v.id)}">Editar</button>
       <button type="button" class="bd" data-dvita="${esc(v.id)}">✕</button>
-    </div>`).join('')}`;
+    </div>`;
+  }).join('')}`;
 }
 
 function vTrab(){
@@ -674,9 +740,10 @@ function vTar(){
     <div class="fld"><label>Anillado (${esc(s.moneda)}/anillo)</label><input type="number" id="rtAni" min="0" step="0.01" value="${r.anillo}" inputmode="decimal"></div>
     <p class="hint">Se paga por anillo. Cada vitola define cuántos anillos lleva cada puro.</p>
     <div class="row2">
-      <div class="fld"><label>Armar/empacar caja (${esc(s.moneda)}/caja)</label><input type="number" id="rtCaja" min="0" step="0.01" value="${r.caja}" inputmode="decimal"></div>
+      <div class="fld"><label>Armar/empacar caja — mano de obra (${esc(s.moneda)}/caja)</label><input type="number" id="rtCaja" min="0" step="0.01" value="${r.caja}" inputmode="decimal"></div>
       <div class="fld"><label>Puros por caja (defecto)</label><input type="number" id="rtCajaSize" min="1" step="1" value="${r.cajaSize}" inputmode="numeric"></div>
     </div>
+    <p class="hint">Las habilitaciones (huevo, sello, vitolina, caja, stick, etc.) se ponen al registrar cada venta en formato caja, porque cada caja puede llevar cosas distintas. No hace falta una tarifa fija aquí.</p>
     <div class="sep"></div>
     <div class="fld"><label>Penalización por cada puro rechazado (${esc(s.moneda)})</label><input type="number" id="rtRechazo" min="0" step="0.01" value="${r.rechazo.toFixed(2)}" inputmode="decimal"></div>
     <p class="hint">Este valor se propone automáticamente al registrar torcido. Puedes cambiarlo en cada trabajo. Los registros antiguos no se recalculan.</p>
@@ -889,12 +956,18 @@ function bind(){
       let eq=1,det='';
       const origen=$('vnOrigen')?.value||'taller';
       const costoCompra=num($('vnCostoCompra')?.value,0);
-      const desg=v?costoEstimadoPuro(v):null;
+      const habVenta=Math.max(0,num($('vnHab')?.value,0));
+      const extraUnit=Math.max(0,num($('vnCostoExtra')?.value,0));
+      const extraTotal=extraUnit*c; // costo extra POR UNIDAD × cantidad
+      const boxHab=$('boxHab');
+      // Costo base según formato (habilitaciones se suman aparte al vender caja)
+      const modoCosto=f==='caja'?'caja':'suelto';
+      const desg=v?costoEstimadoPuro(v,modoCosto):null;
       const ce=origen==='comprado'?costoCompra:(desg?desg.total:0);
-      const costeTotal=ce*(f==='suelto'?c:c*ppu)+Math.max(0,num($('vnCostoExtra').value,0));
       if(f==='suelto'){
         boxPuros.style.display='none';
         boxTipo.style.display='none';
+        if(boxHab)boxHab.style.display='none';
         lc.textContent='Cantidad de puros sueltos';
         lp.textContent=`Precio por puro (${m})`;
         eq=c;
@@ -902,6 +975,7 @@ function bind(){
       }else if(f==='mazo'){
         boxPuros.style.display='block';
         boxTipo.style.display='block';
+        if(boxHab)boxHab.style.display='none';
         lu.textContent='Puros por mazo';
         hu.textContent='Por defecto 25, puedes cambiarlo si es otro.';
         lc.textContent='Cantidad de mazos';
@@ -911,6 +985,7 @@ function bind(){
       }else{
         boxPuros.style.display='block';
         boxTipo.style.display='block';
+        if(boxHab)boxHab.style.display='block';
         lu.textContent='Puros por caja';
         hu.textContent='Puedes poner 10, 15, 20, 25, etc.';
         lc.textContent='Cantidad de cajas';
@@ -918,12 +993,24 @@ function bind(){
         eq=c*ppu;
         det=`${c} caja${c===1?'':'s'} de ${ppu} puros (${eq} puros) × ${fmt(p)}`;
       }
+      const costeBase=ce*(f==='suelto'?c:c*ppu);
+      const costeTotal=costeBase+(f==='caja'?habVenta:0)+extraTotal;
       const total=c*p;
       const vn=v?` · ${v.nombre}`:'';
       $('boxCompra').style.display=origen==='comprado'?'block':'none';
-      $('vnPrev').innerHTML=`Venta: ${fmt(total)}<small>${esc(det+vn)} · ${origen==='comprado'?'Costo de compra':'Costo estimado por puro'}: ${fmt(ce)} · Costo total: ${fmt(costeTotal)} · Margen estimado: ${fmt(total-costeTotal)}${desg&&origen==='taller'?` · Material: ${fmt(desg.tabaco+desg.capa+desg.otros)} + mano de obra: ${fmt(desg.manoObra)}`:''}</small>`;
+      let desgloseTxt='';
+      if(desg&&origen==='taller'){
+        if(f==='caja'){
+          desgloseTxt=` · Hojas+capa ${fmt(desg.materiales)} + torcido ${fmt(desg.torcido)} + anillo ${fmt(desg.anillo)} + armar ${fmt(desg.caja)}${habVenta>0?` + habilitaciones ${fmt(habVenta)}`:''}${extraTotal>0?` + extra ${fmt(extraTotal)} (${fmt(extraUnit)}×${c})`:''}`;
+        }else{
+          desgloseTxt=` · Hojas+capa ${fmt(desg.materiales)} + torcido ${fmt(desg.torcido)}${extraTotal>0?` + extra ${fmt(extraTotal)} (${fmt(extraUnit)}×${c})`:''}`;
+        }
+      }else if(origen==='comprado'&&(habVenta>0||extraTotal>0)){
+        desgloseTxt=` · + habilitaciones/extra ${fmt(habVenta+extraTotal)}`;
+      }
+      $('vnPrev').innerHTML=`Venta: ${fmt(total)}<small>${esc(det+vn)} · Costo total: ${fmt(costeTotal)} · Margen estimado: ${fmt(total-costeTotal)}${desgloseTxt}</small>`;
     };
-    ['vnOrigen','vnCostoCompra','vnFormato','vnVitola','vnCant','vnPrecio','vnPurosUnidad','vnCostoExtra'].forEach(id=>$(id)?.addEventListener('input',upd));
+    ['vnOrigen','vnCostoCompra','vnFormato','vnVitola','vnCant','vnPrecio','vnPurosUnidad','vnCostoExtra','vnHab'].forEach(id=>$(id)?.addEventListener('input',upd));
     $('vnOrigen')?.addEventListener('change',upd); $('vnVitola')?.addEventListener('change',upd);
     $('vnFormato')?.addEventListener('change',()=>{
       const f=$('vnFormato').value;
@@ -940,7 +1027,9 @@ function bind(){
       const precio=num($('vnPrecio').value,-1);
       const ppu=Math.max(1,int($('vnPurosUnidad').value, formato==='suelto'?1:formato==='mazo'?25:S.rates.cajaSize));
       const tipoCaja=$('vnTipoCaja').value.trim();
-      const costoExtra=Math.max(0,num($('vnCostoExtra').value,0));
+      const costoExtraUnit=Math.max(0,num($('vnCostoExtra').value,0));
+      const costoExtraTotal=costoExtraUnit*cant; // POR UNIDAD × cantidad
+      const habilitaciones=formato==='caja'?Math.max(0,num($('vnHab')?.value,0)):0;
       const cliente=$('vnCliente').value.trim();
       const cobrado=$('vnCobrado').value==='1';
       const origen=$('vnOrigen').value;
@@ -949,16 +1038,27 @@ function bind(){
       if(!fecha||cant<1||precio<0||(origen==='comprado'&&costoCompra<0)){toast('Completa fecha, cantidad, precio y costo de compra',true);return}
       const eq=formato==='suelto'?cant:cant*ppu;
       const formatoLabel=formato==='suelto'?'Suelto':formato==='mazo'?`Mazo (${ppu})`:`Caja (${ppu})`;
-      const desglose=v?costoEstimadoPuro(v):null;
-      const costoUnitario=origen==='comprado'?costoCompra:(desglose?desglose.total:0);
-      const costoMaterialTotal=(origen==='comprado'?costoCompra*eq:(desglose?desglose.materiales*eq:0))+costoExtra;
-      const costoManoObraTotal=origen==='comprado'?0:(desglose?desglose.manoObra*eq:0);
+      const modoCosto=formato==='caja'?'caja':'suelto';
+      const desglose=v?costoEstimadoPuro(v,modoCosto):null;
+      let costoUnitario=origen==='comprado'?costoCompra:(desglose?desglose.total:0);
+      let costoMaterialTotal=(origen==='comprado'?costoCompra*eq:(desglose?desglose.materiales*eq:0))+habilitaciones+costoExtraTotal;
+      let costoManoObraTotal=origen==='comprado'?0:(desglose?desglose.manoObra*eq:0);
+      // Ajustar armar caja si el tamaño de caja de esta venta no es el por defecto
+      if(origen==='taller'&&formato==='caja'&&desglose&&ppu>0){
+        const armPerPuro=Math.max(0,num(S.rates.caja,0))/ppu;
+        const matBase=desglose.tabaco+desglose.capa+desglose.otros;
+        const anillo=desglose.anillo;
+        const torcido=desglose.torcido;
+        costoUnitario=matBase+torcido+anillo+armPerPuro+(eq>0?habilitaciones/eq:0);
+        costoMaterialTotal=matBase*eq+habilitaciones+costoExtraTotal;
+        costoManoObraTotal=(torcido+anillo+armPerPuro)*eq;
+      }
       const costoProduccionTotal=costoMaterialTotal+costoManoObraTotal;
       S.sales.push({
         id:uid(),fecha,formato,cantidad:cant,precioUnit:precio,total:cant*precio,
         purosPorUnidad:formato==='suelto'?1:ppu,purosEquivalentes:eq,
         vitolaId:vitolaId||'',vitolaNombre:v?v.nombre:'',
-        origen,costoUnitario,costoProduccionTotal,costoMaterialTotal,costoManoObraTotal,cliente,cobrado,cobros:cobrado?[{fecha,monto:cant*precio}]:[],formatoLabel,costoExtra,tipoCaja
+        origen,costoUnitario,costoProduccionTotal,costoMaterialTotal,costoManoObraTotal,cliente,cobrado,cobros:cobrado?[{fecha,monto:cant*precio}]:[],formatoLabel,costoExtra:costoExtraTotal,costoExtraUnit,costoExtraTotal,habilitaciones,tipoCaja
       });
       semana=inicioSemana(parseISO(fecha));
       save();render();toast('Venta guardada');
@@ -1043,19 +1143,36 @@ function bind(){
   }));
 
   // Vitolas
+  const updVitPrev=()=>{
+    const el=$('nvPrevCosto');if(!el)return;
+    const tmp={
+      precio:Math.max(0,num($('nvPrec')?.value,0)),
+      anillos:Math.max(1,int($('nvAni')?.value,1)),
+      pesoGr:Math.max(0,num($('nvPeso')?.value,0)),
+      costoCapa:Math.max(0,num($('nvCapa')?.value,0)),
+      otrosMateriales:Math.max(0,num($('nvOtros')?.value,0))
+    };
+    const cS=costoEstimadoPuro(tmp,'suelto');
+    const cC=costoEstimadoPuro(tmp,'caja');
+    el.innerHTML=`Suelto / mazo: <strong>${fmt(cS.total)}</strong>/puro (material ${fmt(cS.materiales)} + torcido ${fmt(cS.torcido)})<small>Caja terminada: <strong>${fmt(cC.total)}</strong>/puro (incluye anillo ${fmt(cC.anillo)} + parte caja ${fmt(cC.caja)})</small>`;
+  };
+  ['nvPrec','nvAni','nvPeso','nvCapa','nvOtros'].forEach(id=>$(id)?.addEventListener('input',updVitPrev));
+  updVitPrev();
   const bnv=$('btnNv');
   if(bnv)bnv.addEventListener('click',()=>{
     const nombre=$('nvName').value.trim();
+    const largo=($('nvLargo')?.value||'').trim();
+    const ring=($('nvRing')?.value||'').trim();
     const precio=num($('nvPrec').value,-1);
     const anillos=Math.max(1,int($('nvAni').value,1)||1);
     const pesoGr=num($('nvPeso').value,-1),costoCapa=num($('nvCapa').value,-1),otrosMateriales=num($('nvOtros').value,-1);
-    if(!nombre||precio<0||pesoGr<0||costoCapa<0||otrosMateriales<0){toast('Completa nombre y precio',true);return}
+    if(!nombre||precio<0||pesoGr<0||costoCapa<0||otrosMateriales<0){toast('Completa nombre y precio de torcido',true);return}
     if(editVitolaId){
       const v=vById(editVitolaId);
-      if(v){v.nombre=nombre;v.precio=precio;v.anillos=anillos;v.pesoGr=pesoGr;v.costoCapa=costoCapa;v.otrosMateriales=otrosMateriales}
+      if(v){v.nombre=nombre;v.largo=largo;v.ring=ring;v.precio=precio;v.anillos=anillos;v.pesoGr=pesoGr;v.costoCapa=costoCapa;v.otrosMateriales=otrosMateriales}
       editVitolaId=null;save();render();toast('Vitola actualizada');
     }else{
-      S.vitolas.push({id:uid(),nombre,precio,anillos,pesoGr,costoCapa,otrosMateriales});
+      S.vitolas.push({id:uid(),nombre,largo,ring,precio,anillos,pesoGr,costoCapa,otrosMateriales});
       save();render();toast('Vitola añadida');
     }
   });
@@ -1063,8 +1180,14 @@ function bind(){
   if(bcv)bcv.addEventListener('click',()=>{editVitolaId=null;render()});
   document.querySelectorAll('[data-ev]').forEach(b=>b.addEventListener('click',()=>{editVitolaId=b.dataset.ev;render();window.scrollTo(0,0)}));
   document.querySelectorAll('[data-dvita]').forEach(b=>b.addEventListener('click',()=>{
-    S.vitolas=S.vitolas.filter(v=>v.id!==b.dataset.dvita);
-    if(editVitolaId===b.dataset.dvita)editVitolaId=null;
+    const id=b.dataset.dvita;
+    const usadoProd=S.production.some(p=>p.vitolaId===id);
+    const usadoSale=S.sales.some(v=>v.vitolaId===id);
+    if(usadoProd||usadoSale){
+      if(!confirm('Esta vitola tiene registros de producción o ventas. ¿Eliminarla de todos modos? Los registros antiguos conservarán el nombre guardado.'))return;
+    }
+    S.vitolas=S.vitolas.filter(v=>v.id!==id);
+    if(editVitolaId===id)editVitolaId=null;
     save();render();toast('Vitola eliminada');
   }));
 

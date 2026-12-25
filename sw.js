@@ -1,6 +1,6 @@
-/* Mi Fábrica de Tabacos — Service Worker v13 */
+/* Mi Fábrica de Tabacos — Service Worker v15 */
 const CACHE_PREFIX = 'mi-fabrica-tabacos-';
-const CACHE_NAME = `${CACHE_PREFIX}v13`;
+const CACHE_NAME = `${CACHE_PREFIX}v15`;
 const SCOPE_URL = new URL(self.registration.scope);
 const APP_ROOT = new URL('./', SCOPE_URL).href;
 const APP_SHELL = new URL('./index.html', SCOPE_URL).href;
