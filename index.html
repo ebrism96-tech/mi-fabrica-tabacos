@@ -98,9 +98,9 @@ function rangoSemana(iso){const a=parseISO(iso||hoy());const b=new Date(a.getFul
 const enRango=(f,a,b)=>f>=a&&f<=b;
 
 const DEF={
-  version:9,
-  settings:{nombreFabrica:'Mi Fábrica de Tabacos',moneda:'$',miPct:30},
-  rates:{tabaco:0.06,capa:0.02,anillo:0.05,caja:1.00,cajaSize:25},
+  version:11,
+  settings:{nombreFabrica:'Mi Fábrica de Tabacos',moneda:'$',miPct:30,costoTabacoKg:0},
+  rates:{tabaco:0.06,capa:0.02,anillo:0.05,caja:1.00,cajaSize:25,rechazo:0},
   workers:[
     {id:'jesus',nombre:'Jesús',esJesus:true},
     {id:'w2',nombre:'Trabajador 2',esJesus:false},
@@ -108,16 +108,16 @@ const DEF={
     {id:'w4',nombre:'Trabajador 4',esJesus:false}
   ],
   vitolas:[
-    {id:'v1',nombre:'Robusto',precio:2.50,anillos:1},
-    {id:'v2',nombre:'Robusto Reserva',precio:2.50,anillos:2},
-    {id:'v3',nombre:'Churchill',precio:3.20,anillos:1},
-    {id:'v4',nombre:'Toro',precio:2.80,anillos:1},
-    {id:'v5',nombre:'Panetela',precio:2.20,anillos:1},
-    {id:'v6',nombre:'Petit Corona',precio:2.00,anillos:1}
+    {id:'v1',nombre:'Robusto',precio:2.50,anillos:1,pesoGr:0,costoCapa:0,otrosMateriales:0},
+    {id:'v2',nombre:'Robusto Reserva',precio:2.50,anillos:2,pesoGr:0,costoCapa:0,otrosMateriales:0},
+    {id:'v3',nombre:'Churchill',precio:3.20,anillos:1,pesoGr:14,costoCapa:0.02},
+    {id:'v4',nombre:'Toro',precio:2.80,anillos:1,pesoGr:13,costoCapa:0.02},
+    {id:'v5',nombre:'Panetela',precio:2.20,anillos:1,pesoGr:9,costoCapa:0.02},
+    {id:'v6',nombre:'Petit Corona',precio:2.00,anillos:1,pesoGr:8,costoCapa:0.02}
   ],
   production:[],sales:[],expenses:[],tasks:[]
 };
-const KEYS=['miFabricaTabacos_v9','miFabricaTabacos_v8','miFabricaTabacos_v7','miFabricaTabacos_v6','miFabricaTabacos_v5','miFabricaTabacos_v4','miFabricaTabacos_v3','miFabricaTabacos_v2'];
+const KEYS=['miFabricaTabacos_v11','miFabricaTabacos_v10','miFabricaTabacos_v9','miFabricaTabacos_v8','miFabricaTabacos_v7','miFabricaTabacos_v6','miFabricaTabacos_v5','miFabricaTabacos_v4','miFabricaTabacos_v3','miFabricaTabacos_v2'];
 
 function normalizar(p){
   const st=clone(DEF);
@@ -127,17 +127,19 @@ function normalizar(p){
   st.settings.moneda=String(s.moneda||'$').trim().slice(0,4)||'$';
   const pct=s.miPct??s.miPorcentaje??p.rates?.miPct??30;
   st.settings.miPct=Math.max(0,Math.min(100,num(pct,30)));
+  st.settings.costoTabacoKg=Math.max(0,num(s.costoTabacoKg??p.settings?.costoTabacoKg,0));
   const pr=p.rates||{};
   st.rates.tabaco=Math.max(0,num(pr.tabaco,DEF.rates.tabaco));
   st.rates.capa=Math.max(0,num(pr.capa,DEF.rates.capa));
   st.rates.anillo=Math.max(0,num(pr.anillo??pr.anillado,DEF.rates.anillo));
   st.rates.caja=Math.max(0,num(pr.caja??pr.cajaArmado,DEF.rates.caja));
   st.rates.cajaSize=Math.max(1,int(pr.cajaSize,DEF.rates.cajaSize));
+  st.rates.rechazo=Math.max(0,num(pr.rechazo,0));
   if(Array.isArray(p.workers)&&p.workers.length){
     st.workers=p.workers.map(w=>({id:String(w.id||uid()),nombre:String(w.nombre||'Trabajador').trim()||'Trabajador',esJesus:!!w.esJesus}));
   }
   if(Array.isArray(p.vitolas)&&p.vitolas.length){
-    st.vitolas=p.vitolas.map(v=>({id:String(v.id||uid()),nombre:String(v.nombre||'Vitola').trim()||'Vitola',precio:Math.max(0,num(v.precio,0)),anillos:Math.max(1,int(v.anillos,1))}));
+    st.vitolas=p.vitolas.map(v=>({id:String(v.id||uid()),nombre:String(v.nombre||'Vitola').trim()||'Vitola',precio:Math.max(0,num(v.precio,0)),anillos:Math.max(1,int(v.anillos,1)),pesoGr:Math.max(0,num(v.pesoGr,0)),costoCapa:Math.max(0,num(v.costoCapa,0)),otrosMateriales:Math.max(0,num(v.otrosMateriales,0))}));
   }
   if(Array.isArray(p.production)){
     st.production=p.production.map(x=>{
@@ -149,11 +151,15 @@ function normalizar(p){
       const cantidad=int(x.cantidad,0);
       let precioUnit=num(x.precioUnit,0);
       let total=num(x.total,0);
-      if(!total&&cantidad)total=cantidad*precioUnit;
+      if((x.total===undefined||x.total===null)&&cantidad)total=cantidad*precioUnit;
       return {
         id:String(x.id||uid()),fecha:x.fecha||hoy(),workerId:String(x.workerId||''),workerNombre:x.workerNombre||'',
         vitolaId:String(x.vitolaId||''),vitolaNombre:x.vitolaNombre||'',etapa:et,modalidad:et==='torcido'?modalidad:'',
         factor,cantidad,precioUnit,total,detalle:x.detalle||'',
+        buenos:Math.max(0,Math.min(cantidad,int(x.buenos,cantidad))),
+        rechazados:Math.max(0,Math.min(cantidad,int(x.rechazados,0))),
+        descuentoRechazo:Math.max(0,num(x.descuentoRechazo,0)),
+        totalDescuento:Math.max(0,num(x.totalDescuento,0)),
         tabacos:int(x.tabacos,0),capas:int(x.capas,0),
         anillosPorPuro:int(x.anillosPorPuro,0),totalAnillos:int(x.totalAnillos,0),
         purosPorUnidad:int(x.purosPorUnidad,0),tipoCaja:String(x.tipoCaja||'')
@@ -189,8 +195,9 @@ function normalizar(p){
         purosPorUnidad:ppu,purosEquivalentes:eq,
         vitolaId:String(v.vitolaId||''),vitolaNombre:v.vitolaNombre||'',
         cliente:String(v.cliente||''),cobrado:!!v.cobrado,
+        cobros:(()=>{const a=Array.isArray(v.cobros)?v.cobros.map(c=>({fecha:c.fecha||v.fecha||hoy(),monto:Math.max(0,num(c.monto,0))})).filter(c=>c.monto>0):((v.cobrado&&total>0)?[{fecha:v.fecha||hoy(),monto:total}]:[]);let left=total;return a.map(c=>{const monto=Math.min(left,c.monto);left-=monto;return {fecha:c.fecha,monto}}).filter(c=>c.monto>0)})(),
         formatoLabel:v.formatoLabel||'',costoExtra:Math.max(0,num(v.costoExtra,0)),
-        tipoCaja:String(v.tipoCaja||'')
+        tipoCaja:String(v.tipoCaja||''),origen:v.origen==='comprado'?'comprado':'taller',costoUnitario:Math.max(0,num(v.costoUnitario,0)),costoProduccionTotal:Math.max(0,num(v.costoProduccionTotal,0)),costoMaterialTotal:Math.max(0,num(v.costoMaterialTotal,0)),costoManoObraTotal:Math.max(0,num(v.costoManoObraTotal,0))
       };
     });
   }
@@ -204,20 +211,22 @@ function normalizar(p){
 }
 
 function load(){
-  try{
-    for(const k of KEYS){
+  for(const k of KEYS){
+    try{
       const raw=localStorage.getItem(k);
-      if(raw){
-        const st=normalizar(JSON.parse(raw));
-        if(k!=='miFabricaTabacos_v9')localStorage.setItem('miFabricaTabacos_v9',JSON.stringify(st));
-        return st;
+      if(!raw)continue;
+      const st=normalizar(JSON.parse(raw));
+      if(k!=='miFabricaTabacos_v11'){
+        try{localStorage.setItem('miFabricaTabacos_backup_pre_v11',raw)}catch(_){}
+        try{localStorage.setItem('miFabricaTabacos_v11',JSON.stringify(st))}catch(_){}
       }
-    }
-  }catch(e){}
+      return st;
+    }catch(e){try{console.error('No se pudo leer la copia local '+k,e)}catch(_){}}
+  }
   return clone(DEF);
 }
 let S=load();
-const save=()=>{try{localStorage.setItem('miFabricaTabacos_v9',JSON.stringify(S))}catch(e){toast('No se pudo guardar',true)}};
+const save=()=>{try{S.version=11;localStorage.setItem('miFabricaTabacos_v11',JSON.stringify(S))}catch(e){toast('No se pudo guardar',true)}};
 const fmt=n=>{const m=S.settings.moneda||'$';const v=Number(n)||0;return (v<0?'-':'')+m+Math.abs(v).toFixed(2)};
 const wById=id=>S.workers.find(w=>w.id===id);
 const vById=id=>S.vitolas.find(v=>v.id===id);
@@ -232,25 +241,44 @@ function toast(msg,bad=false){
   clearTimeout(toast._t);toast._t=setTimeout(()=>{el.className=''},2200);
 }
 
+function costoEstimadoPuro(v){
+  if(!v)return {tabaco:0,capa:0,manoObra:0,terminado:0,total:0};
+  const tabaco=(Math.max(0,num(v.pesoGr,0))*Math.max(0,num(S.settings.costoTabacoKg,0)))/1000;
+  const capa=Math.max(0,num(v.costoCapa,0));
+  const otros=Math.max(0,num(v.otrosMateriales,0));
+  const torcido=Math.max(0,num(v.precio,0));
+  const revision=Math.max(0,num(S.rates.tabaco,0))+Math.max(0,num(S.rates.capa,0));
+  const terminado=(Math.max(0,num(v.anillos,1))*S.rates.anillo)+(S.rates.caja/Math.max(1,S.rates.cajaSize));
+  const manoObra=torcido+revision+terminado;
+  const materiales=tabaco+capa+otros;
+  return {tabaco,capa,otros,materiales,torcido,revision,terminado,manoObra,total:materiales+manoObra};
+}
 function calcSemana(iso){
   const [ini,fin]=rangoSemana(iso);
   const prod=S.production.filter(p=>enRango(p.fecha,ini,fin));
   const salarios=prod.reduce((s,p)=>s+(Number(p.total)||0),0);
   const ventasArr=S.sales.filter(v=>enRango(v.fecha,ini,fin));
   const ventas=ventasArr.reduce((s,v)=>s+(Number(v.total)||0),0);
-  const ventasCobradas=ventasArr.filter(v=>v.cobrado).reduce((s,v)=>s+(Number(v.total)||0),0);
-  const pendiente=ventasArr.filter(v=>!v.cobrado).reduce((s,v)=>s+(Number(v.total)||0),0);
+  const ventasCobradas= S.sales.reduce((sum,v)=>sum+(v.cobros||[]).filter(c=>enRango(c.fecha,ini,fin)).reduce((a,c)=>a+(Number(c.monto)||0),0),0);
+  const pendiente=ventasArr.reduce((sum,v)=>sum+Math.max(0,(Number(v.total)||0)-(v.cobros||[]).reduce((a,c)=>a+(Number(c.monto)||0),0)),0);
   const costoExtraTotal=ventasArr.reduce((s,v)=>s+(Number(v.costoExtra)||0),0);
+  const ventasConCosto=ventasArr.filter(v=>Number(v.costoProduccionTotal)>0);
+  const ingresosVentasConCosto=ventasConCosto.reduce((s,v)=>s+(Number(v.total)||0),0);
+  const costoEstimadoVentas=ventasConCosto.reduce((s,v)=>s+(Number(v.costoProduccionTotal)||0),0);
+  const margenVentasEstimado=ingresosVentasConCosto-costoEstimadoVentas;
   const gastosArr=S.expenses.filter(g=>enRango(g.fecha,ini,fin));
   const gastosMaterial=gastosArr.filter(g=>g.tipo==='material').reduce((s,g)=>s+(Number(g.monto)||0),0);
   const gastosOtro=gastosArr.filter(g=>g.tipo!=='material').reduce((s,g)=>s+(Number(g.monto)||0),0);
-  const costoMateriales=costoExtraTotal+gastosMaterial;
+  const costoMaterialVentas=ventasArr.reduce((s,v)=>s+(Number(v.costoMaterialTotal)>0?Number(v.costoMaterialTotal):(Number(v.costoExtra)||0)),0);
+  const costoMateriales=costoMaterialVentas+gastosMaterial;
   const neto=ventas-salarios-costoMateriales-gastosOtro;
+  // Cobros de la semana son por fecha real de cobro, no por fecha de la venta.
+  // Los costos se toman por fecha de registro; no equivale a caja real si aún no se pagaron.
   const netoCobrado=ventasCobradas-salarios-costoMateriales-gastosOtro;
   const pct=S.settings.miPct/100,ownerPct=1-pct;
   const parte=neto>0?neto*pct:0,ownerPart=neto>0?neto*ownerPct:0;
   const parteDisponible=netoCobrado>0?netoCobrado*pct:0;
-  return {ini,fin,prod,salarios,ventasArr,ventas,ventasCobradas,pendiente,costoExtraTotal,gastosArr,gastosMaterial,gastosOtro,costoMateriales,neto,netoCobrado,parte,ownerPart,parteDisponible,ownerPct};
+  return {ini,fin,prod,salarios,ventasArr,ventas,ventasCobradas,pendiente,costoExtraTotal,costoMaterialVentas,costoEstimadoVentas,margenVentasEstimado,ingresosVentasConCosto,gastosArr,gastosMaterial,gastosOtro,costoMateriales,neto,netoCobrado,parte,ownerPart,parteDisponible,ownerPct};
 }
 
 let view='home',semana=inicioSemana(),editVitolaId=null,editWorkerId=null;
@@ -281,19 +309,21 @@ function vHome(){
   ${weekBar()}
   <div class="grid2">
     <div class="card"><div class="l">Ventas registradas</div><div class="val">${fmt(s.ventas)}</div></div>
-    <div class="card"><div class="l">Beneficio neto</div><div class="val ${s.neto<0?'r':''}">${fmt(s.neto)}</div></div>
+    <div class="card"><div class="l">Beneficio semanal estimado</div><div class="val ${s.neto<0?'r':''}">${fmt(s.neto)}</div></div>
+    <div class="card"><div class="l">Margen de ventas con costo calculado</div><div class="val ${s.margenVentasEstimado<0?'r':''}">${fmt(s.margenVentasEstimado)}</div></div>
     <div class="card"><div class="l">Tu ${pct}% estimado</div><div class="val d">${fmt(s.parte)}</div></div>
-    <div class="card"><div class="l">Tu ${pct}% disponible</div><div class="val d">${fmt(s.parteDisponible)}</div></div>
+    <div class="card"><div class="l">Tu ${pct}% sobre cobros (estimado)</div><div class="val d">${fmt(s.parteDisponible)}</div></div>
     <div class="card"><div class="l">Dueño ${opct}%</div><div class="val">${fmt(s.ownerPart)}</div></div>
     <div class="card"><div class="l">Pendiente de cobro</div><div class="val ${s.pendiente>0?'d':''}">${fmt(s.pendiente)}</div></div>
   </div>
   <div class="aviso">
     <strong>Desglose:</strong><br>
-    − Pagos producción: ${fmt(s.salarios)}<br>
-    − Costos materiales: ${fmt(s.costoMateriales)}<br>
+    − Pagos producción registrados: ${fmt(s.salarios)}<br>
+    − Material estimado de puros vendidos + otros materiales: ${fmt(s.costoMateriales)}<br>
     − Otros gastos: ${fmt(s.gastosOtro)}<br>
-    = Beneficio neto: <strong>${fmt(s.neto)}</strong><br><br>
-    Tu ${pct}% disponible se calcula solo con ventas cobradas. <strong>No retires dinero pendiente de cobro.</strong>
+    = Beneficio semanal estimado: <strong>${fmt(s.neto)}</strong><br><br>
+    <strong>Control de costo por venta:</strong> ingresos de ventas con costo calculado: ${fmt(s.ingresosVentasConCosto)} · costo estimado: ${fmt(s.costoEstimadoVentas)} · margen: ${fmt(s.margenVentasEstimado)}. Las ventas antiguas sin costo guardado no se mezclan en este cálculo.<br><br>
+    Tu parte sobre cobros usa los importes recibidos esta semana. Los costos se restan por fecha de registro, aunque todavía no se hayan pagado; por eso es una estimación y no un saldo bancario exacto.
   </div>
   <div class="st">Producción</div>
   <div class="mg">
@@ -338,7 +368,12 @@ function vProd(){
         <option value="capa">Pase de capa (50% del puro)</option>
       </select>
     </div>
-    <div class="fld"><label>Cantidad de puros</label><input type="number" id="prCant" min="1" step="1" placeholder="Ej. 50" inputmode="numeric"></div>
+    <div class="fld"><label>Cantidad total de puros hechos</label><input type="number" id="prCant" min="1" step="1" placeholder="Ej. 50" inputmode="numeric"></div>
+    <div class="row2">
+      <div class="fld"><label>Puros rechazados</label><input type="number" id="prMalos" min="0" step="1" value="0" inputmode="numeric"></div>
+      <div class="fld"><label>Descuento por cada malo (${esc(S.settings.moneda)})</label><input type="number" id="prPenalidad" min="0" step="0.01" value="${S.rates.rechazo.toFixed(2)}" inputmode="decimal"></div>
+    </div>
+    <p class="hint">Solo se pagan los puros buenos. Además, se descuenta la penalización indicada por cada rechazado. El valor puede cambiarse en este trabajo.</p>
     <div class="prev" id="prPrev">Total: ${fmt(0)}</div>
     <button type="button" class="bp" id="btnProd">Guardar torcido</button>
     <p class="empty-note">Completo = tripa + capa (100%). Tripa o pase de capa por separado = 50% cada uno.</p>
@@ -346,7 +381,7 @@ function vProd(){
   <div class="st" style="font-size:16px">Torcido de esta semana</div>
   ${lista.length?lista.map(p=>{
     const wn=wName(p.workerId,p.workerNombre),vn=vName(p.vitolaId,p.vitolaNombre);
-    return `<div class="it"><div class="in"><div class="nm">${esc(wn)} · ${esc(vn)}</div><div class="mt">${esc(p.fecha)} · ${p.cantidad} puros × ${fmt(p.precioUnit)} · ${esc(modLabel(p.modalidad||'completo'))}</div></div><div class="am">${fmt(p.total)}</div><button type="button" class="bd" data-dp="${esc(p.id)}">✕</button></div>`;
+    return `<div class="it"><div class="in"><div class="nm">${esc(wn)} · ${esc(vn)}</div><div class="mt">${esc(p.fecha)} · ${p.cantidad} hechos · ${p.buenos??p.cantidad} buenos · ${p.rechazados||0} rechazados · ${esc(modLabel(p.modalidad||'completo'))}${p.rechazados?` · descuento ${fmt(p.totalDescuento||0)}`:''}</div></div><div class="am">${fmt(p.total)}</div><button type="button" class="bd" data-dp="${esc(p.id)}">✕</button></div>`;
   }).join(''):`<div class="emp">No hay torcido registrado esta semana.</div>`}`;
 }
 
@@ -425,6 +460,8 @@ function vVent(){
         ${S.vitolas.map(v=>`<option value="${esc(v.id)}">${esc(v.nombre)} (${v.anillos} anillo${v.anillos>1?'s':''})</option>`).join('')}
       </select>
     </div>
+    <div class="fld"><label>Origen de los puros</label><select id="vnOrigen"><option value="taller">Fabricados en mi taller (costo estimado)</option><option value="comprado">Comprados ya terminados</option></select></div>
+    <div class="fld" id="boxCompra" style="display:none"><label>Costo de compra por puro (${esc(S.settings.moneda)})</label><input type="number" id="vnCostoCompra" min="0" step="0.01" placeholder="Costo unitario" inputmode="decimal"></div>
     <div class="fld"><label>Formato</label>
       <select id="vnFormato">
         <option value="suelto">Puros sueltos (unidad)</option>
@@ -465,10 +502,10 @@ function vVent(){
     return `<div class="it">
       <div class="in">
         <div class="nm">${esc(vn)} · ${esc(detUni)}</div>
-        <div class="mt">${esc(v.fecha)}${tc}${v.cliente?` · ${esc(v.cliente)}`:''}${ce} · ${v.cobrado?'<span class="tag">Cobrado</span>':'<span class="tag p">Pendiente</span>'}</div>
+        <div class="mt">${esc(v.fecha)}${tc}${v.cliente?` · ${esc(v.cliente)}`:''}${ce} · ${v.origen==='comprado'?'Comprado':'Taller'} · ${v.costoProduccionTotal>0?`Costo ${fmt(v.costoProduccionTotal)} · Margen ${fmt(v.total-v.costoProduccionTotal)}`:'Costo no guardado (venta anterior)'} · ${(()=>{const cob=(v.cobros||[]).reduce((a,c)=>a+c.monto,0),saldo=Math.max(0,v.total-cob);return saldo<=0.00001?'<span class="tag">Cobrado</span>':cob>0?`<span class="tag p">Abonado ${fmt(cob)} · falta ${fmt(saldo)}</span>`:'<span class="tag p">Pendiente</span>'})()}</div>
       </div>
-      <div class="am ${v.cobrado?'':'p'}">${fmt(v.total)}</div>
-      <button type="button" class="bg" data-cobrar="${esc(v.id)}">${v.cobrado?'↺':'✓'}</button>
+      <div class="am ${((v.cobros||[]).reduce((a,c)=>a+c.monto,0)<v.total)?'p':''}">${fmt(v.total)}</div>
+      <button type="button" class="bg" data-abono="${esc(v.id)}">+ Cobro</button>
       <button type="button" class="bd" data-dv="${esc(v.id)}">✕</button>
     </div>`;
   }).join(''):`<div class="emp">No hay ventas esta semana.</div>`}`;
@@ -535,27 +572,29 @@ function vGan(){
   ${weekBar()}
   <div class="grid2">
     <div class="card"><div class="l">Ventas</div><div class="val">${fmt(s.ventas)}</div></div>
-    <div class="card"><div class="l">Beneficio neto</div><div class="val ${s.neto<0?'r':''}">${fmt(s.neto)}</div></div>
+    <div class="card"><div class="l">Beneficio semanal estimado</div><div class="val ${s.neto<0?'r':''}">${fmt(s.neto)}</div></div>
+    <div class="card"><div class="l">Margen de ventas con costo calculado</div><div class="val ${s.margenVentasEstimado<0?'r':''}">${fmt(s.margenVentasEstimado)}</div></div>
     <div class="card"><div class="l">Tu ${pct}% estimado</div><div class="val d">${fmt(s.parte)}</div></div>
     <div class="card"><div class="l">Dueño ${opct}%</div><div class="val">${fmt(s.ownerPart)}</div></div>
-    <div class="card"><div class="l">Tu ${pct}% disponible</div><div class="val d">${fmt(s.parteDisponible)}</div></div>
+    <div class="card"><div class="l">Tu ${pct}% sobre cobros (estimado)</div><div class="val d">${fmt(s.parteDisponible)}</div></div>
     <div class="card"><div class="l">Pendiente de cobro</div><div class="val ${s.pendiente>0?'d':''}">${fmt(s.pendiente)}</div></div>
   </div>
-  <div class="aviso">El <strong>disponible</strong> se calcula solo sobre ventas <strong>cobradas</strong>. Lo pendiente no es dinero tuyo todavía.</div>
+  <div class="aviso">La parte sobre cobros es una estimación: suma cobros recibidos en la semana y resta costos registrados en esa semana. No distingue si los costos ya fueron pagados.</div>
   <div class="card">
     <div class="l">Desglose completo</div>
     <p style="margin:10px 0 0;font-size:14px;line-height:1.9;color:var(--tx)">
       Ventas totales: <strong>${fmt(s.ventas)}</strong><br>
-      Ventas cobradas: <strong>${fmt(s.ventasCobradas)}</strong><br>
-      Ventas pendientes: <strong>${fmt(s.pendiente)}</strong><br>
+      Cobros recibidos esta semana: <strong>${fmt(s.ventasCobradas)}</strong><br>
+      Saldo pendiente de las ventas de esta semana: <strong>${fmt(s.pendiente)}</strong><br>
       − Pagos producción (torcido + terminado + revisión): <strong>${fmt(s.salarios)}</strong><br>
-      − Costos materiales (extra en ventas + gastos material): <strong>${fmt(s.costoMateriales)}</strong><br>
+      − Material estimado de puros vendidos + gastos materiales: <strong>${fmt(s.costoMateriales)}</strong><br>
       − Otros gastos: <strong>${fmt(s.gastosOtro)}</strong><br>
-      = Beneficio neto: <strong>${fmt(s.neto)}</strong><br><br>
-      Beneficio neto sobre cobros: <strong>${fmt(s.netoCobrado)}</strong><br>
+      = Beneficio semanal estimado: <strong>${fmt(s.neto)}</strong><br><br>
+    <strong>Control de costo por venta:</strong> ingresos de ventas con costo calculado: ${fmt(s.ingresosVentasConCosto)} · costo estimado: ${fmt(s.costoEstimadoVentas)} · margen: ${fmt(s.margenVentasEstimado)}. Las ventas antiguas sin costo guardado no se mezclan en este cálculo.<br><br>
+      Saldo estimado sobre cobros (no caja bancaria): <strong>${fmt(s.netoCobrado)}</strong><br>
       Tu parte estimada (${pct}%): <strong>${fmt(s.parte)}</strong><br>
       Dueño del negocio (${opct}%): <strong>${fmt(s.ownerPart)}</strong><br>
-      Tu parte disponible (${pct}% sobre cobrado): <strong>${fmt(s.parteDisponible)}</strong>
+      Tu parte sobre cobros (${pct}%, estimada): <strong>${fmt(s.parteDisponible)}</strong>
     </p>
   </div>`;
 }
@@ -568,9 +607,15 @@ function vVit(){
   <div class="fc">
     <div class="fld"><label>Nombre de la vitola</label><input type="text" id="nvName" placeholder="Ej. Robusto Reserva" value="${ev?esc(ev.nombre):''}"></div>
     <div class="row2">
-      <div class="fld"><label>Precio torcido (${esc(S.settings.moneda)}/puro)</label><input type="number" id="nvPrec" step="0.01" min="0" placeholder="0.00" inputmode="decimal" value="${ev?ev.precio:''}"></div>
+      <div class="fld"><label>Mano de obra de torcido (${esc(S.settings.moneda)}/puro)</label><input type="number" id="nvPrec" step="0.01" min="0" placeholder="0.00" inputmode="decimal" value="${ev?ev.precio:''}"></div>
       <div class="fld"><label>Anillos por puro</label><input type="number" id="nvAni" min="1" step="1" value="${ev?ev.anillos:1}" inputmode="numeric"></div>
     </div>
+    <div class="row2">
+      <div class="fld"><label>Peso aproximado de tabaco interior por puro (gramos, sin capa)</label><input type="number" id="nvPeso" step="0.1" min="0" value="${ev?num(ev.pesoGr,0):0}" inputmode="decimal"></div>
+      <div class="fld"><label>Costo aproximado de la capa por puro (${esc(S.settings.moneda)})</label><input type="number" id="nvCapa" step="0.001" min="0" value="${ev?num(ev.costoCapa,0):0}" inputmode="decimal"></div>
+    </div>
+    <div class="fld"><label>Otros materiales por puro (${esc(S.settings.moneda)})</label><input type="number" id="nvOtros" step="0.001" min="0" value="${ev?num(ev.otrosMateriales,0):0}" inputmode="decimal"></div>
+    <div class="prev">Introduce el peso del tabaco interior (sin capa), el costo aproximado de la capa y otros materiales por puro. La aplicación calcula por unidad y multiplica por 25, 50 o la cantidad que corresponda.</div>
     <button type="button" class="bp" id="btnNv">${ev?'Guardar cambios':'Añadir vitola'}</button>
     ${ev?`<button type="button" class="bp sec" id="btnCancelVit">Cancelar edición</button>`:''}
     <p class="empty-note">Indica cuántos anillos lleva cada puro (1, 2 o 3). El anillado se paga por anillo.</p>
@@ -579,7 +624,7 @@ function vVit(){
     <div class="it">
       <div class="in">
         <div class="nm">${esc(v.nombre)}</div>
-        <div class="mt">Torcido: ${fmt(v.precio)}/puro · ${v.anillos} anillo${v.anillos>1?'s':''} por puro</div>
+        <div class="mt">${v.pesoGr||0} g tabaco · capa ${fmt(v.costoCapa||0)} · otros materiales ${fmt(v.otrosMateriales||0)} · mano de obra torcido ${fmt(v.precio)} · ${v.anillos} anillo${v.anillos>1?'s':''}</div><div class="mt">Costo estimado completo: ${fmt(costoEstimadoPuro(v).total)}/puro · ${fmt(costoEstimadoPuro(v).total*25)} por 25</div>
       </div>
       <button type="button" class="bm" data-ev="${esc(v.id)}">Editar</button>
       <button type="button" class="bd" data-dvita="${esc(v.id)}">✕</button>
@@ -617,6 +662,8 @@ function vTar(){
       <div class="fld"><label>Tu % de participación</label><input type="number" id="stPct" min="0" max="100" step="1" value="${s.miPct}" inputmode="numeric"></div>
     </div>
     <p class="hint">El resto del porcentaje corresponde al dueño del negocio.</p>
+    <div class="fld"><label>Costo aproximado del tabaco por kilogramo (${esc(s.moneda)})</label><input type="number" id="stCostoKg" min="0" step="0.01" value="${num(s.costoTabacoKg,0)}" inputmode="decimal"></div>
+    <p class="hint">Introduce el costo aproximado de 1 kg del tabaco que usas para tripa y capote. Si lo dejas en 0, no se sumará costo de tabaco al cálculo. No hace falta registrar cada compra. El cálculo por puro suma tabaco, capa, torcido, revisión, anillado y una parte del armado de caja. Si cambia el precio, actualízalo; las ventas ya guardadas conservan su costo histórico.</p>
     <div class="sep"></div>
     <div class="row2">
       <div class="fld"><label>Tabaco revisado (${esc(s.moneda)}/u)</label><input type="number" id="rtTab" min="0" step="0.01" value="${r.tabaco}" inputmode="decimal"></div>
@@ -630,6 +677,9 @@ function vTar(){
       <div class="fld"><label>Armar/empacar caja (${esc(s.moneda)}/caja)</label><input type="number" id="rtCaja" min="0" step="0.01" value="${r.caja}" inputmode="decimal"></div>
       <div class="fld"><label>Puros por caja (defecto)</label><input type="number" id="rtCajaSize" min="1" step="1" value="${r.cajaSize}" inputmode="numeric"></div>
     </div>
+    <div class="sep"></div>
+    <div class="fld"><label>Penalización por cada puro rechazado (${esc(s.moneda)})</label><input type="number" id="rtRechazo" min="0" step="0.01" value="${r.rechazo.toFixed(2)}" inputmode="decimal"></div>
+    <p class="hint">Este valor se propone automáticamente al registrar torcido. Puedes cambiarlo en cada trabajo. Los registros antiguos no se recalculan.</p>
     <button type="button" class="bp" id="btnTar">Guardar ajustes</button>
     <button type="button" class="bp sec" id="btnResetRates">Restaurar tarifas por defecto</button>
   </div>`;
@@ -693,30 +743,34 @@ function bind(){
       const v=vById($('prVitola').value);
       const mod=$('prMod').value;
       const factor=mod==='completo'?1:0.5;
-      const c=int($('prCant').value,0);
-      const pu=(v?v.precio:0)*factor;
-      const total=pu*c;
+      const c=int($('prCant').value,0),malos=Math.max(0,Math.min(c,int($('prMalos')?.value,0)));
+      const buenos=c-malos,pen=Math.max(0,num($('prPenalidad')?.value,S.rates.rechazo));
+      const pu=(v?v.precio:0)*factor,bruto=pu*buenos,descuento=Math.min(bruto,pen*malos),total=bruto-descuento;
       const label=mod==='tripa'?'Solo tripa (50%)':mod==='capa'?'Pase de capa (50%)':'Torcido completo (100%)';
-      $('prPrev').innerHTML=`Total: ${fmt(total)}<small>${c} puros × ${fmt(pu)} · ${esc(label)}</small>`;
+      $('prPrev').innerHTML=`Pago final: ${fmt(total)}<small>${buenos} buenos × ${fmt(pu)} = ${fmt(bruto)} · ${malos} rechazados · descuento ${fmt(descuento)} · ${esc(label)}</small>`;
     };
-    ['prVitola','prMod','prCant'].forEach(id=>$(id)?.addEventListener('input',upd));
+    ['prVitola','prMod','prCant','prMalos','prPenalidad'].forEach(id=>$(id)?.addEventListener('input',upd));
     upd();
     bp.addEventListener('click',()=>{
       const fecha=$('prFecha').value;
       const workerId=$('prWorker').value;
       const vitolaId=$('prVitola').value;
       const modalidad=$('prMod').value;
-      const cantidad=int($('prCant').value,0);
+      const cantidad=int($('prCant').value,0),rechazados=int($('prMalos').value,0);
+      const penalidad=num($('prPenalidad').value,-1);
       const w=wById(workerId),v=vById(vitolaId);
-      if(!fecha||!w||!v||cantidad<1){toast('Completa todos los campos',true);return}
+      if(!fecha||!w||!v||cantidad<1||rechazados<0||rechazados>cantidad||penalidad<0){toast('Revisa cantidades y descuento',true);return}
       const factor=modalidad==='completo'?1:0.5;
       const precioBase=v.precio;
       const precioUnit=precioBase*factor;
-      const total=cantidad*precioUnit;
-      const det=`${cantidad} puros (${v.nombre}) · ${modLabel(modalidad)}`;
+      const buenos=cantidad-rechazados,bruto=buenos*precioUnit;
+      const totalDescuento=Math.min(bruto,rechazados*penalidad);
+      const total=bruto-totalDescuento;
+      const det=`${cantidad} hechos · ${buenos} buenos · ${rechazados} rechazados (${v.nombre}) · ${modLabel(modalidad)}`;
       S.production.push({
         id:uid(),fecha,workerId,workerNombre:w.nombre,vitolaId,vitolaNombre:v.nombre,
         etapa:'torcido',modalidad,factor,cantidad,precioUnit,total,detalle:det,
+        buenos,rechazados,descuentoRechazo:penalidad,totalDescuento,
         tabacos:0,capas:0,anillosPorPuro:0,totalAnillos:0,purosPorUnidad:0,tipoCaja:''
       });
       semana=inicioSemana(parseISO(fecha));
@@ -833,6 +887,11 @@ function bind(){
       const lc=$('lblVnCant'),lp=$('lblVnPrec'),lu=$('lblVnPuros'),hu=$('hintVnPuros');
       const m=S.settings.moneda;
       let eq=1,det='';
+      const origen=$('vnOrigen')?.value||'taller';
+      const costoCompra=num($('vnCostoCompra')?.value,0);
+      const desg=v?costoEstimadoPuro(v):null;
+      const ce=origen==='comprado'?costoCompra:(desg?desg.total:0);
+      const costeTotal=ce*(f==='suelto'?c:c*ppu)+Math.max(0,num($('vnCostoExtra').value,0));
       if(f==='suelto'){
         boxPuros.style.display='none';
         boxTipo.style.display='none';
@@ -861,9 +920,11 @@ function bind(){
       }
       const total=c*p;
       const vn=v?` · ${v.nombre}`:'';
-      $('vnPrev').innerHTML=`Total: ${fmt(total)}<small>${esc(det+vn)}</small>`;
+      $('boxCompra').style.display=origen==='comprado'?'block':'none';
+      $('vnPrev').innerHTML=`Venta: ${fmt(total)}<small>${esc(det+vn)} · ${origen==='comprado'?'Costo de compra':'Costo estimado por puro'}: ${fmt(ce)} · Costo total: ${fmt(costeTotal)} · Margen estimado: ${fmt(total-costeTotal)}${desg&&origen==='taller'?` · Material: ${fmt(desg.tabaco+desg.capa+desg.otros)} + mano de obra: ${fmt(desg.manoObra)}`:''}</small>`;
     };
-    ['vnFormato','vnVitola','vnCant','vnPrecio','vnPurosUnidad'].forEach(id=>$(id)?.addEventListener('input',upd));
+    ['vnOrigen','vnCostoCompra','vnFormato','vnVitola','vnCant','vnPrecio','vnPurosUnidad','vnCostoExtra'].forEach(id=>$(id)?.addEventListener('input',upd));
+    $('vnOrigen')?.addEventListener('change',upd); $('vnVitola')?.addEventListener('change',upd);
     $('vnFormato')?.addEventListener('change',()=>{
       const f=$('vnFormato').value;
       if(f==='mazo')$('vnPurosUnidad').value=25;
@@ -882,23 +943,38 @@ function bind(){
       const costoExtra=Math.max(0,num($('vnCostoExtra').value,0));
       const cliente=$('vnCliente').value.trim();
       const cobrado=$('vnCobrado').value==='1';
+      const origen=$('vnOrigen').value;
+      const costoCompra=num($('vnCostoCompra').value,-1);
       const v=vById(vitolaId);
-      if(!fecha||cant<1||precio<0){toast('Completa fecha, cantidad y precio',true);return}
+      if(!fecha||cant<1||precio<0||(origen==='comprado'&&costoCompra<0)){toast('Completa fecha, cantidad, precio y costo de compra',true);return}
       const eq=formato==='suelto'?cant:cant*ppu;
       const formatoLabel=formato==='suelto'?'Suelto':formato==='mazo'?`Mazo (${ppu})`:`Caja (${ppu})`;
+      const desglose=v?costoEstimadoPuro(v):null;
+      const costoUnitario=origen==='comprado'?costoCompra:(desglose?desglose.total:0);
+      const costoMaterialTotal=(origen==='comprado'?costoCompra*eq:(desglose?desglose.materiales*eq:0))+costoExtra;
+      const costoManoObraTotal=origen==='comprado'?0:(desglose?desglose.manoObra*eq:0);
+      const costoProduccionTotal=costoMaterialTotal+costoManoObraTotal;
       S.sales.push({
         id:uid(),fecha,formato,cantidad:cant,precioUnit:precio,total:cant*precio,
         purosPorUnidad:formato==='suelto'?1:ppu,purosEquivalentes:eq,
         vitolaId:vitolaId||'',vitolaNombre:v?v.nombre:'',
-        cliente,cobrado,formatoLabel,costoExtra,tipoCaja
+        origen,costoUnitario,costoProduccionTotal,costoMaterialTotal,costoManoObraTotal,cliente,cobrado,cobros:cobrado?[{fecha,monto:cant*precio}]:[],formatoLabel,costoExtra,tipoCaja
       });
       semana=inicioSemana(parseISO(fecha));
       save();render();toast('Venta guardada');
     });
   }
-  document.querySelectorAll('[data-cobrar]').forEach(b=>b.addEventListener('click',()=>{
-    const v=S.sales.find(x=>x.id===b.dataset.cobrar);
-    if(v){v.cobrado=!v.cobrado;save();render();toast(v.cobrado?'Marcada como cobrada':'Marcada como pendiente')}
+  document.querySelectorAll('[data-abono]').forEach(b=>b.addEventListener('click',()=>{
+    const v=S.sales.find(x=>x.id===b.dataset.abono);if(!v)return;
+    const cob=(v.cobros||[]).reduce((a,c)=>a+c.monto,0),saldo=Math.max(0,v.total-cob);
+    if(saldo<=0.00001){toast('Esta venta ya está cobrada');return}
+    const raw=prompt(`Saldo pendiente: ${fmt(saldo)}\n¿Cuánto recibiste ahora?`,saldo.toFixed(2));
+    if(raw===null)return;
+    const monto=num(String(raw).replace(',','.'),-1);
+    if(monto<=0||monto>saldo+0.00001){toast('Importe inválido o mayor que el saldo',true);return}
+    v.cobros=v.cobros||[];v.cobros.push({fecha:hoy(),monto:Math.min(monto,saldo)});
+    v.cobrado=v.cobros.reduce((a,c)=>a+c.monto,0)>=v.total-0.00001;
+    save();render();toast('Cobro registrado');
   }));
   document.querySelectorAll('[data-dv]').forEach(b=>b.addEventListener('click',()=>{
     S.sales=S.sales.filter(v=>v.id!==b.dataset.dv);save();render();toast('Venta eliminada');
@@ -927,13 +1003,13 @@ function bind(){
     const moneda=$('stMoneda').value.trim().slice(0,4)||'$';
     const pct=int($('stPct').value,-1);
     const vals=['rtTab','rtCap','rtAni','rtCaja'].map(id=>num($(id).value,-1));
-    const cSize=int($('rtCajaSize').value,0);
-    if(pct<0||pct>100||vals.some(v=>v<0)||cSize<1){toast('Revisa los valores',true);return}
+    const cSize=int($('rtCajaSize').value,0),rechazo=num($('rtRechazo').value,-1),costoKg=num($('stCostoKg').value,-1);
+    if(pct<0||pct>100||vals.some(v=>v<0)||cSize<1||rechazo<0||costoKg<0){toast('Revisa los valores',true);return}
     S.settings.nombreFabrica=nombre;
     S.settings.moneda=moneda;
-    S.settings.miPct=pct;
+    S.settings.miPct=pct;S.settings.costoTabacoKg=costoKg;
     S.rates.tabaco=vals[0];S.rates.capa=vals[1];S.rates.anillo=vals[2];S.rates.caja=vals[3];
-    S.rates.cajaSize=cSize;
+    S.rates.cajaSize=cSize;S.rates.rechazo=rechazo;
     save();render();toast('Ajustes guardados');
   });
   const breset=$('btnResetRates');
@@ -972,13 +1048,14 @@ function bind(){
     const nombre=$('nvName').value.trim();
     const precio=num($('nvPrec').value,-1);
     const anillos=Math.max(1,int($('nvAni').value,1)||1);
-    if(!nombre||precio<0){toast('Completa nombre y precio',true);return}
+    const pesoGr=num($('nvPeso').value,-1),costoCapa=num($('nvCapa').value,-1),otrosMateriales=num($('nvOtros').value,-1);
+    if(!nombre||precio<0||pesoGr<0||costoCapa<0||otrosMateriales<0){toast('Completa nombre y precio',true);return}
     if(editVitolaId){
       const v=vById(editVitolaId);
-      if(v){v.nombre=nombre;v.precio=precio;v.anillos=anillos}
+      if(v){v.nombre=nombre;v.precio=precio;v.anillos=anillos;v.pesoGr=pesoGr;v.costoCapa=costoCapa;v.otrosMateriales=otrosMateriales}
       editVitolaId=null;save();render();toast('Vitola actualizada');
     }else{
-      S.vitolas.push({id:uid(),nombre,precio,anillos});
+      S.vitolas.push({id:uid(),nombre,precio,anillos,pesoGr,costoCapa,otrosMateriales});
       save();render();toast('Vitola añadida');
     }
   });
@@ -1027,8 +1104,11 @@ function bind(){
     r.onload=ev=>{
       try{
         const data=JSON.parse(ev.target.result);
+        if(!data||typeof data!=='object'||(!Array.isArray(data.production)&&!Array.isArray(data.sales)&&!Array.isArray(data.expenses)))throw new Error('Estructura no reconocida');
+        const copiaActual=JSON.stringify(S);
+        localStorage.setItem('miFabricaTabacos_preImport_'+Date.now(),copiaActual);
         S=normalizar(data);
-        save();render();toast('Copia restaurada correctamente');
+        save();render();toast('Copia restaurada. Se guardó una copia previa local.');
       }catch(err){toast('Archivo inválido',true)}
       e.target.value='';
     };
